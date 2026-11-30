@@ -52,6 +52,7 @@ import { coursesData } from '../data/courses';
 import { unitExamScopeMap } from '../data/examNotes';
 import { getConceptBridge } from '../data/conceptBridges';
 import LessonDeepStudyDossier from '../components/lesson/LessonDeepStudyDossier';
+import ExamUnitReview from '../components/examNotes/ExamUnitReview';
 import { interactiveLabsList } from '../data/interactiveLabsData';
 import SubjectIconBadge from '../components/common/SubjectIconBadge';
 import EnglishAudioStudio from '../components/english/EnglishAudioStudio';
@@ -1031,8 +1032,8 @@ const LessonPage = () => {
           {currentSubject && (
             <button
               onClick={() => {
-                const sem = currentUnit?.term === '6-down' ? '6B' : '6A';
-                navigate(`/exam-notes/${currentSubject.id}/${sem}/all#note-${unitId}`);
+                const sem = currentUnit.semester || '6A';
+                navigate(`/exam-notes/${currentSubject.id}/${sem}/${reviewScope || 'all'}#note-${unitId}`);
               }}
               className="badge cursor-pointer flex items-center gap-1.5"
               style={{
@@ -1320,8 +1321,8 @@ const LessonPage = () => {
               {currentSubject && (
                 <button
                   onClick={() => {
-                    const sem = currentUnit?.term === '6-down' ? '6B' : '6A';
-                    navigate(`/exam-notes/${currentSubject.id}/${sem}/all#note-${unitId}`);
+                    const sem = currentUnit.semester || '6A';
+                    navigate(`/exam-notes/${currentSubject.id}/${sem}/${reviewScope || 'all'}#note-${unitId}`);
                   }}
                   className="hero-action-chip flex-1 md:flex-initial"
                   title="閱讀與下載章節講義與考前重點筆記"
@@ -1552,6 +1553,14 @@ const LessonPage = () => {
               sections={sections}
               activeSectionId={activeSectionId}
               onJumpToSection={scrollToSection}
+            />
+          )}
+
+          {reviewScope && currentSubject && (
+            <ExamUnitReview
+              key={unitId}
+              unitId={unitId}
+              handoutRoute={`/exam-notes/${currentSubject.id}/${currentUnit.semester}/${reviewScope}#note-${unitId}`}
             />
           )}
 
@@ -2438,8 +2447,8 @@ const LessonPage = () => {
             <button 
               className="btn-outline flex items-center gap-1.5"
               onClick={() => {
-                const sem = currentUnit?.term === '6-down' ? '6B' : '6A';
-                navigate(`/exam-notes/${currentSubject.id}/${sem}/all#note-${unitId}`);
+                const sem = currentUnit.semester || '6A';
+                navigate(`/exam-notes/${currentSubject.id}/${sem}/${reviewScope || 'all'}#note-${unitId}`);
               }}
               style={{
                 padding: '12px 18px',
@@ -2658,8 +2667,8 @@ const LessonPage = () => {
         {currentSubject && (
           <button
             onClick={() => {
-              const sem = currentUnit?.term === '6-down' ? '6B' : '6A';
-              navigate(`/exam-notes/${currentSubject.id}/${sem}/all#note-${unitId}`);
+              const sem = currentUnit.semester || '6A';
+              navigate(`/exam-notes/${currentSubject.id}/${sem}/${reviewScope || 'all'}#note-${unitId}`);
             }}
             className="w-full p-2.5 rounded-2xl border border-light text-xs font-bold text-secondary hover:text-primary hover:bg-tertiary transition-colors flex items-center justify-between"
           >

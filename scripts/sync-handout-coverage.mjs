@@ -36,7 +36,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const line = lessonLines[r.unit].find((l) => l.includes(term));
         if (line) picks.push(line);
       }
-      for (const line of picks) if (!data[r.unit].supplements.includes(line)) { data[r.unit].supplements.push(line); added += 1; }
+      for (const line of picks) {
+        // 逐句擷取可能切到多行公式內部，這種殘段無法直接印成講義。
+        if (/^\\[a-z]/i.test(line) || data[r.unit].supplements.includes(line)) continue;
+        data[r.unit].supplements.push(line);
+        added += 1;
+      }
     }
   }
   fs.writeFileSync(SUPP, `${text.slice(0, text.indexOf('export const'))}export const examSupplements = ${JSON.stringify(data, null, 1)};\n`);

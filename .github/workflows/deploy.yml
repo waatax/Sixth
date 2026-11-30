@@ -51,7 +51,10 @@ jobs:
       - name: Verify learning garden route rendering
         run: node scripts/verify-garden-render.mjs
       - name: Verify printable handout assets
-        run: node scripts/verify-print-assets.mjs
+        run: |
+          node scripts/build-exam-review.mjs --check
+          node scripts/generateExamPdfs.js --check
+          node scripts/verify-print-assets.mjs
       - name: Build
         run: npm run build
       - name: Install responsive test browser

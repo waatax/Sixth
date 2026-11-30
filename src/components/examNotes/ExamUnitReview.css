@@ -1,0 +1,51 @@
+.exam-drill {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 1rem;
+  padding: clamp(.75rem, 3vw, 1.4rem);
+  margin-block: 1rem;
+  min-width: 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.exam-drill-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  border-bottom: 2px solid var(--accent-primary, #2563eb);
+  padding-bottom: .5rem;
+}
+
+.exam-drill h2, .exam-drill h3, .exam-drill h4 { margin: 0; font-weight: 750; }
+.exam-drill h2, .exam-drill h3 { font-size: 1.2rem; }
+.exam-drill a { text-decoration: underline; text-underline-offset: .18em; }
+.exam-drill p { margin: .5rem 0; white-space: pre-line; }
+.exam-drill ol { list-style: decimal; padding-inline-start: 1.5rem; margin: .35rem 0; }
+.exam-drill ol[type="A"] { list-style: upper-alpha; }
+.exam-drill li + li { margin-top: .2rem; }
+.exam-drill-curriculum { margin-block: .75rem; }
+.exam-drill-curriculum ul { margin: .2rem 0; }
+.exam-drill-curriculum b { font-family: monospace; }
+
+.exam-drill summary { cursor: pointer; padding: .55rem .65rem; }
+.exam-drill-points details, .exam-drill-group {
+  padding-inline: .35rem;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: .55rem;
+  background: var(--bg-primary);
+  margin-bottom: .4rem;
+}
+.exam-drill-points summary, .exam-drill-group > summary { font-weight: 700; }
+.exam-drill-points details p, .exam-drill-method { padding-inline: .65rem; }
+.exam-drill-group > summary span { float: inline-end; font-weight: 400; }
+.exam-drill-method { border-inline-start: 2px solid var(--accent-primary, #2563eb); margin: .25rem .65rem .65rem; }
+.exam-drill-questions { padding: 0 .65rem; list-style: none; }
+.exam-drill-question { border-top: 1px solid var(--border-color, #cbd5e1); padding-block: .8rem; }
+.exam-drill-reveal summary { padding-inline: 0; text-decoration: underline; text-underline-offset: .18em; }
+.exam-drill-audio { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.exam-drill-audio button { border: 1px solid currentColor; border-radius: .35rem; padding: .2rem .5rem; }
+.exam-drill .katex { white-space: normal; }

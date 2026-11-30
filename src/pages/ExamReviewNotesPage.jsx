@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import ExamReviewPlanner from '../components/examNotes/ExamReviewPlanner';
 import ExamReviewVideos from '../components/examNotes/ExamReviewVideos';
+import ExamUnitReview from '../components/examNotes/ExamUnitReview';
 import MathText from '../components/common/MathText';
 import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
 import katex from 'katex';
@@ -12,6 +13,8 @@ import {
 } from '../data/examNotes';
 import { getUnitDiagram } from '../data/examNotes/unitDiagrams';
 import { getKnowledgePointsByUnit } from '../data/knowledgePoints';
+import { getReviewStudy } from '../data/examNotes/reviewStudy';
+import { scopeNotice } from '../data/examNotes/reviewCurriculum';
 
 import KnowledgeMasteryModal from '../components/examNotes/KnowledgeMasteryModal';
 import VisualKnowledgeHubModal from '../components/common/VisualKnowledgeHubModal';
@@ -174,6 +177,9 @@ const ExamReviewNotesPage = () => {
     return () => clearTimeout(timer);
   }, [hash, currentSubject, currentSemester, examScope]);
   const [searchQuery, setSearchQuery] = useState('');
+  useEffect(() => {
+    setSearchQuery('');
+  }, [currentSubject, currentSemester, examScope]);
   const [revealedSolutions, setRevealedSolutions] = useState({});
   const [checkedItems, setCheckedItems] = useState({});
   const [isWideMode, setIsWideMode] = useState(() => {
@@ -302,263 +308,24 @@ const ExamReviewNotesPage = () => {
     playSound('click');
   };
 
-  // 觸發列印或另存為 PDF
-  const handlePrint = () => {
-    playSound('pop');
-    window.print();
-  };
-
-  // 匯出單檔離線講義 HTML
-  const handleExportOfflineHtml = () => {
-    playSound('pop');
-    const content = `<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-  <meta charset="utf-8">
-  <title>${handoutInfo.fullTitle}</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.55; max-width: 960px; margin: 20px auto; padding: 20px; color: #1e293b; background: #fff; }
-    h1 { font-size: 20px; color: #0f172a; border-bottom: 2.5px solid #2563eb; padding-bottom: 8px; margin-bottom: 8px; }
-    .meta-bar { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; margin-bottom: 18px; font-size: 12px; }
-    .card { border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 20px; page-break-inside: avoid; break-inside: avoid; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; background: #e0e7ff; color: #3730a3; margin-right: 6px; }
-    .dual-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; margin-bottom: 12px; }
-    @media (max-width: 720px) { .dual-grid { grid-template-columns: 1fr; } }
-    .diagram-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 10px; margin-bottom: 10px; text-align: center; }
-    .diagram-title { font-weight: bold; font-size: 11.5px; color: #2563eb; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 4px; }
-    .diagram-svg { max-height: 160px; margin: 0 auto; display: flex; justify-content: center; }
-    .diagram-svg svg { max-width: 100%; height: auto; max-height: 155px; }
-    .diagram-sub { font-size: 10.5px; color: #64748b; margin-top: 6px; line-height: 1.4; }
-    .formula { background: #fffbeb; border-left: 3.5px solid #d97706; padding: 6px 10px; margin: 6px 0; border-radius: 4px; font-size: 11.5px; }
-    .pitfall { background: #fef2f2; border-left: 3.5px solid #ef4444; padding: 6px 10px; margin: 6px 0; border-radius: 4px; color: #991b1b; font-size: 11.5px; }
-    .walkthrough { background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; margin: 8px 0; border-radius: 6px; page-break-inside: avoid; break-inside: avoid; }
-    .explanation { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 6px 10px; margin-top: 6px; border-radius: 4px; color: #065f46; font-size: 11.5px; }
-    .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px; border-radius: 6px; }
-    @media print {
-      html, body, body * { background: #fff !important; box-shadow: none !important; text-shadow: none !important; }
-      @page { size: A4 portrait; margin: 12mm 14mm; }
-      body { max-width: 100%; margin: 0; padding: 0; }
-      .card { page-break-inside: avoid; break-inside: avoid; }
-    }
-  </style>
-</head>
-<body>
-  <h1>${handoutInfo.fullTitle}</h1>
-  <p style="color: #475569; font-size: 12px; margin-bottom: 10px;">${handoutInfo.description}</p>
-  <div class="meta-bar">
-    學校：____________________ ｜ 班級：六年______班 ｜ 座號：______ ｜ 姓名：____________ ｜ 複習評分：______ 分
-  </div>
-  ${filteredNotes.map(n => {
-    const diag = getUnitDiagram(n.unitId);
-    return `
-    <div class="card">
-      <div style="margin-bottom: 8px;">
-        <span class="badge">${n.examScopeLabel || '段考重點'}</span>
-        <span class="badge" style="background: #fef3c7; color: #b45309;">${n.term}</span>
-        <span style="font-size: 11px; color: #64748b;">共同概念整理・版本冊次待核對</span>
-      </div>
-      <h2 style="font-size: 16px; margin: 0 0 10px 0; color: #0f172a; border-left: 3.5px solid #2563eb; padding-left: 6px;">${n.title}</h2>
-      
-      ${n.priorConcept || n.masterySkill ? `
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-          ${n.priorConcept ? `<span style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 4px; font-size: 11px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">🎯 <strong>溫故知新：</strong>${n.priorConcept}</span>` : ''}
-          ${n.masterySkill ? `<span style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 4px; font-size: 11px; background: #fdf4ff; color: #86198f; border: 1px solid #f5d0fe;">🏅 <strong>能力指標：</strong>${n.masterySkill}</span>` : ''}
-        </div>
-      ` : ''}
-
-      ${n.coreMentalModel ? `
-        <div style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border: 1.5px solid #ddd6fe; border-left: 4px solid #7c3aed; border-radius: 6px; padding: 8px 12px; margin-bottom: 12px; font-size: 11.5px; line-height: 1.5;">
-          <strong style="color: #6d28d9;">🧠 這一課最重要的想法與生活比喻：</strong>
-          <span style="color: #374151;">${n.coreMentalModel}</span>
-        </div>
-      ` : ''}
-
-      ${n.highlights && n.highlights.length > 0 ? `
-        <div style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fde68a; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px;">
-          <div style="font-size: 11.5px; font-weight: bold; color: #92400e; margin-bottom: 6px;">🌟 段考三大核心知識亮點・高頻必考精華</div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;">
-            ${(n.highlights || []).map((h, hIdx) => {
-              const normH = typeof h === 'object' && h.point ? h : normalizeHighlightItem(h, hIdx);
-              return `
-              <div style="background: rgba(255,255,255,0.9); border: 1px solid #fcd34d; border-radius: 4px; padding: 6px 8px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
-                  <span style="font-size: 10px; font-weight: 800; color: #b45309;">亮點 0${hIdx + 1}</span>
-                  <span style="font-size: 9.5px; background: #fef3c7; color: #92400e; padding: 1px 4px; border-radius: 3px;">${normH.examWeight || '段考必考 ★★★★★'}</span>
-                </div>
-                <div style="font-size: 11.5px; font-weight: bold; color: #1e293b; margin: 2px 0;">${normH.point}</div>
-                <div style="font-size: 10.5px; color: #475569; line-height: 1.4;">${normH.detail}</div>
-                ${normH.trapAlert ? `<div style="font-size: 9.5px; color: #dc2626; margin-top: 3px; font-weight: bold;">⚠️ ${normH.trapAlert}</div>` : ''}
-              </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      ` : ''}
-
-      ${n.keywordRadar && n.keywordRadar.length > 0 ? `
-        <div style="background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px;">
-          <div style="font-size: 11.5px; font-weight: bold; color: #0369a1; margin-bottom: 6px;">🔍 審題關鍵字破題雷達速查表（直擊段考題幹特徵 ➔ 快速鎖定秒殺破題工具）</div>
-          <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
-            <thead>
-              <tr style="background: #e0f2fe; color: #0369a1; border-bottom: 1.5px solid #bae6fd;">
-                <th style="padding: 5px 8px; text-align: left; width: 50%;">🎯 題幹高頻特徵與題型關鍵字</th>
-                <th style="padding: 5px 8px; text-align: left; width: 50%;">🛠️ 名師秒殺破題工具與解題大招</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${n.keywordRadar.map(kr => `
-                <tr style="border-bottom: 1px solid #e0f2fe;">
-                  <td style="padding: 5px 8px; color: #1e293b; font-weight: bold;">🏷️ ${kr.trigger}</td>
-                  <td style="padding: 5px 8px; color: #0284c7; font-weight: bold;">⚡ ${kr.tool}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      ` : ''}
-
-      ${n.versionFocus ? `
-        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px;">
-          <div style="font-size: 11.5px; font-weight: bold; color: #1e293b; margin-bottom: 6px;">📚 108 課綱三大版本（康軒・翰林・南一）段考測驗特色對照</div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;">
-            <div style="background: #ecfdf5; border-left: 3px solid #10b981; border-radius: 4px; padding: 6px 8px; font-size: 11px;">
-              <strong style="color: #065f46;">🟢 康軒版 (Kang Hsuan)</strong>
-              <div style="color: #047857; margin-top: 2px;">${n.versionFocus.kangHsuan}</div>
-            </div>
-            <div style="background: #eff6ff; border-left: 3px solid #3b82f6; border-radius: 4px; padding: 6px 8px; font-size: 11px;">
-              <strong style="color: #1e40af;">🔵 翰林版 (Han Lin)</strong>
-              <div style="color: #1d4ed8; margin-top: 2px;">${n.versionFocus.hanLin}</div>
-            </div>
-            <div style="background: #f5f3ff; border-left: 3px solid #8b5cf6; border-radius: 4px; padding: 6px 8px; font-size: 11px;">
-              <strong style="color: #5b21b6;">🟣 南一版 (Nan I)</strong>
-              <div style="color: #6d28d9; margin-top: 2px;">${n.versionFocus.nanI}</div>
-            </div>
-          </div>
-        </div>
-      ` : ''}
-
-      ${n.quickRescue ? `
-        <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 6px; padding: 8px 12px; margin-bottom: 12px;">
-          <div style="font-size: 11.5px; font-weight: bold; color: #b45309; display: flex; align-items: center; justify-content: space-between;">
-            <span>⚡ 考前 5 秒瞬解速記口訣</span>
-            ${n.hotKeywords ? `<span style="font-size: 10px; color: #78350f; font-weight: normal;">🔍 <strong>審題雷達：</strong>${n.hotKeywords}</span>` : ''}
-          </div>
-          <div style="font-size: 12px; font-weight: bold; color: #92400e; margin-top: 4px;">“${n.quickRescue}”</div>
-        </div>
-      ` : ''}
-
-      <div class="dual-grid">
-        <div class="col-left">
-          <div style="font-size: 12px; font-weight: bold; margin-bottom: 6px; color: #1e293b;">📖 課綱核心觀念突破</div>
-          <ul style="margin: 0 0 10px 0; padding-left: 18px; font-size: 11.5px; line-height: 1.6;">
-            ${n.coreConcepts.map(c => `<li>${c}</li>`).join('')}
-          </ul>
-
-          ${n.keyFormulas && n.keyFormulas.length > 0 ? `
-            <div style="font-size: 12px; font-weight: bold; margin: 8px 0 4px 0; color: #d97706;">⚡ 名師必背公式・速解口訣</div>
-            ${n.keyFormulas.map(f => `
-              <div class="formula">
-                <strong>🌟 ${f.name}</strong>
-                <div style="margin: 3px 0; font-weight: bold;">${f.formula}</div>
-                ${f.detail ? `<div style="font-size: 10.5px; color: #78350f;">💡 ${f.detail}</div>` : ''}
-              </div>
-            `).join('')}
-          ` : ''}
-        </div>
-
-        <div class="col-right">
-          ${diag ? `
-            <div class="diagram-box">
-              <div class="diagram-title">🎨 ${diag.title}</div>
-              <div class="diagram-svg">${diag.svg}</div>
-              ${diag.subtitle ? `<div class="diagram-sub">💡 ${diag.subtitle}</div>` : ''}
-            </div>
-          ` : ''}
-
-          ${n.examPitfalls && n.examPitfalls.length > 0 ? `
-            <div style="font-size: 12px; font-weight: bold; margin-bottom: 4px; color: #ef4444;">⚠️ 歷屆高頻常考易錯陷阱</div>
-            <div class="pitfall">
-              ${n.examPitfalls.map(p => `<div style="margin-bottom: 3px;">• ${p}</div>`).join('')}
-            </div>
-          ` : ''}
-        </div>
-      </div>
-
-      ${n.pastExamWalkthroughs && n.pastExamWalkthroughs.length > 0 ? `
-        <div style="font-size: 12px; font-weight: bold; margin: 12px 0 6px 0; color: #059669;">📝 各校歷年段考／畢業考經典練習題與步驟級教學解答</div>
-        ${n.pastExamWalkthroughs.map((w, idx) => `
-          <div class="walkthrough">
-            <div style="font-size: 10.5px; color: #64748b; font-weight: bold; display: flex; justify-content: space-between;">
-              <span>🏛️ 本站練習題・來源待核實</span>
-              <span style="color: #059669; font-weight: bold;">範例 0${idx + 1}</span>
-            </div>
-            <div style="font-weight: bold; margin: 5px 0; font-size: 12px; color: #0f172a;">【範例 ${idx + 1}】${w.question}</div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 6px 0; font-size: 11px;">
-              ${w.options.map((opt, oIdx) => `
-                <div style="padding: 4px 6px; border-radius: 4px; border: 1px solid ${oIdx === w.answerIndex ? '#10b981' : '#e2e8f0'}; background: ${oIdx === w.answerIndex ? '#ecfdf5' : '#ffffff'}; font-weight: ${oIdx === w.answerIndex ? 'bold' : 'normal'}; color: ${oIdx === w.answerIndex ? '#065f46' : '#334155'};">
-                  ${opt} ${oIdx === w.answerIndex ? ' (✅ 正解)' : ''}
-                </div>
-              `).join('')}
-            </div>
-            <div class="explanation">
-              <div style="font-weight: bold; margin-bottom: 4px; color: #047857; font-size: 11.5px;">✍️ 正確解答：選項 ${['A', 'B', 'C', 'D'][w.answerIndex]}（步驟教學詳解）</div>
-              <div style="line-height: 1.55;">${w.explanation.replace(/\n/g, '<br>')}</div>
-            </div>
-          </div>
-        `).join('')}
-      ` : ''}
-
-      ${n.juniorHighBridge || n.lifeApplication ? `
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; margin-bottom: 10px;">
-          ${n.juniorHighBridge ? `
-            <div style="background: #fdf4ff; border: 1px solid #f5d0fe; border-left: 3.5px solid #a855f7; border-radius: 4px; padding: 6px 8px; font-size: 11px;">
-              <strong style="color: #6b21a8;">🎓 國中先修橋樑（七年級銜接突破）：</strong>
-              <div style="color: #581c87; margin-top: 2px; line-height: 1.4;">${n.juniorHighBridge}</div>
-            </div>
-          ` : ''}
-          ${n.lifeApplication ? `
-            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 3.5px solid #22c55e; border-radius: 4px; padding: 6px 8px; font-size: 11px;">
-              <strong style="color: #15803d;">🌍 108 課綱日常生活素養應用：</strong>
-              <div style="color: #14532d; margin-top: 2px; line-height: 1.4;">${n.lifeApplication}</div>
-            </div>
-          ` : ''}
-        </div>
-      ` : ''}
-
-      ${n.selfChecklist && n.selfChecklist.length > 0 ? `
-        <div style="font-size: 12px; font-weight: bold; margin: 10px 0 6px 0; color: #166534;">📋 考前 10 分鐘必會檢核清單</div>
-        <div class="checklist-grid">
-          ${n.selfChecklist.map(chk => `<div style="font-size: 11px;">[ ] ${chk}</div>`).join('')}
-        </div>
-      ` : ''}
-    </div>
-    `;
-  }).join('')}
-</body>
-</html>`;
-
-    const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${handoutInfo.pdfFileName.replace('.pdf', '')}_離線講義.html`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
-
   // 依據搜尋關鍵字過濾單元
   const filteredNotes = useMemo(() => {
     if (!searchQuery.trim()) return notesList;
-    const q = searchQuery.toLowerCase();
+    const q = searchQuery.trim().toLowerCase();
     return notesList.filter(note => {
       const matchTitle = note.title.toLowerCase().includes(q);
       const matchConcepts = note.coreConcepts.some(c => c.toLowerCase().includes(q));
       const matchFormulas = note.keyFormulas?.some(f => f.name.toLowerCase().includes(q) || f.formula.toLowerCase().includes(q));
       const matchPitfalls = note.examPitfalls?.some(p => p.toLowerCase().includes(q));
-      return matchTitle || matchConcepts || matchFormulas || matchPitfalls;
+      if (matchTitle || matchConcepts || matchFormulas || matchPitfalls) return true;
+      const study = getReviewStudy(note.unitId);
+      const searchFields = [
+        ...note.supplements,
+        ...study.curriculum.flat(),
+        ...study.points.flatMap(p => [p.title, p.definition]),
+        ...study.groups.flatMap(g => [g.type, ...g.questions.flatMap(q => [q.type, q.stem])]),
+      ];
+      return searchFields.some(text => text.toLowerCase().includes(q));
     });
   }, [notesList, searchQuery]);
 
@@ -622,7 +389,7 @@ const ExamReviewNotesPage = () => {
         </h1>
 
         <p className="notes-hero-desc">
-          {handoutInfo.description} 先整理觀念，再試做與訂正。請以老師公告與實際課本目次確認本次範圍。
+          {handoutInfo.description} {scopeNotice}
         </p>
       </div>
 
@@ -660,28 +427,29 @@ const ExamReviewNotesPage = () => {
               onClick={() => playSound('chest_open')}
             >
               <Download size={16} />
-              <span>📥 下載專屬 PDF 講義 (PDF 檔案)</span>
+              <span>下載 A4 PDF</span>
             </a>
 
             {/* 🖨️ 瀏覽器 A4 向量列印 / 另存為 PDF */}
-            <button
+            <a
               className="btn-print-action"
-              onClick={handlePrint}
-              title="使用瀏覽器原生 A4 排版列印或另存為 PDF"
+              href={handoutInfo.htmlUrl}
+              target="_blank"
+              rel="noreferrer"
             >
               <Printer size={16} />
-              <span>🖨️ 瀏覽器列印 / 另存 PDF</span>
-            </button>
+              <span>開啟 A4 列印版</span>
+            </a>
 
             {/* 📁 單檔離線 HTML 匯出 */}
-            <button
+            <a
               className="btn-offline-html"
-              onClick={handleExportOfflineHtml}
-              title="匯出完全獨立之離線單檔講義 (.html)"
+              href={handoutInfo.htmlUrl}
+              download={handoutInfo.htmlFileName}
             >
               <FolderDown size={14} />
-              <span>📁 離線單檔</span>
-            </button>
+              <span>下載離線 HTML</span>
+            </a>
           </div>
         </div>
 
@@ -737,7 +505,7 @@ const ExamReviewNotesPage = () => {
             <input
               type="text"
               className="notes-search-input"
-              placeholder={`在 ${currentSubjectMeta.shortName} ${handoutInfo.scopeName} 中搜尋觀念、公式或陷阱...`}
+              placeholder="搜尋知識點、課綱代碼或題型"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -803,7 +571,7 @@ const ExamReviewNotesPage = () => {
               { id: 'rescue', label: '⏱️ 5秒瞬解急救卡', tag: '口訣' },
               { id: 'formulas', label: '⚡ 名師公式口訣', tag: '速解' },
               { id: 'pitfalls', label: '⚠️ 歷屆避雷陷阱', tag: '防錯' },
-              { id: 'walkthroughs', label: '📝 各校練習題步驟', tag: '實戰' },
+              { id: 'walkthroughs', label: '📝 分題型練習', tag: '實戰' },
               { id: 'checklist', label: '📋 考前自測檢核', tag: '自評' }
             ].map(f => (
               <button
@@ -954,6 +722,15 @@ const ExamReviewNotesPage = () => {
                       </div>
                     )}
                   </div>
+
+                  {['all', 'kpoints', 'walkthroughs'].includes(focusSection) && (
+                    <ExamUnitReview
+                      key={note.unitId}
+                      unitId={note.unitId}
+                      lessonRoute={`/lesson/${note.unitId}`}
+                      focus={focusSection === 'walkthroughs' ? 'practice' : focusSection === 'kpoints' ? 'knowledge' : 'all'}
+                    />
+                  )}
 
                   {/* 💡 108 課綱明確微知識點與純向量 Infographics 圖卡 */}
                   {(focusSection === 'all' || focusSection === 'kpoints') && (
@@ -1213,23 +990,6 @@ const ExamReviewNotesPage = () => {
                             </div>
                           )}
 
-                          {focusSection === 'all' && note.questionTypeGuide?.length > 0 && (
-                            <div className="note-section-block">
-                              <h3 className="note-section-title">
-                                <BookOpen size={17} style={{ color: '#047857' }} />
-                                <span>🧭 題型教學：怎麼讀題、怎麼作答</span>
-                              </h3>
-                              <div className="core-concepts-list">
-                                {note.questionTypeGuide.map((t) => (
-                                  <div key={t.type} className="core-concept-item">
-                                    <strong>{t.type}</strong>：{t.steps.join(' → ')}
-                                    <div style={{ marginTop: 4, color: '#b91c1c' }}>⚠️ {t.trap}</div>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-
                           {/* 2. ⚡ 名師公式・解題大招・速記口訣 */}
                           {note.keyFormulas && note.keyFormulas.length > 0 && (
                             <div className="note-section-block">
@@ -1334,7 +1094,7 @@ const ExamReviewNotesPage = () => {
                       <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
                         <h3 className="note-section-title" style={{ margin: 0 }}>
                           <HelpCircle size={18} style={{ color: 'var(--accent-success)' }} />
-                          <span>📝 各校歷年段考／畢業考經典練習題與步驟級教學解答</span>
+                          <span>四選一加練與詳解</span>
                         </h3>
                         <span className="text-xs text-secondary font-bold">
                           點選選項可即時自測 ｜ 附名師步驟推導與解析

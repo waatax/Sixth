@@ -255,22 +255,25 @@ export function getExamHandoutInfo(subjectId, semester = '6A', scope = 'all') {
   let desc = '';
 
   if (scope === 'midterm') {
-    scopeName = is6A ? '期中考（第一次段考）重點講義' : '期中考（第一次段考）重點講義';
-    badgeText = '🎯 期中段考必勝';
-    desc = `專為六年級${is6A ? '上' : '下'}學期「期中考／第一次段考」量身編修，集中攻克前半學期核心定義、公式口訣、易錯防雷陷阱與段考題型練習！`;
+    scopeName = '第一次段考（期中）複習講義';
+    badgeText = '期中複習';
+    desc = '依本站前半學期的單元分組，先複習知識點，再按題型試做及訂正。';
   } else if (scope === 'final') {
-    scopeName = is6A ? '期末考（第二次段考）衝刺講義' : '畢業考（畢業考與國中先修）衝刺講義';
-    badgeText = is6A ? '🏆 期末段考衝刺' : '🎓 畢業考高分衝刺';
-    desc = `專為六年級${is6A ? '上' : '下'}學期「${is6A ? '期末考／第二次段考' : '畢業考與先修'}」打造，完整涵蓋進階高分考點、綜合應用與國中銜接大招！`;
+    scopeName = is6A ? '第二次段考（期末）複習講義' : '畢業考（期末）複習講義';
+    badgeText = is6A ? '期末複習' : '畢業考複習';
+    desc = '依本站後半學期的單元分組，複習觀念、解題方法與綜合應用。';
   } else {
-    scopeName = is6A ? '第一學期（期末總複習）完整講義' : '第二學期（畢業考與先修）完整講義';
-    badgeText = '🌟 全學期大滿貫';
-    desc = `完整收錄六年級${is6A ? '上' : '下'}學期全部單元，一站式囊括完整觀念突破、名師大招、常考易錯題與段考題型解析！`;
+    scopeName = '全學期複習講義';
+    badgeText = '全學期複習';
+    desc = '合收本站本學期兩次段考分組，可依老師公告挑選單元。';
   }
 
-  const pdfFileName = `${subjectId}_${semKey}_${scope}.pdf`;
+  const fileStem = `${subjectId}_${semKey}_${scope}`;
+  const pdfFileName = `${fileStem}.pdf`;
+  const htmlFileName = `${fileStem}.html`;
   const baseUrl = (import.meta.env?.BASE_URL || '/Sixth/').replace(/\/$/, '');
   const pdfUrl = `${baseUrl}/downloads/pdf/${pdfFileName}`;
+  const htmlUrl = `${baseUrl}/downloads/html/${htmlFileName}`;
 
   return {
     subjectId,
@@ -280,10 +283,12 @@ export function getExamHandoutInfo(subjectId, semester = '6A', scope = 'all') {
     scope,
     scopeName,
     badgeText,
-    fullTitle: `108 課綱國小六年級${is6A ? '上' : '下'}學期【${scopeName}】名師大複習`,
+    fullTitle: `${subName} · 六年級${is6A ? '上' : '下'}學期 · ${scopeName}`,
     description: desc,
     pdfFileName,
-    pdfUrl
+    pdfUrl,
+    htmlFileName,
+    htmlUrl
   };
 }
 

@@ -7,7 +7,7 @@
 - PDF 與離線 HTML 使用 A4 白底、無底色色塊、單欄主要內容、範圍勾選表、訂正留白；修正選項及知識亮點的公式原始碼。
 - 所有版本的完整課本／課綱覆蓋仍未完成。現有單元分組不能取代老師公告。新增版本核對指引，來源為國家教育研究院正式課綱及教科用書審定資訊網。
 - 考題原始出處未核實者，在 PDF 標成練習題，不宣稱為歷屆名校真題。既有教材仍有其他待審核的版本焦點與配分描述，不能作出版社實證對照。
-- PDF 作者工具：node scripts/generateExamPdfs.js --force。工具在 Windows 偵測 Chrome／Edge；會重製公開下載檔與 manifest。PDF 內容與網站逐份範圍需由 verify-exam-handouts.mjs 配合實際 PDF 檢驗。
+- 編修共用複習題後，執行 `node scripts/build-exam-review.mjs`。安裝 Playwright Chromium 後，執行 `node scripts/generateExamPdfs.js`，更新離線 HTML、PDF 與 manifest。用 `node scripts/verify-print-assets.mjs` 檢查各範圍、題號、詳解與下載檔是否同步。
 
 下一階段需取得各學年度版本目次與課綱條目，依「科目／冊次／單元／學習內容代碼／來源／查核狀態」逐列審核，再補充缺少的教材；不以檔案數量代替完整課綱涵蓋。
 

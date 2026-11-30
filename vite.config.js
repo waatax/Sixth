@@ -8,6 +8,7 @@ const vendorGroups = [
   { name: 'react-vendor', test: /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|cookie|set-cookie-parser)[\\/]/, priority: 30 },
   { name: 'icons', test: /[\\/]node_modules[\\/]lucide-react[\\/]/, priority: 20 },
   { name: 'katex', test: /[\\/]node_modules[\\/]katex[\\/]/, priority: 20 },
+  { name: 'exam-review-questions', test: /[\\/]data[\\/]examNotes[\\/]reviewQuestions\.js$/, priority: 20 },
 ]
 
 // https://vite.dev/config/
