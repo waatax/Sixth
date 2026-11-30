@@ -729,6 +729,90 @@ html:has(.isl) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .isl-flip { min-height: 100px; font-size: 1em; }
 }
 
+/* Grade 6 Flagship Top-Standard & All-Publisher Hub Card */
+.isl-g6-hub {
+  background: linear-gradient(135deg, #fffbeb 0%, #f0fdfa 55%, #eff6ff 100%);
+  border: 2px solid #f59e0b;
+  border-radius: 20px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  box-shadow: 0 8px 22px rgba(217, 119, 6, 0.10);
+}
+[data-theme="dark"] .isl-g6-hub {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.28) 0%, rgba(15, 118, 110, 0.24) 55%, rgba(30, 58, 138, 0.28) 100%);
+  border-color: rgba(251, 191, 36, 0.55);
+}
+.isl-g6-hub-head {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.isl-g6-badge {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #d97706;
+  color: #fff;
+  font-size: .78em;
+  font-weight: 800;
+  max-width: 100%;
+}
+.isl-g6-hub-head h2 {
+  margin: 0;
+  font-size: 1.12em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.isl-g6-hub-head p {
+  margin: 0;
+  font-size: .88em;
+  color: var(--isl-muted);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.isl-g6-hub-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+.isl-g6-hub-links a {
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--isl-line);
+  background: var(--isl-card);
+  color: var(--isl-ink);
+  font-weight: 800;
+  font-size: .86em;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.isl-g6-hub-links a.isl-g6-primary {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  border-color: #b45309;
+  color: #fff;
+}
+@media (min-width: 900px) {
+  .isl-g6-hub { padding: 18px 22px; }
+  .isl-g6-hub-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 400px) {
+  .isl-g6-hub { padding: 12px; }
+  .isl-g6-hub-links { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 359px) {
   .isl-top .isl-brand b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .isl-pill { padding: 0 7px; }

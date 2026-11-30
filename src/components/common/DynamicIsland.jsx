@@ -71,6 +71,8 @@ const DynamicIsland = () => {
     playSound('ios_toggle');
   };
 
+  if (!notification && !isSheetOpen) return null;
+
   return (
     <>
       {/* Top Floating Dynamic Island Capsule */}

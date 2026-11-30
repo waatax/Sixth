@@ -283,11 +283,51 @@ function mdToPlain(md) {
     .replace(/；；+/g, '；');
 }
 
+function renderTopStandard(ts) {
+  if (!ts) return '';
+  const out = [
+    '## 🏆 108 課綱全版本教材對照與統測頂標攻略',
+    '',
+    `> 📌 **課綱核心對齊**：${ts.curriculumCode}　｜　🎯 **評量定位**：${ts.examScopeTag}`,
+    '',
+    '### 📚 各審定版本單元切入點與段考核對表',
+    '',
+    '各審定本均依教育部 108 課綱編寫，但單元名稱、生活情境與練習題側重略有不同。溫習時可對照下表，把不同版本的優勢題型一次學齊（實際考試範圍仍請以學校老師公告為準）：',
+    '',
+    '| 教材版本 | 常見單元切入與生活情境 | 段考（期中／期末）命題焦點 | 跨版本自學檢核重點 |',
+    '| :--- | :--- | :--- | :--- |',
+  ];
+  for (const v of ts.versions || []) {
+    out.push(`| **${v.pub}** | ${v.unitTopic} | ${v.focus} | ${v.checkTip} |`);
+  }
+  out.push('');
+  if (ts.comparisonTitle && ts.comparisonHeaders?.length && ts.comparisonRows?.length) {
+    out.push(`### 📊 ${ts.comparisonTitle}`, '');
+    out.push(`| ${ts.comparisonHeaders.join(' | ')} |`);
+    out.push(`| ${ts.comparisonHeaders.map(() => ':---').join(' | ')} |`);
+    for (const row of ts.comparisonRows) {
+      out.push(`| ${row.join(' | ')} |`);
+    }
+    out.push('');
+  }
+  if (ts.infographicFlow) {
+    out.push('### 🧭 段考滿分 ➔ 學力統測頂標（PR88+）三階破題藍圖', '', '```text', ts.infographicFlow.trim(), '```', '');
+  }
+  if (ts.topStandardStrategy?.length) {
+    out.push('### 🚀 邁向統測頂標（精熟 A++）：跨概念整合與秒殺驗算心法', '');
+    for (const item of ts.topStandardStrategy) {
+      out.push(`- ${item}`);
+    }
+    out.push('');
+  }
+  return `${out.join('\n')}\n`;
+}
+
 export async function loadData() {
   const { SOURCES } = await import(pathToFileURL(path.join(DATA, 'sources.mjs')).href);
   const units = {};
-  // 第三輪資料（r3-*）一律排在最後，既有題號才不會位移（人工複核紀錄以題號為鍵）
-  const order = (f) => (f.startsWith('r3-') ? 1 : 0);
+  // 第三輪（r3-*）與第四輪統測頂標擴充（r4-*）依序排在最後，既有題號才不會位移（人工複核紀錄以題號為鍵）
+  const order = (f) => (f.startsWith('r4-') ? 2 : f.startsWith('r3-') ? 1 : 0);
   for (const f of fs.readdirSync(DATA).sort((a, b) => order(a) - order(b) || (a < b ? -1 : a > b ? 1 : 0))) {
     if (f === 'sources.mjs' || f.startsWith('_') || !f.endsWith('.mjs')) continue;
     const mod = await import(pathToFileURL(path.join(DATA, f)).href);
@@ -296,6 +336,7 @@ export async function loadData() {
       units[unit].gaps.push(...(entry.gaps || []));
       units[unit].qs.push(...(entry.qs || []));
       if (entry.basis) units[unit].basis = entry.basis;
+      if (entry.topStandard) units[unit].topStandard = entry.topStandard;
     }
   }
   // 逐題回推補齊的必備知識
@@ -372,6 +413,45 @@ function round3Audit(files) {
   return units;
 }
 
+const R4_BASE = '87a35eb';
+function round4Audit(files) {
+  const units = files.map(({ unit, text }) => {
+    let before = '';
+    try {
+      before = execSync(`git show ${R4_BASE}:src/data/lessons/${unit}.md`, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
+    } catch { /* 新單元沒有基準 */ }
+    const cb = count(before);
+    const ca = count(text);
+    const qb = questionCount(before);
+    const qa = questionCount(text);
+    return {
+      unitId: unit,
+      charsBefore: cb,
+      charsAfter: ca,
+      addedChars: ca - cb,
+      growthPercent: +(((ca - cb) / Math.max(1, cb)) * 100).toFixed(2),
+      questionsBefore: qb,
+      questionsAfter: qa,
+    };
+  }).sort((a, b) => a.unitId.localeCompare(b.unitId, 'en', { numeric: true }));
+  const sum = (k) => units.reduce((s, u) => s + u[k], 0);
+  const totalBefore = sum('charsBefore');
+  const totalAfter = sum('charsAfter');
+  fs.writeFileSync(path.join(ROOT, 'scripts/top-standard-r4-audit.json'), `${JSON.stringify({
+    metric: `Round 4 Top-Standard & 108 All-Publisher Upgrade (2026-11-30). Base commit ${R4_BASE}. Every unit must grow >= 20% in non-whitespace characters.`,
+    totals: {
+      charsBefore: totalBefore,
+      charsAfter: totalAfter,
+      addedChars: totalAfter - totalBefore,
+      growthPercent: +(((totalAfter - totalBefore) / Math.max(1, totalBefore)) * 100).toFixed(2),
+      questionsBefore: sum('questionsBefore'),
+      questionsAfter: sum('questionsAfter'),
+    },
+    units,
+  }, null, 2)}\n`);
+  return units;
+}
+
 export async function build({ write = true } = {}) {
   const written = [];
   const { SOURCES, units, typeGuide } = await loadData();
@@ -389,10 +469,21 @@ export async function build({ write = true } = {}) {
       const types = unitTypes(entry);
       const guide = types.map((k) => ({ type: k, ...typeGuide(unit, k), example: entry.qs.findIndex((q) => q.k === k) }));
       const coverageMd = renderCoverage(entry.coverage || []);
+      const topStandardMd = renderTopStandard(entry.topStandard);
       const typeMd = renderTypes(guide, questions + 1);
-      supplements[unit] = { supplements: [...(entry.gaps || []).map((g) => `【${g.title}】${mdToPlain(g.body)}`), ...(entry.coverage || []).map(mdToPlain)], questionTypeGuide: guide.map(({ type, steps, trap }) => ({ type, steps, trap })) };
+      const tsSupplements = entry.topStandard
+        ? [
+            ...(entry.topStandard.versions || []).map((v) => `【${v.pub}對照】${mdToPlain(v.unitTopic)}；${mdToPlain(v.focus)}；${mdToPlain(v.checkTip)}`),
+            ...(entry.topStandard.comparisonRows || []).map((r) => mdToPlain(r.join('：'))),
+            ...(entry.topStandard.topStandardStrategy || []).map(mdToPlain),
+          ]
+        : [];
+      supplements[unit] = {
+        supplements: [...(entry.gaps || []).map((g) => `【${g.title}】${mdToPlain(g.body)}`), ...(entry.coverage || []).map(mdToPlain), ...tsSupplements],
+        questionTypeGuide: guide.map(({ type, steps, trap }) => ({ type, steps, trap })),
+      };
       const practiceAt = text.indexOf('## ✍️ 基礎例題熱身');
-      text = `${text.slice(0, practiceAt)}${gap}\n${coverageMd}${text.slice(practiceAt)}`;
+      text = `${text.slice(0, practiceAt)}${topStandardMd}${gap}\n${coverageMd}${text.slice(practiceAt)}`;
       const reviewAt = text.indexOf('### 🗓️', practiceAt);
       const block = `${typeMd}\n${practice}`;
       text = reviewAt >= 0 ? `${text.slice(0, reviewAt)}${block}\n${text.slice(reviewAt)}` : `${text}\n\n${block}\n`;
@@ -405,7 +496,10 @@ export async function build({ write = true } = {}) {
     if (write) writeWithRetry(path.join(LESSONS, file), text);
     written.push({ unit, text });
   }
-  if (write) round3Audit(written);
+  if (write) {
+    round3Audit(written);
+    round4Audit(written);
+  }
   report.sort((a, b) => a.unitId.localeCompare(b.unitId, 'en', { numeric: true }));
   if (write) {
     syncLegacyAudit();

@@ -422,6 +422,48 @@
 
 </details>
 
+## 🏆 108 課綱全版本教材對照與統測頂標攻略
+
+> 📌 **課綱核心對齊**：英-E-A1 / 英-E-C3 認識國內外重要節慶習俗英語表達、熟練時間介系詞（in / on / at）與月份序數日期讀寫　｜　🎯 **評量定位**：6下期中考核心（第1次段考）＋ 小六英語統測與 GEPT 初級文化閱讀必考
+
+### 📚 各審定版本單元切入點與段考核對表
+
+各審定本均依教育部 108 課綱編寫，但單元名稱、生活情境與練習題側重略有不同。溫習時可對照下表，把不同版本的優勢題型一次學齊（實際考試範圍仍請以學校老師公告為準）：
+
+| 教材版本 | 常見單元切入與生活情境 | 段考（期中／期末）命題焦點 | 跨版本自學檢核重點 |
+| :--- | :--- | :--- | :--- |
+| **康軒版 Wonder World** | 臺灣傳統節日（Lunar New Year, Dragon Boat Festival, Moon Festival）與活動配對（eat moon cakes, watch dragon boat races） | 極常考各節慶專屬活動與代表食物配對，以及 What do you do on Moon Festival? 問答 | 節日名稱有「Festival」或「Day / Eve」表示特定日子，前面介系詞多用 on（如 on Mother's Day, on Christmas Eve）！ |
+| **南一版 Follow Me** | 一年十二個月份（January ~ December）與日期序數（first, second, third, fifth, twelfth, twentieth） | 側重 When is Teachers' Day? It's on September 28th. 日期問句與序數不規則拼字防雷 | 序數變化四大魔王：1st first、2nd second、3rd third、5th fifth（ve 變 f）、9th ninth（去 e）、12th twelfth！ |
+| **翰林版 Dino / Here We Go** | 時間介系詞大三角（in 配年月季節、on 配星期與特定某天、at 配幾點幾分時刻） | 側重「只有月份 in May」vs.「月份加日期變特定一天 on May 5th」的超級經典陷阱題 | 看到空格後面有「幾號」或「星期幾」或「某個 Day」，不管前面有沒有月份，一律用 **on**！ |
+| **何嘉仁版 Super Fun / e-Star** | 西洋節慶文化（Halloween trick-or-treat, Thanksgiving roast turkey, Christmas stockings）聽讀情境 | 側重跨文化節日活動海報判讀（日期、時間、地點、Dress code 裝扮主題） | 閱讀派對邀請卡時，先圈 Date（日期配 on）、Time（時刻配 at）、Place（地點配 at / in）三要素！ |
+| **朗文 Longman ／ 敦煌 Caves 雙語版** | 中西團圓感恩節日雙文本比較（Moon Festival vs. Thanksgiving Day）與節慶祝福語 | 側重比較中秋節與感恩節的共同點（family reunion 家人團聚感謝）與差異點（農曆八月十五 vs. 十一月第四個星期四） | 特定一天的早午晚（如 on Sunday morning, on Christmas Eve）因為鎖定特定那天，介系詞改用 **on** 不用 in！ |
+
+### 📊 英語時間介系詞（in / on / at）與中西六大節慶核心考點總表
+
+| 分類項目 | 核心規則或時間線索 | 必背標準英文例句與詞組 | 段考與統測頂標防雷重點 |
+| :--- | :--- | :--- | :--- |
+| in（大範圍時間） | 年、月、季節、早午晚（泛指） | **in** 2026, **in** October, **in** winter, **in** the morning | 只有月份用 `in May`；一旦加上日期變成特定某天就必須改用 `on May 10th`！ |
+| on（特定某一天） | 星期幾、幾月幾日、特定節日 Day / Eve、特定某天早午晚 | **on** Friday, **on** December 25th, **on** Mother's Day, **on** Sunday afternoon | 看到 `Sunday morning` 別被 morning 騙去選 `in`，因為限定星期日那天，要用 `on`！ |
+| at（精確時間點） | 幾點幾分、正午 noon、午夜 night / midnight | **at** 7:30, **at** noon, **at** night | 詢問「幾點」用 `What time`（答句配 `at`）；詢問「何時／哪一天」用 `When` |
+| 中西節慶文化配對 | 端午立蛋划龍舟包粽子；中秋賞月吃月餅柚子；萬聖不給糖就搗蛋；感恩吃火雞 | Dragon Boat Festival (**rice dumplings**), Moon Festival (**moon cakes & pomelos**), Thanksgiving (**turkey**) | 別把粽子 `rice dumplings` 跟中秋月餅 `moon cakes` 或水餃 `dumplings` 搞混！ |
+
+### 🧭 段考滿分 ➔ 學力統測頂標（PR88+）三階破題藍圖
+
+```text
+┌──────────────────────────┐    ┌────────────────────────────┐    ┌────────────────────────────┐
+│ 第一關：介系詞倒金字塔    │ ➔ │ 第二關：日期序數拼寫防雷    │ ➔ │ 第三關：統測頂標海報閱讀    │
+│ in 年月季 > on 日星 > at點│    │ 1st/2nd/3rd; 5th fifth去ve │    │ 邀請卡抓 Date/Time/Activity │
+│ 特定那天的早上改用 on！   │    │ 9th ninth去e; 20th y變ieth │    │ 中秋vs感恩節雙文化異同比較  │
+└──────────────────────────┘    └────────────────────────────┘    └────────────────────────────┘
+```
+
+### 🚀 邁向統測頂標（精熟 A++）：跨概念整合與秒殺驗算心法
+
+- **時間介系詞 3 秒判斷樹**：先看空格後面最小的單位是什麼！如果是「鐘點時刻（6:00 / noon / night）」選 **at**；如果是「某一天（Monday / July 4th / Teacher's Day / Christmas Eve / Friday night）」選 **on**；如果是比一天還大的「月、季、年（May / summer / 2026）」或沒指哪一天的 `in the afternoon` 才選 **in**！
+- **月份大寫與序數 the 的用法**：十二個月份與星期幾第一個字母**永遠要大寫**（January, October, Wednesday）；表達「幾月幾號」口語讀作 `May (the) fifth`，書寫可寫 `May 5` 或 `May 5th`。
+- **節慶專屬詞彙精準對應**：Lunar New Year（get lucky money 領壓歲錢、wear new clothes）、Dragon Boat Festival（eat rice dumplings 吃粽子、watch dragon boat races）、Moon Festival（watch the full moon、eat moon cakes and pomelos 吃柚子）、Halloween（dress up 變裝、go trick-or-treating）。
+- **活動海報閱讀（Poster Reading）秒殺步驟**：英語統測必考一張學校園遊會或節慶派對海報，先看題目問 `When`（找日期時間）、`Where`（找地點如 gym / park）、`How much`（找票價，注意兒童免費 `free for kids under 6` 等小字條件）！
+
 ## 🧩 段考回推補強：考卷會考、容易漏掉的觀念
 
 ### 節慶介系詞
@@ -453,6 +495,22 @@ Dragon Boat Festival 吃粽子（rice dumplings）；Moon Festival 賞月、吃�
 - **日期介系詞**：特定日期用 on（on May 5th、on Christmas Day），月份和年份用 in（in July、in 2025），時刻用 at（at seven）。
 - **臺灣節日的英文和習俗**：Lunar New Year — red envelopes；Lantern Festival — lanterns、riddles；Dragon Boat Festival — rice dumplings、dragon boat races；Mid-Autumn Festival (Moon Festival) — mooncakes、pomelos；Teacher's Day — September 28th。
 - **When is …? 的回答**：It's on + 日期。When is your birthday? — It's on March 3rd.
+
+### 時間介系詞終極防雷：`in October` vs. `on October 10th` vs. `on Sunday morning`
+
+時間介系詞 `in / on / at` 是六年級段考與升國一測驗命中率 100% 的必考題！請熟記三組對照：
+1. **單獨月份 vs. 月份加日期**：`My birthday is in October.`（整個十月是大範圍用 **in**）對照 `My birthday is on October 10th.`（十月十日鎖定在特定一天，必須改用 **on**！）。
+2. **一般早午晚 vs. 特定某天的早午晚**：`I jog in the morning.`（平常早上用 **in**）對照 `We had a picnic on Saturday morning.`（特別指星期六那天的早上，必須用 **on**！）。
+3. **精確時刻與夜晚**：`The party starts at 6:30 p.m.`、`Stars shine at night.`（固定搭配 **at**）。
+
+### 序數（Ordinal Numbers）拼字變化口訣與臺灣節慶英語亮點
+
+日期與樓層都要用到「序數（第幾）」，基數變序數記住口訣 **「一二三特別記，八去 t、九去 e，ve 要用 f 替，ty 變成 tie 再加 th」**：
+- `one -> first (1st)`, `two -> second (2nd)`, `three -> third (3rd)`
+- `five -> fifth (5th)`, `twelve -> twelfth (12th)`（把 ve 改成 f 再加 th）
+- `eight -> eighth (8th)`, `nine -> ninth (9th)`（nine 去掉 e，不是 nineth！）
+- `twenty -> twentieth (20th)`, `twenty-one -> twenty-first (21st)`（幾十幾隻變個位數！）。
+臺灣三大傳統節日英文：**Lunar New Year（農曆新年）**、**Dragon Boat Festival（端午節）**、**Moon Festival / Mid-Autumn Festival（中秋節）**，搭配 `pomelo`（柚子）、`rice dumplings`（粽子）、`lucky money`（紅包壓歲錢）最常入題！
 
 ## 📚 必備知識補充（題庫、講義、例題逐題回推）
 
@@ -626,6 +684,8 @@ Dragon Boat Festival 吃粽子（rice dumplings）；Moon Festival 賞月、吃�
 | **情境應答** | 祝福和卡片 | 13、14、15、16、17、18 |
 | **序數與介系詞** | 序數拼寫、on/in/at | 19、20 |
 | **節日文化** | 節日配對、閱讀邀請卡 | 21、22、23、24 |
+| **時間介系詞與日期序數精準語法** | in/on/at 複合時間填空、日期序數拼寫辨析 | 25、26 |
+| **中西節慶文化配對與海報素養閱讀** | 節日習俗語境推理、活動海報票價與時間判讀 | 27、28 |
 
 **第 5 題**【配對・課綱】　Match: (1) Moon Festival (2) Dragon Boat Festival (3) Thanksgiving (4) Lunar New Year. A. turkey B. mooncakes C. red envelopes D. rice dumplings
 
@@ -1115,6 +1175,130 @@ Dragon Boat Festival 吃粽子（rice dumplings）；Moon Festival 賞月、吃�
 
 </details>
 
+**第 25 題**【選擇・課綱】　Choose the correct answer: "Our school Christmas concert is ______ Friday evening, December 24th. It starts ______ 6:30 p.m., and winter vacation begins ______ January."
+
+**A.** in ; at ; in  
+**B.** on ; at ; in  
+**C.** on ; on ; at  
+**D.** in ; on ; in
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** B. on ; at ; in
+
+🔍 **審題關鍵**：第一格 `Friday evening` 是特定星期五的晚上（鎖定某一天用 on）；第二格 `6:30 p.m.` 是精確鐘點（用 at）；第三格 `January` 只有月份（用 in）！
+
+📐 **解題步驟**：
+
+1. 第一格 `Friday evening, December 24th` 指特定某一天的傍晚，不能被 evening 誤導選 in，必須用 `on`。
+2. 第二格 `6:30 p.m.` 為明確時刻鐘點，搭配介系詞 `at`。
+3. 第三格 `January` 為單獨月份大範圍時間，搭配介系詞 `in`；依序為 `on ; at ; in`，故選 B。
+
+🧠 **觀念說明**：一題同時檢驗「特定某天早午晚用 on」、「鐘點用 at」、「月份用 in」三大核心規則。
+
+✔️ **檢查方法**：on Friday evening / at 6:30 p.m. / in January 完全符合英文母語習慣 ✔。
+
+⚠️ **易錯提醒**：選 A 是看到 `evening` 就直覺填 `in`，忽略前面有 `Friday` 限定特定一天！
+
+🔁 **舉一反三**：填空練習：`Mother's Day is ______ the second Sunday ______ May.`（答：`on ; of` 或 `in`，特定那個星期日用 `on`！）
+
+📖 **回課文複習**：本頁「時間介系詞終極防雷」。
+
+</details>
+
+**第 26 題**【選擇・課綱】　Read the dialogue: A: "When is your grandpa's birthday?"  B: "It's on May ______ (May 9). And our classroom is on the ______ (12F) floor." Which pair of ordinal numbers is spelled CORRECTLY?
+
+**A.** nineth ; twelveth  
+**B.** ninth ; twelfth  
+**C.** nineth ; twelfth  
+**D.** nine ; twelve
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** B. ninth ; twelfth
+
+🔍 **審題關鍵**：回想口訣「九去 e（nine $\rightarrow$ ninth），ve 要用 f 替（twelve $\rightarrow$ twelfth）」！
+
+📐 **解題步驟**：
+
+1. 9 的基數是 `nine`，變序數必須去掉字尾 e 再加 th，正確拼法為 `ninth`（`nineth` 是錯誤拼法）。
+2. 12 的基數是 `twelve`，變序數必須把 `ve` 改為 `f` 再加 th，正確拼法為 `twelfth`（`twelveth` 是錯誤拼法）。
+3. 兩格皆須使用序數且拼字完全正確的只有 B。
+
+🧠 **觀念說明**：`ninth` 與 `twelfth`（連同 `fifth`）是國小升國中英語拼字測驗最常考的三個不規則序數。
+
+✔️ **檢查方法**：nine - e + th = ninth ✔；twelve (ve -> f) + th = twelfth ✔。
+
+⚠️ **易錯提醒**：選 A 或 C 直接在原字後面硬加 th 寫成 `nineth`、`twelveth`。
+
+🔁 **舉一反三**：請問「22 號（第 22）」的英文序數怎麼拼？（答：`twenty-second`，十位數維持 twenty，個位數變 second！）
+
+📖 **回課文複習**：本頁「序數（Ordinal Numbers）拼字變化口訣」。
+
+</details>
+
+**第 27 題**【選擇・課綱】　Read the riddle: "It is an important traditional festival in Taiwan. Families get together in autumn, watch the bright full moon at night, eat moon cakes, and wear cute pomelo hats!" Which festival is it?
+
+**A.** Dragon Boat Festival  
+**B.** Lunar New Year  
+**C.** Moon Festival  
+**D.** Halloween
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** C. Moon Festival
+
+🔍 **審題關鍵**：抓關鍵線索：`in autumn`（在秋天）、`watch the bright full moon`（賞滿月）、`moon cakes`（月餅）、`pomelo`（柚子）！
+
+📐 **解題步驟**：
+
+1. 從季節 `autumn`、活動 `watch the bright full moon` 以及食物 `moon cakes`、`pomelo`（柚子）可知描述的是中秋節。
+2. A 為端午節（包粽子划龍舟），B 為農曆新年（貼春聯領紅包），D 為萬聖節（裝扮討糖果）。
+3. 故正確答案為 C `Moon Festival`。
+
+🧠 **觀念說明**：透過關鍵文化詞彙（full moon / moon cakes / pomelo）定位節日，是聽力與閱讀測驗的基本功。
+
+✔️ **檢查方法**：Moon Festival 對應賞月、吃月餅與戴柚子帽 ✔。
+
+⚠️ **易錯提醒**：不認識單字 `pomelo`（柚子）也沒關係，光看 `full moon` 和 `moon cakes` 一樣能秒選 C！
+
+🔁 **舉一反三**：如果在另一題看到 `eat rice dumplings` 和 `watch exciting boat races`，是哪一個節日？（答：`Dragon Boat Festival` 端午節）
+
+📖 **回課文複習**：本頁「中西節慶文化配對」對照表。
+
+</details>
+
+**第 28 題**【閱讀・課綱】　Read the poster: 【Sunshine School Flea Market & Halloween Party】 Date: Saturday, October 31st / Time: 10:00 a.m. – 3:00 p.m. / Place: School Gym / Ticket: NTD 50 for adults; NTD 30 for students; FREE for children under 6 years old! (Wear a Halloween costume to get a free pumpkin cookie!) — Mr. and Mrs. Lin take their 12-year-old son Leo (a 6th grader) and 4-year-old daughter Mia to the party. Leo and Mia both wear vampire costumes. How much do the Lin family pay for the tickets in total?
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** NTD 130（大人 2 位 $50\times2=100$ 元 ＋ 小六學生 Leo 30 元 ＋ 4 歲 Mia 未滿 6 歲免費 $= 130$ 元）
+
+🔍 **審題關鍵**：算清楚林家四口人各自的身分與年齡：爸媽 2 個大人、12 歲小六生 Leo 算學生票、4 歲妹妹 Mia 符合 `under 6 years old` 免費！
+
+📐 **解題步驟**：
+
+1. Mr. and Mrs. Lin 為 2 位成人（adults）：$50 \times 2 = 100$ 元。
+2. 12 歲的 Leo 是六年級學生（student）：學生票 $30$ 元。
+3. 4 歲的 Mia 未滿 6 歲（under 6 years old），符合 `FREE`（免費 0 元）；穿萬聖節服裝是送免費南瓜餅乾，門票本身仍照年齡收費。
+4. 全家總票價 $= 100 + 30 + 0 = 130$ 元。
+
+🧠 **觀念說明**：結合英語海報細節掃描（Scanning）與生活數學計價，是小六英語統測與 GEPT 初級最具代表性的素養題。
+
+✔️ **檢查方法**：$50 + 50 + 30 + 0 = 130$ ✔。
+
+⚠️ **易錯提醒**：誤以為 4 歲 Mia 也要買 30 元學生票算成 160 元，或誤以為穿萬聖節裝扮連門票都免費（海報寫的是送免費南瓜餅乾 `get a free pumpkin cookie`！）。
+
+🔁 **舉一反三**：請問這場派對總共舉辦幾個小時？（答：從 10:00 a.m. 到 3:00 p.m.，共 5 個小時！）
+
+📖 **回課文複習**：本頁「活動海報閱讀（Poster Reading）秒殺步驟」。
+
+</details>
+
 ### 📋 考前一頁複習：本單元易錯清單
 
 - 第 5 題（活動和食物配對）：rice dumplings 就是粽子。
@@ -1137,6 +1321,10 @@ Dragon Boat Festival 吃粽子（rice dumplings）；Moon Festival 賞月、吃�
 - 第 22 題（節日配對、閱讀邀請卡）：把 Place 的地址當成時間。
 - 第 23 題（節日配對、閱讀邀請卡）：答成 I'm March 3rd.（我是三月三日）意思錯誤。
 - 第 24 題（節日配對、閱讀邀請卡）：只寫 Moon Festival, September 17th.，沒有寫成完整句子。
+- 第 25 題（in/on/at 複合時間填空、日期序數拼寫辨析）：選 A 是看到 `evening` 就直覺填 `in`，忽略前面有 `Friday` 限定特定一天！
+- 第 26 題（in/on/at 複合時間填空、日期序數拼寫辨析）：選 A 或 C 直接在原字後面硬加 th 寫成 `nineth`、`twelveth`。
+- 第 27 題（節日習俗語境推理、活動海報票價與時間判讀）：不認識單字 `pomelo`（柚子）也沒關係，光看 `full moon` 和 `moon cakes` 一樣能秒選 C！
+- 第 28 題（節日習俗語境推理、活動海報票價與時間判讀）：誤以為 4 歲 Mia 也要買 30 元學生票算成 160 元，或誤以為穿萬聖節裝扮連門票都免費（海報寫的是送免費南瓜餅乾 `get a free pumpkin cookie`！）。
 
 ### ✅ 答案速查（寫完訂正用）
 
@@ -1165,6 +1353,10 @@ Dragon Boat Festival 吃粽子（rice dumplings）；Moon Festival 賞月、吃�
 | 22 | (1) It's on October 31st (Friday) at 6:30 p.m. (2) She should wear a costume. | Unit 5：日期介系詞。 |
 | 23 | A. It's on March 3rd. | Unit 5：When is …? 的回答。 |
 | 24 | Example: Please come to my Moon Festival barbecue on September 17th. We will eat mooncakes and look at the moon together! | Unit 5：臺灣節日的英文和習俗。 |
+| 25 | B. on ; at ; in | 本頁「時間介系詞終極防雷」。 |
+| 26 | B. ninth ; twelfth | 本頁「序數（Ordinal Numbers）拼字變化口訣」。 |
+| 27 | C. Moon Festival | 本頁「中西節慶文化配對」對照表。 |
+| 28 | NTD 130（大人 2 位 $50\times2=100$ 元 ＋ 小六學生 Leo 30 元 ＋ 4 歲 Mia 未滿 6 歲免費 $= 130$ 元） | 本頁「活動海報閱讀（Poster Reading）秒殺步驟」。 |
 
 </details>
 

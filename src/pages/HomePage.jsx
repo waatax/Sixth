@@ -136,6 +136,23 @@ const HomePage = () => {
 
             {/* Quick Fast Jump Action Buttons：手機兩欄等大按鈕，觸控範圍至少 44px */}
             <div className="hero-actions grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 mt-4">
+              {/* 🏆 統測頂標與全版本專區 */}
+              <Link
+                to="/top-standard"
+                onClick={() => { triggerHaptic('medium'); playSound('ios_tap'); }}
+                className="ios-pressable flex items-center gap-1.5 text-xs font-black py-2 px-3.5"
+                style={{
+                  borderRadius: 'var(--radius-md)',
+                  background: 'linear-gradient(135deg, #d97706 0%, #b45309 100%)',
+                  color: '#ffffff',
+                  boxShadow: '0 3px 10px rgba(217, 119, 6, 0.38)',
+                  border: 'none',
+                  textDecoration: 'none'
+                }}
+              >
+                <span>🏆 統測頂標全版本</span>
+              </Link>
+
               {/* 🎮 學習遊戲 (全科闖關＆課本參考書) */}
               <Link
                 to="/duolingo?play=1"

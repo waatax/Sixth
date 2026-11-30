@@ -2,6 +2,8 @@ import { lazy } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import MainLayout from './components/layout/MainLayout';
 const HomePage = lazy(() => import('./pages/StudyStudio'));
+const Grade6HomePage = lazy(() => import('./pages/HomePage'));
+const TopStandardArenaPage = lazy(() => import('./pages/TopStandardArenaPage'));
 import { GamificationProvider } from './context/GamificationContext';
 import PetCompanionWidget from './components/gamification/PetCompanionWidget';
 import './App.css';
@@ -32,6 +34,8 @@ function App() {
         <Route path="/" element={<MainLayout />}>
           <Route index element={<HomePage />} />
           <Route path="practice" element={<HomePage />} />
+          <Route path="grade6" element={<Grade6HomePage />} />
+          <Route path="top-standard" element={<TopStandardArenaPage />} />
           <Route path="duolingo" element={<DuolingoLearnPage />} />
           <Route path="learn-path" element={<DuolingoLearnPage />} />
           <Route path="subject/:subjectId" element={<SubjectPage />} />

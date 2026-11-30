@@ -39,7 +39,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Island />} />
-      {["map", "explore", "explore/:lessonId", "games", "games/:gameId", "check", "me", "guide"].map((path) => (
+      {["island", "map", "explore", "explore/:lessonId", "games", "games/:gameId", "check", "me", "guide"].map((path) => (
         <Route key={path} path={path} element={<Island />} />
       ))}
       <Route

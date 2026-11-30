@@ -443,6 +443,48 @@
 
 </details>
 
+## 🏆 108 課綱全版本教材對照與統測頂標攻略
+
+> 📌 **課綱核心對齊**：英-E-B1 / Ab-III-3 精熟自然發音長短母音與複合子音規則、構詞字首字尾（un-, re-, -er）及長文圖表閱讀理解策略　｜　🎯 **評量定位**：6下期中考核心（第1次段考）＋ 小六英語學力統測與 GEPT 初級閱讀聽力關鍵
+
+### 📚 各審定版本單元切入點與段考核對表
+
+各審定本均依教育部 108 課綱編寫，但單元名稱、生活情境與練習題側重略有不同。溫習時可對照下表，把不同版本的優勢題型一次學齊（實際考試範圍仍請以學校老師公告為準）：
+
+| 教材版本 | 常見單元切入與生活情境 | 段考（期中／期末）命題焦點 | 跨版本自學檢核重點 |
+| :--- | :--- | :--- | :--- |
+| **康軒版 Wonder World** | 自然發音長母音組合（a_e / ai / ay, ee / ea, i_e / igh, o_e / oa / ow）與短文主旨細節閱讀 | 極常考選出畫線部分發音相同或不同的單字（如 cake / rain / cat），以及短文 5W1H 閱讀題組 | 看到字尾有不發音的魔術 e（Magic e，如 `cake, bike, hope, cute`），前面的母音就念字母原本的名字（長母音）！ |
+| **南一版 Follow Me** | 無聲與有聲子音群（ch / sh, th 清濁音, ph 發 /f/, wh, kn 不發音 k）與前後文猜詞義 | 側重 `photo / elephant` 的 `ph` 發 `/f/`、`know / knife` 的 `k` 不發音，以及 `three`（無聲）vs. `this / mother`（有聲）辨析 | `kn-` 開頭如 `knee, knife, knock, know`，第一個字母 `k` 永遠靜音不發音，直接念 `/n/`！ |
+| **翰林版 Dino / Here We Go** | 閱讀三大神技：Skimming（略讀抓主旨）、Scanning（掃描找時間價錢細節）、Context Clues（上下文推論生字） | 側重時刻表（Train / Bus Schedule）、餐廳菜單（Menu）與電子郵件信件閱讀理解 | 做閱讀題組「先讀題目題幹圈關鍵字，再回文章定位找線索」，比從頭傻傻查每個生字快三倍！ |
+| **何嘉仁版 Super Fun / e-Star** | 構詞法小魔法：否定字首 `un-`（unhappy, unfair）、重複字首 `re-`（reuse, rewrite）與人物字尾 `-er / -or`（teacher, actor） | 側重透過字根字首拆解沒背過的新單字，輕鬆擴充國一 1200 核心單字量 | 環保 3R `reduce, reuse, recycle` 裡的 `re-` 代表「再一次、重新」；`uncomfortable` 的 `un-` 代表「不、相反」！ |
+| **朗文 Longman ／ 敦煌 Caves 雙語版** | 跨領域科普短文閱讀、雙向對話邏輯推論與圖文配對（Signs & Notices 公共標誌） | 側重博物館與捷運常見英文告示牌（No eating or drinking / Keep quiet / Wet floor）情境判讀 | 看到 `What is the main idea of this reading?` 要選涵蓋整篇重點的總結句，不能選只出現在某一行的細節句！ |
+
+### 📊 自然發音（Phonics）高頻母音子音規則與閱讀三大策略完整對照表
+
+| 發音或閱讀類別 | 字母組合與核心規則 | 必背代表單字組 | 段考與統測頂標常見陷阱 |
+| :--- | :--- | :--- | :--- |
+| 長母音 vs. 短母音 | 短母音閉音節（`cap, kit, hop`）；加 Magic `e` 或雙母音變長母音（`cape, kite, hope, boat, team`） | 長 A：`cake, train, play`｜長 E：`bee, sea`｜長 I：`five, night`｜長 O：`home, coat` | 小心特例：`have` 的 a 發短母音 `/æ/`、`bread / head` 的 `ea` 發短母音 `/ɛ/`（跟 `tea / read` 不同！） |
+| 特殊子音組合 | `ph` 發 `/f/`；`kn-` 的 `k` 不發音；`wr-` 的 `w` 不發音；`th` 分無聲與有聲 | `phone, dolphin` (`/f/`)｜`knife, know` (`/n/`)｜`write, wrong` (`/r/`)｜`thin` vs. `that` | 把 `know` 誤念出 `/k/` 音，或把 `bread`（短母音）跟 `meat`（長母音）選成同音！ |
+| 構詞字首字尾魔法 | `un-` ＝ 不、相反；`re-` ＝ 再次；`V + -er/-or` ＝ 做該動作的人 | `kind -> unkind`, `pack -> unpack`｜`tell -> retell`, `use -> reuse`｜`bake -> baker`, `visit -> visitor` | `cook` 本身就是「廚師」，而 `cooker` 指的是「爐具鍋具」，這是超經典單字陷阱！ |
+| 閱讀理解三大策略 | **Skimming** 抓全篇主旨；**Scanning** 掃描數字時間；**Context** 前後文猜字 | 題問 `main idea / best title` 看首尾段；題問 `How much / What time` 掃描數字表 | 拿文章裡沒提過的個人想像過度腦補，或用局部細節當全篇標題 |
+
+### 🧭 段考滿分 ➔ 學力統測頂標（PR88+）三階破題藍圖
+
+```text
+┌──────────────────────────┐    ┌────────────────────────────┐    ┌────────────────────────────┐
+│ 第一關：自然發音秒辨      │ ➔ │ 第二關：字首字尾拆單字      │ ➔ │ 第三關：統測長文圖表攻略    │
+│ Magic e 與 ai/ee/oa 長音 │    │ un-(不) / re-(再) / -er(人)│    │ 先讀題目圈 Wh- 與數字關鍵字│
+│ 抓特例：bread短音、kn靜音│    │ 小心 cook(廚師)≠cooker(鍋) │    │ 主旨看首尾段；細節回文定位 │
+└──────────────────────────┘    └────────────────────────────┘    └────────────────────────────┘
+```
+
+### 🚀 邁向統測頂標（精熟 A++）：跨概念整合與秒殺驗算心法
+
+- **發音辨析必背「兩大叛徒特例」**：一般 `ea` 多發長母音 `/i/`（如 `eat, sea, team, clean`），但 **`bread, head, weather, heavy, breakfast`** 的 `ea` 發短母音 `/ɛ/`！一般 `oo` 在 `food, moon, school` 發長音 `/u/`，但在 **`book, look, cook, good, foot`** 發短音 `/ʊ/`！考卷最愛把這兩組混在一起考。
+- **火車／公車時刻表閱讀防雷**：題目說「Amy 在 9:15 抵達車站，她想搭最快的一班車去臺中，幾點會到達臺中？」——9:15 到車站代表 **9:10 發車的那班已經開走了不能搭**，必須選 9:15 之後發車的第一班，再看該班次對應的「抵達時間（Arrival Time）」！
+- **上下文猜生字（Context Clues）靠轉折詞與舉例詞**：看到生字後面有 `such as / like`（例如），看後面熟悉的例子就知道生字類別；看到 `but / however`（但是），前後句意思相反，直接用反義推敲！
+- **公共標誌（Signs）秒配場景**：`Keep quiet` 配圖書館 `library`；`Do not feed the animals` 配動物園 `zoo`；`Fasten your seatbelt` 配飛機或汽車；`Buy one, get one free`（買一送一）配商店超市！
+
 ## 🧩 段考回推補強：考卷會考、容易漏掉的觀念
 
 ### 自然發音和子音群
@@ -482,6 +524,20 @@ library（圖書館）、opens（開門）、closes（關門）、freezing（極
 - **字首 re-**：表示「再一次」，redo（再做一次）、rewrite（重寫）、reuse（再使用）。
 - **連接詞**：and（和、而且）、but（但是，前後相反）、so（所以，表示結果）、because（因為，表示原因）。I was tired, so I went to bed early. I went to bed early because I was tired.
 - **Magic e（不發音的 e）**：字尾加 e，前面的母音變成長母音：cap → cape、kit → kite、hop → hope、cut → cute。
+
+### 自然發音高頻特例大集合：`ea`、`oo`、`kn-` 與 `ph` 一表打通
+
+自然發音（Phonics）不只能幫你背單字，更是大考辨音題的得分利器，請特別留心四組常考對比：
+1. **`ea` 的雙面發音**：念長音 `/i/` 的有 `tea, sea, read (現在式), teacher, beach`；念短音 `/ɛ/` 的有 **`bread, head, sweater, weather, healthy, breakfast`**（早餐吃麵包看天氣保持健康！）。
+2. **`oo` 的長短對比**：念長音 `/u/` 的有 `moon, spoon, zoo, cool, pool`；念短音 `/ʊ/` 的有 **`book, look, cook, good, wood, foot`**（站在木頭上看好書做菜！）。
+3. **隱形不發音字母**：`knife, knee, knock, know` 的 **k 不發音**；`write, wrong, wrap` 的 **w 不發音**。
+4. **`ph` 永遠念 `/f/`**：`photo, phone, elephant, dolphin, typhoon` 都發 `/f/` 的音！
+
+### 時刻表與買一送一海報閱讀：看懂條件限制不掉坑
+
+英語素養題組喜歡結合真實生活表格（如火車時刻表 `Schedule`、點餐單 `Menu`、促銷傳單 `Flyer`）：
+- **時刻表兩欄別看錯**：`Departure` 是**出發時間**，`Arrival` 是**抵達時間**；若某人 `arrives at the station at 10:05`，只能搭乘 `10:05`（含）以後出發的班次。
+- **促銷用語必背**：`Buy one, get one free`（買一送一，拿 2 個只付 1 個的錢！）、`half price / 50% off`（半價五折）、`weekdays`（平日週一至週五）vs. `weekends`（週末週六與週日）！
 
 ## 📚 必備知識補充（題庫、講義、例題逐題回推）
 
@@ -710,6 +766,8 @@ happy（快樂）➔ unhappy（不快樂）；fair（公平）➔ unfair（不�
 | **閱讀策略** | skimming / scanning、公告閱讀 | 22、23 |
 | **構詞與發音** | 字尾 -er/-or/-ist、字首 re-、magic e | 24、25、26 |
 | **連接詞** | so / because / but | 27、28 |
+| **自然發音規則與構詞字首推理** | 母音特例辨音、un-/re- 字首語意推論 | 29、30 |
+| **時刻表掃描與促銷傳單閱讀推論** | 火車班次出發抵達判讀、平日週末買一送一計算 | 31、32 |
 
 **第 7 題**【選擇・課綱】　Which word has a long vowel sound?
 
@@ -1262,6 +1320,130 @@ happy（快樂）➔ unhappy（不快樂）；fair（公平）➔ unfair（不�
 
 </details>
 
+**第 29 題**【選擇・課綱】　Look at the underlined vowel letters in each pair of words. Which pair has the SAME vowel sound?
+
+**A.** br[ea]d  /  t[ea]cher  
+**B.** m[oo]n   /  c[oo]k  
+**C.** tr[ai]n  /  c[a]ke  
+**D.** k[i]te   /  s[i]x
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** C. tr[ai]n  /  c[a]ke
+
+🔍 **審題關鍵**：檢查 A 的 `bread` 是短母音特例、B 的 `cook` 是短音特例、D 一個有魔術 e 一個沒有；C 的 `ai` 和 `a_e` 都發長母音 A！
+
+📐 **解題步驟**：
+
+1. A 錯誤：`bread` 的 ea 發短音 `/ɛ/`，`teacher` 的 ea 發長音 `/i/`，發音不同。
+2. B 錯誤：`moon` 的 oo 發長音 `/u/`，`cook` 的 oo 發短音 `/ʊ/`，發音不同。
+3. C 正確：`train` 的雙母音 `ai` 與 `cake` 的魔術 e 結構 `a_e` 皆發長母音 `/e/`，發音完全相同！
+4. D 錯誤：`kite` 的 `i_e` 發長音 `/aɪ/`，`six` 的 `i` 發短音 `/ɪ/`。
+
+🧠 **觀念說明**：熟記長母音同音家族（`a_e = ai = ay`）與 `bread / cook` 兩大短音特例，辨音題一秒破關。
+
+✔️ **檢查方法**：train /treɪn/ 與 cake /keɪk/ 母音完全一致 ✔。
+
+⚠️ **易錯提醒**：看到拼字一樣都是 `ea`（A）或都是 `oo`（B）就誤以為發音相同！
+
+🔁 **舉一反三**：請問 `kn`ife 的第一個發音子音，和 `n`ose 一樣還是和 `k`ite 一樣？（答：和 `nose` 一樣發 `/n/`，因為 `knife` 的 k 不發音！）
+
+📖 **回課文複習**：本頁「自然發音高頻特例大集合」。
+
+</details>
+
+**第 30 題**【選擇・課綱】　Read the Earth Day tip: "To save our Earth, please don't throw away clean glass bottles after using them once. We can wash and ______ them! Also, remember to turn off the lights; wasting power is ______ to polar bears." Choose the best words to fill in the blanks.
+
+**A.** rewrite ; happy  
+**B.** reuse ; unkind  
+**C.** unpack ; reuse  
+**D.** retell ; comfortable
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** B. reuse ; unkind
+
+🔍 **審題關鍵**：字首 `re-` 表示「再一次」，把乾淨玻璃瓶洗一洗「重複使用」叫什麼？字首 `un-` 表示「不」，浪費電力對北極熊是「不友善的」！
+
+📐 **解題步驟**：
+
+1. 第一格：前文說不要用一次就丟掉乾淨玻璃瓶，洗乾淨後可以「再次使用」，`re-`（再次）＋ `use`（使用）＝ `reuse`。
+2. 第二格：浪費電力加劇暖化，對北極熊是「不友善、殘忍的」，`un-`（不）＋ `kind`（友善的）＝ `unkind`。
+3. 兩格語意與構詞邏輯皆吻合的只有 B。
+
+🧠 **觀念說明**：善用字首 `re-` 與 `un-` 加上前後文線索（Context Clues），能精準判斷詞義與正向／負向態度。
+
+✔️ **檢查方法**：wash and reuse glass bottles / unkind to polar bears 語意通順 ✔。
+
+⚠️ **易錯提醒**：選 A 把 `re-` 配錯動詞變成 `rewrite`（重寫玻璃瓶），語意不通。
+
+🔁 **舉一反三**：題目若寫 "My uncle works in a restaurant. He makes delicious pasta. He is a great ______." 該選 `cook` 還是 `cooker`？（答：`cook` 廚師！`cooker` 是炊具爐子！）
+
+📖 **回課文複習**：本頁「構詞字首字尾魔法」對照表。
+
+</details>
+
+**第 31 題**【閱讀・課綱】　Read the train schedule from Taipei to Hualien: 【Train 408】 Departs 08:50 → Arrives 11:00 ｜ 【Train 412】 Departs 09:30 → Arrives 11:55 ｜ 【Train 418】 Departs 10:15 → Arrives 12:30. — Kevin got to Taipei Main Station at 09:05 a.m. He took the earliest train he could catch to Hualien. Which train did Kevin take, and what time did he arrive in Hualien?
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** Train 412 ; he arrived in Hualien at 11:55 a.m.
+
+🔍 **審題關鍵**：Kevin 在 `09:05` 才到台北車站，08:50 出發的 408 次火車已經開走了！他能搭到的最早一班是哪一班？
+
+📐 **解題步驟**：
+
+1. 定位抵達車站時間：Kevin `09:05` 到達車站，因此 `08:50` 發車的 Train 408 已錯過無法搭乘。
+2. 比較後續班次：`09:30` 發車的 Train 412 比 `10:15` 的 Train 418 更早，因此他搭乘 Train 412。
+3. 查閱 Train 412 的 `Arrives`（抵達時間）欄，可知他在 `11:55 a.m.` 抵達花蓮。
+
+🧠 **觀念說明**：時刻表題目專門考驗學生是否看懂「到站時間晚於首班發車時間」的真實生活邏輯。
+
+✔️ **檢查方法**：09:05 < 09:30 (Train 412) → Arrives 11:55 ✔。
+
+⚠️ **易錯提醒**：看到 `earliest train`（最早的一班車）沒看 Kevin 幾點才到車站，直接抄第一列 Train 408！
+
+🔁 **舉一反三**：請問 Kevin 搭的這班 Train 412 從台北開到花蓮一共行駛了幾小時幾分鐘？（答：從 09:30 到 11:55，共 2 小時 25 分鐘）
+
+📖 **回課文複習**：本頁「時刻表與買一送一海報閱讀：看懂條件限制不掉坑」。
+
+</details>
+
+**第 32 題**【選擇・課綱】　Read the juice shop sign: 【Happy Fruit Bar】 Apple Juice: NTD 60 / Mango Smoothie: NTD 80. ★ Special Offer: "Buy One, Get One Free" on Mango Smoothies on WEEKENDS (Saturday & Sunday) only! — Today is Wednesday. Nina wants to buy 2 Mango Smoothies for her mom and herself. How much does she need to pay?
+
+**A.** NTD 60  
+**B.** NTD 80  
+**C.** NTD 120  
+**D.** NTD 160
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** D. NTD 160
+
+🔍 **審題關鍵**：睜大眼睛看限定條件！買一送一只限 `WEEKENDS (Saturday & Sunday) only`，今天卻是 `Wednesday`（星期三平日）！
+
+📐 **解題步驟**：
+
+1. 檢查優惠日期限制：芒果冰沙買一送一僅限週末（Saturday & Sunday only）。
+2. 核對今天星期幾：題目明確寫 `Today is Wednesday`（星期三屬平日 weekdays，不適用週末優惠）。
+3. 因此買 2 杯芒果冰沙必須按原價計算：$80 \times 2 = 160$ 元，故選 D。
+
+🧠 **觀念說明**：閱讀廣告傳單最重要的素養就是看清楚 `only`、`weekdays / weekends` 等適用條件，不掉入促銷大字陷阱。
+
+✔️ **檢查方法**：星期三無優惠：$80 \times 2 = 160$ ✔（若改在星期日買才是 80 元）。
+
+⚠️ **易錯提醒**：選 B（NTD 80）是看到 `Buy One, Get One Free` 就直接算半價，完全漏看 `weekends only` 與 `Today is Wednesday`！
+
+🔁 **舉一反三**：如果 Nina 改在星期六（Saturday）去買 2 杯芒果冰沙和 1 杯蘋果汁，總共要付多少元？（答：芒果冰沙 2 杯買一送一只要 80 元 ＋ 蘋果汁 60 元 $= 140$ 元！）
+
+📖 **回課文複習**：本頁「促銷用語必背」說明。
+
+</details>
+
 ### 📋 考前一頁複習：本單元易錯清單
 
 - 第 7 題（magic e 和子音群）：e 本身不發音。
@@ -1286,6 +1468,10 @@ happy（快樂）➔ unhappy（不快樂）；fair（公平）➔ unfair（不�
 - 第 26 題（字尾 -er/-or/-ist、字首 re-、magic e）：以為加任何字尾都會改變母音。
 - 第 27 題（so / because / but）：看到因果關係就選 because，忽略位置。
 - 第 28 題（so / because / but）：寫成 Because I was sick I stayed home 沒有逗號（放句首時要加逗號）。
+- 第 29 題（母音特例辨音、un-/re- 字首語意推論）：看到拼字一樣都是 `ea`（A）或都是 `oo`（B）就誤以為發音相同！
+- 第 30 題（母音特例辨音、un-/re- 字首語意推論）：選 A 把 `re-` 配錯動詞變成 `rewrite`（重寫玻璃瓶），語意不通。
+- 第 31 題（火車班次出發抵達判讀、平日週末買一送一計算）：看到 `earliest train`（最早的一班車）沒看 Kevin 幾點才到車站，直接抄第一列 Train 408！
+- 第 32 題（火車班次出發抵達判讀、平日週末買一送一計算）：選 B（NTD 80）是看到 `Buy One, Get One Free` 就直接算半價，完全漏看 `weekends only` 與 `Today is Wednesday`！
 
 ### ✅ 答案速查（寫完訂正用）
 
@@ -1316,6 +1502,10 @@ happy（快樂）➔ unhappy（不快樂）；fair（公平）➔ unfair（不�
 | 26 | A. kit → kite | Unit 6：Magic e。 |
 | 27 | A. so | Unit 6：連接詞。 |
 | 28 | I stayed home because I was sick. | Unit 6：連接詞。 |
+| 29 | C. tr[ai]n  /  c[a]ke | 本頁「自然發音高頻特例大集合」。 |
+| 30 | B. reuse ; unkind | 本頁「構詞字首字尾魔法」對照表。 |
+| 31 | Train 412 ; he arrived in Hualien at 11:55 a.m. | 本頁「時刻表與買一送一海報閱讀：看懂條件限制不掉坑」。 |
+| 32 | D. NTD 160 | 本頁「促銷用語必背」說明。 |
 
 </details>
 

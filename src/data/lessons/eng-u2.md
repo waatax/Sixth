@@ -460,6 +460,56 @@
 
 </details>
 
+## 🏆 108 課綱全版本教材對照與統測頂標攻略
+
+> 📌 **課綱核心對齊**：英-E-A1、英-E-B1（108 課綱國小高年級第三學習階段英語文領綱：過去簡單式、旅遊經歷與故事敘述）　｜　🎯 **評量定位**：六年級上學期第二次段考（期末考）／各縣市英語學力檢測過去式核心必考
+
+### 📚 各審定版本單元切入點與段考核對表
+
+各審定本均依教育部 108 課綱編寫，但單元名稱、生活情境與練習題側重略有不同。溫習時可對照下表，把不同版本的優勢題型一次學齊（實際考試範圍仍請以學校老師公告為準）：
+
+| 教材版本 | 常見單元切入與生活情境 | 段考（期中／期末）命題焦點 | 跨版本自學檢核重點 |
+| :--- | :--- | :--- | :--- |
+| **康軒版 Wonder World** | Where Were You Yesterday? & What Did You Do Last Weekend? 串聯昨日行蹤與週末戶外體驗 | 過去式 be 動詞 was／were 與一般動詞過去式（規則 -ed 與常見不規則 went、saw、ate、had）的分流判斷，嚴禁 was 與一般動詞原形混搭 | 遮住選項自測：Were you at home?（無一般動詞用 Were）對比 Did you stay home?（有原形動詞 stay 用 Did）能否一秒區分 |
+| **南一版 Follow Me** | My Family Trip & Past Adventures 以寒暑假環島旅遊日記、博物館校外教學為情境主軸 | 規則動詞過去式四大拼字規則（直接 +ed、字尾 e +d、子音 + y 去 y +ied、短母音 + 單子音重複字尾 +ed 如 stopped、shopped、planned） | 默寫 study → studied、play → played、stop → stopped 三組對照，確認「子音 + y」與「短母音單子音」沒有漏掉字尾變化 |
+| **翰林版 Dino / Here We Go** | Fun at the Night Market / Amusement Park 結合臺灣夜市美食、遊樂園設施與昨日活動問答 | 高頻不規則動詞過去式配對（go→went、see→saw、eat→ate、drink→drank、buy→bought、take→took、ride→rode）及 Did 問答句動詞還原 | 將不規則動詞依韻腳分組背誦（buy-bought / bring-brought / catch-caught / teach-taught），避免考場拼成 buyed 或 taked |
+| **何嘉仁版 Super Fun / e-Star** | Story Time & Historical Moments 融入繪本故事改寫、規則動詞字尾 -ed 三種發音辨析（/t/、/d/、/ɪd/） | -ed 讀音規則（無聲子音後讀 /t/、有聲子音與母音後讀 /d/、字尾音為 /t/ 或 /d/ 後讀 /ɪd/）以及過去時間副詞 ago、last、yesterday 精準定位 | 朗讀 watched（/t/）、cleaned（/d/）、visited／needed（/ɪd/），確認只有原形字尾發 /t/ 或 /d/ 音時才多唸一個 /ɪd/ 音節 |
+| **朗文 Longman ／ 敦煌 Caves 雙語版** | Journal Writing & Memorable Experiences 長篇旅遊明信片、跨時態（現在習慣 vs 昨天特例）對比閱讀 | 同一段落中「平時習慣（usually + 現在式）」與「昨日突發事件（yesterday / last night + 過去式）」的雙時態切換，以及拼字同形異音字 read（/rid/ → /rɛd/）與不變形字 put／cut／hurt | 讀到 He usually walks to school, but yesterday he took a bus. 時，畫出時間轉折詞 but yesterday 檢核前後兩句動詞時態 |
+
+### 📊 過去簡單式「was／were 狀態系統」與「Did／V-ed 動作系統」雙軌全對照表
+
+| 句型與變化類別 | 適用條件與結構公式 | 標準高分例句（正確示範） | 段考最常失分的混淆陷阱 |
+| :--- | :--- | :--- | :--- |
+| 過去式 Be 動詞系統（was／were） | 句中「沒有一般動作動詞」，只有地點、身分、形容詞狀態或 There was／were 時使用；I／he／she／it／單數用 was，you／we／they／複數用 were | Were you tired after the camp last Friday? Yes, I was. My classmates were tired, too. | 看到過去時間就把 was 當萬用貼紙貼在一般動詞前，寫出 I was went home 或 Did you were happy? 等嚴重混搭句 |
+| 規則動詞過去式拼字與發音（-ed） | 一般 +ed（walked）；e 結尾 +d（lived）；子音+y 去 y+ied（studied、cried）；短母音+單子音雙寫字尾+ed（stopped、dropped） | Weplanned a picnic, carried some snacks, and stopped by the lake two days ago. | 把 enjoy／play（母音+y）誤改為 enjoied／plaied；或誤以為所有 -ed 結尾都發 /ɪd/（其實只有 wanted、needed、visited 等 t／d 結尾才唸 /ɪd/） |
+| 不規則動詞過去式核心家族 | 不加 -ed，須熟記專屬過去式：go→went、see→saw、eat→ate、have→had、buy→bought、take→took、swim→swam、sing→sang、write→wrote | Last Sunday, Mia went to Tainan, ate beef soup, bought postcards, and took many photos. | 受規則變化干擾而自創 goed、eated、buyed、teached；或忽略 read／put／cut 的過去式拼法與原形相同（He read a book last night. 正確無誤！） |
+| 助動詞 Did／didn’t 問答與還原鐵律 | 疑問句：(Wh-) + did + 主詞 + 原形動詞（V）？否定句：主詞 + didn’t + 原形動詞（V） | What did Ben do yesterday morning? He didn’t go jogging; he stayed home and cleaned his room. | 在 Did 或 didn’t 後面仍寫過去式動詞（如 What did Ben did? 或 He didn’t went.），忘記助動詞出現後主要動詞必須退回原形 |
+
+### 🧭 段考滿分 ➔ 學力統測頂標（PR88+）三階破題藍圖
+
+```text
+┌────────────────────────────────────────────────────────────────────────┐
+│ 【第一關：鎖定過去時間信號】yesterday / last night / ... ago / this morning  │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ 【第二關：判斷句中有無「一般動作動詞」（go, eat, play, stay...）？】           │
+│  ├─ 無動作（只有形容詞/地點/名詞）➔ 走 Be 動詞軌：單數 was / 複數與 you 用 were │
+│  └─ 有動作動詞 ➔ 走一般動詞軌：肯定句變過去式（規則 -ed 或不規則 went/saw/ate） │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ 【第三關：疑問與否定請出 Did / didn't】只要 Did 現身 ➔ 後方動詞 100% 還原原形！ │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### 🚀 邁向統測頂標（精熟 A++）：跨概念整合與秒殺驗算心法
+
+- **第一招：「Be 動詞 vs 一般動詞」楚河漢界二分法**：下筆前先找空格後面是什麼詞——如果後面是形容詞（happy、sick、busy）、介系詞地點（at the zoo、in Taipei）或名詞身分，整句沒有動作，必定選 was／were（否定 wasn’t／weren’t）；如果後面是原形動作動詞（go、visit、eat、watch），疑問與否定必定選 Did／didn’t，兩套系統絕不跨界混用。
+- **第二招：高頻不規則動詞「四大變身記憶群組」**：把零散單字歸類成四組秒記：① **A-A-A 同形群**（put→put、cut→cut、hurt→hurt，以及同形異音 read /rid/ → read /rɛd/，當三單主詞 He read a book 沒加 -s 時，必為過去式！）；② **母音 i 變 a 群**（swim→swam、sing→sang、drink→drank、begin→began、run→ran、sit→sat）；③ **-ought／-aught 群**（buy→bought、bring→brought、think→thought、catch→caught、teach→taught）；④ **日常高頻旅遊群**（go→went、see→saw、eat→ate、have→had、take→took、make→made、ride→rode、come→came）。
+- **第三招：規則動詞 -ed 發音「摸喉嚨 + t/d 尾音」秒殺法**：聽力與字音選擇題考 -ed 發音時，先看原形動詞最後一個發音是不是 /t/ 或 /d/（如 want、need、visit、wait、paint）——若是，必讀 **/ɪd/**；若不是，再看字尾子音是否震動聲帶：無聲子音（p、k、f、s、sh、ch，如 helped、cooked、washed、watched）配無聲 **/t/**；有聲子音與母音（b、g、l、m、n、v、y，如 cleaned、played、lived、called）配同為有聲的 **/d/**。
+- **第四招：雙時態對比題「時間路標切割術」**：進階克漏字與閱讀題常把兩個時間點寫在同一句（例如 Jenny usually ______ milk for breakfast, but she ______ juice this morning.），作答時用斜線從連接詞 but 切開，前半對準 usually 用現在三單 drinks，後半對準已過去的 this morning 用過去式 drank，不被前半句時態誤導。
+
 ## 🧩 段考回推補強：考卷會考、容易漏掉的觀念
 
 ### was 和 were 的使用
@@ -509,6 +559,19 @@ watch → watched，listen → listened，clean → cleaned，bake → baked，s
 - **Did 問句的回答**：Did you go out? — No, I didn't. I stayed home. 回答的第二句也要用過去式。
 - **-ed 的三種發音（延伸）**：/t/（watched、helped）、/d/（played、cleaned）、/ɪd/（wanted、needed：原形字尾是 t 或 d 時）。
 - **時間線索決定時態**：yesterday、last week、two days ago → 過去式；every day、usually → 現在式。
+
+### 過去簡單式規則動詞拼字四定律、不規則動詞核心表與 -ed 發音規則
+
+當句中出現明確表示「過去已結束時間」的時間副詞——如 **yesterday**（昨天）、yesterday morning／afternoon、**last night**（昨晚）、last weekend／week／month／year、**two days ago**（兩天前，注意 ago 放時間量後面）、just now（剛才）或已過去的 this morning——全句動詞必須改用**過去簡單式**。
+1. **規則動詞加 -ed 四大拼字定律**：① 一般動詞直接加 -ed（walk → walked、clean → cleaned、watch → watched）；② 字尾已有不發音 e 只加 -d（live → lived、dance → danced、bake → baked）；③ **「子音字母 + y」去 y 加 -ied**（study → studied、cry → cried、carry → carried、try → tried；但母音 + y 如 play → played、stay → stayed、enjoy → enjoyed 直接加 -ed）；④ **單音節「短母音 + 單一子音」重複字尾子音再加 -ed**（stop → **stopped**、shop → **shopped**、drop → dropped、plan → **planned**、jog → jogged）。
+2. **段考必背不規則動詞表**：go → **went**、see → **saw**、eat → **ate**、have／has → **had**、buy → **bought**、take → **took**、do／does → **did**、make → **made**、ride → **rode**、write → **wrote**、swim → **swam**、drink → **drank**、sing → **sang**、run → **ran**、get → **got**、come → **came**、give → **gave**、teach → **taught**、catch → **caught**、fly → **flew**、know → **knew**；另有拼字不變的 **read → read**（讀音由 /rid/ 變 /rɛd/）、put → put、cut → cut、hurt → hurt。
+3. **字尾 -ed 三種發音**：原形字尾音為 /t/、/d/ 時讀 **/ɪd/**（wanted、needed、visited）；無聲子音後讀 **/t/**（watched、washed、helped、cooked）；有聲子音與母音後讀 **/d/**（played、cleaned、lived）。
+
+### 過去式 Be 動詞（was／were）與助動詞（Did + 主詞 + 原形動詞）的分流與問答句型
+
+過去簡單式最關鍵的文法分水嶺，是區分 **「狀態／位置（was／were）」** 與 **「動作事件（Did／過去式動詞）」**：
+- **was／were 的用法**：當句中描述過去的身分、心情狀態或所在位置（沒有一般動作動詞）時使用。第一人稱單數 I 與第三人稱單數（he、she、it、my mom、the weather）搭配 **was**（否定 wasn’t）；第二人稱 you 與所有複數主詞（we、they、the children、people）搭配 **were**（否定 weren’t）。例如：Where were you yesterday? I was at the science museum, and my cousins were at the beach. 存在句 **There was** 後接單數或不可數名詞（There was heavy rain last night.），**There were** 後接複數名詞（There were many butterflies in the garden.）。
+- **Did + 主詞 + 原形動詞的用法**：只要句中有一般動作動詞，造疑問句時一律在主詞前放過去式助動詞 **Did**（不論主詞單複數都是 Did！），造否定句則用 **didn’t**，且後方的主要動詞**必須完全還原成原形動詞**！例如：Did your sister go camping last weekend? Yes, she did. She went camping and saw bright stars. / No, she didn’t. She didn’t go camping; she stayed home. 切記：問句用 Did 提問，詳答的「肯定敘述句」因為沒有助動詞 did，動詞一定要變回過去式（went、saw、stayed）！
 
 ## 📚 必備知識補充（題庫、講義、例題逐題回推）
 
@@ -664,6 +727,16 @@ go ➔ went（過去式）➔ gone（過去分詞）。例如：Yesterday I went
 
 ✏️ **馬上練習**：下方第 13 題。
 
+### 改錯題
+
+1. 逐字讀，懷疑的字先圈起來。
+2. 把字放回語詞想字義，判斷部首是否合理。
+3. 寫出錯字和正確字。
+
+⚠️ **常見失分**：只找到一個錯字就停下來，同一句可能不只一個。
+
+✏️ **馬上練習**：下方第 28 題。
+
 ### 重組題
 
 1. 先找主詞和動詞。
@@ -705,6 +778,8 @@ go ➔ went（過去式）➔ gone（過去分詞）。例如：Yesterday I went
 | **重組與閱讀** | 字序與文章理解 | 15、16、17、18 |
 | **不規則動詞與 be 動詞** | 過去式變化、was/were | 19、20、21 |
 | **發音與時態判斷** | -ed 發音、時間線索、閱讀 | 22、23、24 |
+| **過去式雙軌系統與雙時態整合判斷** | was/were vs Did、拼字不變動詞與雙時態對比 | 25、26 |
+| **旅遊日記閱讀推論與規則拼字／助動詞改錯** | Did 問句詳答切換與短母音雙寫字尾 | 27、28 |
 
 **第 6 題**【選擇・參考東光國小112下英語】　______ you at the night market last Friday?
 
@@ -1194,6 +1269,133 @@ go ➔ went（過去式）➔ gone（過去分詞）。例如：Yesterday I went
 
 </details>
 
+**第 25 題**【選擇・課綱】　A: ______ your cousins at the amusement park yesterday afternoon?  B: No, they ______. It rained heavily, so they ______ board games at home.
+
+**A.** Did ; didn’t ; played  
+**B.** Were ; weren’t ; played  
+**C.** Were ; didn’t ; plaied  
+**D.** Was ; wasn’t ; play
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** B. Were ; weren’t ; played
+
+🔍 **審題關鍵**：第一句只有介系詞地點 at the amusement park 而沒有一般動詞；第三格 play 為「母音 a + y」結尾。
+
+📐 **解題步驟**：
+
+1. 檢查問句 A：空格後直接接主詞 your cousins 與地點片語 at the amusement park，全句沒有一般動作動詞，故須用過去式 be 動詞；主詞 cousins 為複數，選 Were（刪去 A、D）。
+2. 檢查簡答句 B：以 Were 提問，否定簡答必須對稱使用 weren’t（刪去混用 didn’t 的 C）。
+3. 檢查第三格動作句：因為昨天下大雨，他們在家「玩」桌遊，play 的 y 前面是母音字母 a，過去式直接加 -ed 拼成 played（不可寫成 plaied）。
+4. 三格依序為 Were ; weren’t ; played，正確答案為 B。
+
+🧠 **觀念說明**：本題精準檢驗學生能否在同一組對話裡先用過去式 be 動詞（Were／weren’t）表達「人在哪裡」，再切換到一般動詞過去式（played）表達「做了什麼事」。
+
+✔️ **檢查方法**：代回檢查：Were your cousins at the amusement park?（狀態位置✔）No, they weren’t.（前後一致✔）They played board games.（動作過去式✔）。
+
+⚠️ **易錯提醒**：看到 yesterday 就反射選 A（Did ; didn’t），沒注意到問句裡根本沒有 go 或 stay 這類原形動詞。
+
+🔁 **舉一反三**：若把問句加上動詞 go，應怎麼改寫？（答：Did your cousins go to the amusement park yesterday afternoon?）
+
+📖 **回課文複習**：本單元「過去式 Be 動詞（was／were）與助動詞的分流」。
+
+</details>
+
+**第 26 題**【選擇・課綱】　Uncle Sam usually ______ the newspaper in the morning, but he ______ a detective novel on the train two hours ago, and he ______ off at Hsinchu Station.
+
+**A.** reads ; read ; got  
+**B.** read ; reads ; gets  
+**C.** reads ; readed ; getted  
+**D.** is reading ; read ; got
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** A. reads ; read ; got
+
+🔍 **審題關鍵**：前半句有習慣副詞 usually（現在簡單式三單），後半句有過去時間 two hours ago（不規則過去式）。
+
+📐 **解題步驟**：
+
+1. 切割時間線索：前半句有 usually（通常），描述日常習慣，主詞 Uncle Sam 為第三人稱單數，動詞 read 必須加 -s 變成 reads（刪去 B、D）。
+2. 後半句出現明確過去時間 two hours ago（兩小時前），動詞必須用過去簡單式。
+3. 檢驗不規則變化：read 的過去式拼法不變仍為 read（讀作 /rɛd/，絕無 readed）；get 的過去式為 got（絕無 getted），刪去 C。
+4. 核對三格皆正確為 A（reads ; read ; got）。
+
+🧠 **觀念說明**：雙語版與學力檢測常利用「習慣現在式 vs 特定過去式」加「同形異音字 read」出題，測試學生是否真正理解時態結構而非死看字尾 -ed。
+
+✔️ **檢查方法**：觀察第二格：主詞 he 是單數，若為現在式必寫 reads，此處寫無 s 的 read，正證明它是過去式 /rɛd/！
+
+⚠️ **易錯提醒**：誤以為 read 是規則動詞而選 readed，或忽略前半句的 usually 把整句全寫成過去式。
+
+🔁 **舉一反三**：請判斷時態："Mia put her umbrella by the door." 是現在式還是過去式？為什麼？（答：過去式！若是現在式，單數主詞 Mia 後面會寫 puts。）
+
+📖 **回課文複習**：本單元「段考必背不規則動詞表」與「雙時態對比題」。
+
+</details>
+
+**第 27 題**【閱讀・課綱】　Read Lucas’s diary: "Last Saturday, my family went to Hualien by train. On the way, the train stopped at a small station for five minutes. At noon, we ate yummy dumplings and bought mochi at a famous shop. I didn’t swim at the beach because it was too windy, so I took pictures of the waves!" Which statement is TRUE?
+
+**A.** Lucas’s family drove a car to Hualien last Saturday.  
+**B.** Lucas swam in the sea and caught some fish in the afternoon.  
+**C.** They bought mochi, and Lucas took photos of the waves.  
+**D.** The weather at the beach was warm and windless.
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** C. They bought mochi, and Lucas took photos of the waves.
+
+🔍 **審題關鍵**：逐一比對日記中的不規則過去式動詞 went by train、bought、didn’t swim、took pictures。
+
+📐 **解題步驟**：
+
+1. 檢驗 A：日記首句寫 went to Hualien by train（搭火車），並非 drove a car（開車），A 錯。
+2. 檢驗 B：日記寫 I didn’t swim at the beach（沒有游泳），B 與內文相反，B 錯。
+3. 檢驗 C：日記明確寫道 bought mochi（買了麻糬）以及 took pictures of the waves（拍了海浪照片，pictures = photos），C 完全正確。
+4. 檢驗 D：日記寫 because it was too windy（風太大），並非 windless（無風），D 錯。
+
+🧠 **觀念說明**：過去式長篇日記閱讀測驗的解題核心，是能把文中的不規則過去式（went、ate、bought、took）與否定結構（didn’t swim）準確對應回同義改寫選項。
+
+✔️ **檢查方法**：核對文中五個過去式動詞原形：went(go)、stopped(stop)、ate(eat)、bought(buy)、took(take)，語意與 C 完全相符。
+
+⚠️ **易錯提醒**：只掃讀到關鍵字 swim 與 beach 就誤選 B，漏看前面的否定助動詞 didn’t。
+
+🔁 **舉一反三**：若題目問：Why didn’t Lucas swim at the beach? 應如何完整作答？（答：Because it was too windy.）
+
+📖 **回課文複習**：本單元「段考必背不規則動詞表」與「Did + 主詞 + 原形動詞的用法」。
+
+</details>
+
+**第 28 題**【改錯・課綱】　Correct the TWO verb mistakes in the dialogue: "A: What did Amber bought at the gift shop yesterday?  B: She stoped in front of the window and bought a cute key ring."
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** 問句 bought → buy；答句 stoped → stopped（正確對話：A: What did Amber buy at the gift shop yesterday? B: She stopped in front of the window and bought a cute key ring.）
+
+🔍 **審題關鍵**：問句有過去式助動詞 did；答句的 stop 為「短母音 o + 單一子音 p」結尾的規則動詞。
+
+📐 **解題步驟**：
+
+1. 檢查問句 A：疑問詞 What 後已有過去式助動詞 did，後方的主要動詞必須還原為原形 buy，不能寫成過去式 bought。
+2. 檢查答句 B：描述昨天的動作，肯定直述句沒有助動詞，兩個連接的動詞都要用過去式。
+3. 檢驗 stop 的過去式拼字：stop 屬於單音節「短母音 + 單一子音（o + p）」結尾，必須重複字尾 p 再加 -ed，拼成 stopped，寫成 stoped 少了一個 p。
+4. 確認後半 and bought a cute key ring 為正確不規則過去式，故修正兩處為 bought → buy 與 stoped → stopped。
+
+🧠 **觀念說明**：同時涵蓋「Did 疑問句未還原動詞」與「短母音單子音漏雙寫字尾（stopped／shopped／planned）」兩大拼寫扣分王。
+
+✔️ **檢查方法**：順讀修正後問答：What did Amber buy?（did + 原形✔）She stopped and bought...（對等連接詞 and 前後皆為過去式✔）。
+
+⚠️ **易錯提醒**：只發現問句的 did... bought 錯誤，卻沒看出答句的 stoped 拼字少寫一個 p。
+
+🔁 **舉一反三**：同類雙寫規則練習：shop 與 study 的過去式分別怎麼拼？（答：shopped；studied）
+
+📖 **回課文複習**：本單元「規則動詞加 -ed 四大拼字定律」與「助動詞 Did／didn’t 問答與還原鐵律」。
+
+</details>
+
 ### 📋 考前一頁複習：本單元易錯清單
 
 - 第 6 題（was、were 判斷）：are 是現在式。
@@ -1215,6 +1417,10 @@ go ➔ went（過去式）➔ gone（過去分詞）。例如：Yesterday I went
 - 第 22 題（-ed 發音、時間線索、閱讀）：以為所有 -ed 都唸 /ɪd/。
 - 第 23 題（-ed 發音、時間線索、閱讀）：只看動詞有沒有 -ed，忽略時間詞。
 - 第 24 題（-ed 發音、時間線索、閱讀）：回答寫成 He see a big frog.
+- 第 25 題（was/were vs Did、拼字不變動詞與雙時態對比）：看到 yesterday 就反射選 A（Did ; didn’t），沒注意到問句裡根本沒有 go 或 stay 這類原形動詞。
+- 第 26 題（was/were vs Did、拼字不變動詞與雙時態對比）：誤以為 read 是規則動詞而選 readed，或忽略前半句的 usually 把整句全寫成過去式。
+- 第 27 題（Did 問句詳答切換與短母音雙寫字尾）：只掃讀到關鍵字 swim 與 beach 就誤選 B，漏看前面的否定助動詞 didn’t。
+- 第 28 題（Did 問句詳答切換與短母音雙寫字尾）：只發現問句的 did... bought 錯誤，卻沒看出答句的 stoped 拼字少寫一個 p。
 
 ### ✅ 答案速查（寫完訂正用）
 
@@ -1242,6 +1448,10 @@ go ➔ went（過去式）➔ gone（過去分詞）。例如：Yesterday I went
 | 22 | C. wanted | Unit 2：-ed 的三種發音。 |
 | 23 | C. I visited my grandma two days ago. | Unit 2：時間線索決定時態。 |
 | 24 | (1) By train. (2) He saw a big frog. | Unit 2：常見不規則動詞。 |
+| 25 | B. Were ; weren’t ; played | 本單元「過去式 Be 動詞（was／were）與助動詞的分流」。 |
+| 26 | A. reads ; read ; got | 本單元「段考必背不規則動詞表」與「雙時態對比題」。 |
+| 27 | C. They bought mochi, and Lucas took photos of the waves. | 本單元「段考必背不規則動詞表」與「Did + 主詞 + 原形動詞的用法」。 |
+| 28 | 問句 bought → buy；答句 stoped → stopped（正確對話：A: What did Amber buy at the gift shop yesterday? B: She stopped in front of the window and bought a cute key ring.） | 本單元「規則動詞加 -ed 四大拼字定律」與「助動詞 Did／didn’t 問答與還原鐵律」。 |
 
 </details>
 

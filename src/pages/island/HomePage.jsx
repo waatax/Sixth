@@ -87,6 +87,22 @@ export default function HomePage() {
         </div>
       </section>
 
+      {grade === 6 && (
+        <section className="isl-g6-hub" aria-labelledby="g6-hub-title">
+          <div className="isl-g6-hub-head">
+            <span className="isl-g6-badge">👑 小六專屬旗艦領航</span>
+            <h2 id="g6-hub-title">108 課綱全版本段考預備 ＆ 統測頂標殿堂</h2>
+            <p>完整對齊康軒、南一、翰林（英語含何嘉仁、朗文、敦煌），涵蓋八科 64 單元深度圖解、五標雷達與遊戲化闖關評量。</p>
+          </div>
+          <div className="isl-g6-hub-links">
+            <Link to="/top-standard" className="isl-g6-primary">🏆 統測頂標＆全版本專區</Link>
+            <Link to="/grade6">📚 八大學科 64 單元</Link>
+            <Link to="/practice">🎯 段考練習室</Link>
+            <Link to="/exam-notes">📒 考前講義 PDF</Link>
+          </div>
+        </section>
+      )}
+
       <section className="isl-next" style={subjectVars(nextSubject)} aria-labelledby="next-title">
         <span className="isl-subject-badge"><SubjectIcon subject={nextSubject} size={26} /></span>
         <div>
@@ -199,6 +215,8 @@ export default function HomePage() {
       </section>
 
       <section className="isl-more" aria-label="更多學習工具">
+        {grade === 6 && <Link to="/top-standard"><span aria-hidden="true">🏆</span><b>統測頂標專區</b><small>全版本對照與五標</small></Link>}
+        {grade === 6 && <Link to="/grade6"><span aria-hidden="true">📚</span><b>小六八大學科</b><small>64 單元深度圖解</small></Link>}
         <Link to="/check"><span aria-hidden="true">📝</span><b>小考檢查</b><small>看看哪裡要加強</small></Link>
         {grade === 6 && <Link to="/practice"><span aria-hidden="true">🎓</span><b>小六練習室</b><small>64 單元與題庫</small></Link>}
         {grade === 6 && <Link to="/exam-notes"><span aria-hidden="true">📒</span><b>段考講義與影片</b><small>八科複習與練習</small></Link>}

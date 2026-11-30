@@ -26,15 +26,20 @@ const CupertinoTabBar = () => {
   const [isMoreSheetOpen, setIsMoreSheetOpen] = useState(false);
 
   const mainTabs = [
-    { path: '/', label: '學習領域', icon: BookOpen },
-    { path: '/duolingo', label: '學習遊戲', icon: Award },
-    { path: '/shorts', label: '短影音', icon: Zap },
-    { path: '/labs', label: '實驗室', icon: FlaskConical },
+    { path: '/grade6', label: '八大學科', icon: BookOpen },
+    { path: '/top-standard', label: '統測頂標', icon: Award },
+    { path: '/duolingo', label: '學習遊戲', icon: Zap },
+    { path: '/exam-notes', label: '段考講義', icon: FileText },
   ];
 
   const moreItems = [
+    { path: '/top-standard', label: '🏆 統測頂標全版本專區', icon: Award, color: '#d97706', desc: '五標雷達、康軒南一翰林何嘉仁對照' },
     { path: '#quick-quiz', label: '⚡ 快速段考測驗選單', icon: Zap, color: '#2563eb', desc: '上下學期×科目×期中期末快速組卷', isQuickQuiz: true },
+    { path: '/practice', label: '🎯 小六段考練習室', icon: CheckCircle2, color: '#0c7c8a', desc: '分科期中期末智慧抽題與兩段提示' },
+    { path: '/island', label: '🏝️ 小小學習島 (1–6年級)', icon: Globe, color: '#0284c7', desc: '297 座微課程島嶼與趣味遊戲' },
     { path: '/duolingo', label: '🎮 全科學習遊戲闖關', icon: Award, color: '#16a34a', desc: '108課綱全版本課本與參考書遊戲' },
+    { path: '/labs', label: '🔬 互動探究實驗室', icon: FlaskConical, color: '#10b981', desc: '動手操作科學與數學模擬實驗' },
+    { path: '/shorts', label: '🎬 30秒知識短影音', icon: Zap, color: '#ec4899', desc: '考前重點精華滑卡快覽' },
     { path: '/boss-battle', label: '⚔️ 魔王城堡挑戰賽', icon: Swords, color: '#8b5cf6', desc: '擊敗四大學期段考魔王' },
     { path: '#knowledge-hub', label: '💡 視覺知識庫圖鑑', icon: Lightbulb, color: '#f59e0b', desc: '256 個知識點圖解卡', isHub: true },
     { path: '/exam-notes', label: '章節講義 (PDF)', icon: FileText, color: '#6366f1', desc: '八科段考重點與A4講義' },

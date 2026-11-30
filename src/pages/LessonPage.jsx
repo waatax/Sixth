@@ -76,6 +76,8 @@ import ProblemSolvingScaffold from '../components/lesson/ProblemSolvingScaffold'
 import LessonCompletionModal from '../components/lesson/LessonCompletionModal';
 import LessonGlossaryModal from '../components/lesson/LessonGlossaryModal';
 import LessonVisualInfographicDeck from '../components/lesson/LessonVisualInfographicDeck';
+import LessonTopStandardInfographic from '../components/lesson/LessonTopStandardInfographic';
+import LessonGamifiedMasteryQuest from '../components/lesson/LessonGamifiedMasteryQuest';
 import VisualKnowledgeHubModal from '../components/common/VisualKnowledgeHubModal';
 import DuolingoLessonModal from '../components/duolingo/DuolingoLessonModal';
 import TextbookReferenceCompendiumModal from '../components/duolingo/TextbookReferenceCompendiumModal';
@@ -155,7 +157,9 @@ const preprocessLessonMarkdown = (raw) => {
 
 // 根據章節小標題內容自動解析配置信達雅語義向量圖示
 const getSectionIconInfo = (title = '') => {
-  if (title.includes('導引') || title.includes('情境') || title.includes('為什麼')) {
+  if (title.includes('頂標') || title.includes('全版本') || title.includes('統測')) {
+    return { icon: Award, color: '#d97706', bg: 'rgba(217, 119, 6, 0.14)', label: '頂標' };
+  } else if (title.includes('導引') || title.includes('情境') || title.includes('為什麼')) {
     return { icon: Compass, color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.12)', label: '導引' };
   } else if (title.includes('觀念') || title.includes('定義') || title.includes('原理')) {
     return { icon: BookOpen, color: '#10b981', bg: 'rgba(16, 185, 129, 0.12)', label: '觀念' };
@@ -188,6 +192,7 @@ const LessonPage = () => {
   const [content, setContent] = useState('');
   const [loading, setLoading] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [questRefreshKey, setQuestRefreshKey] = useState(0);
   const [copied, setCopied] = useState(false);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
   const [highlightMode, setHighlightMode] = useState(true);
@@ -912,10 +917,10 @@ const LessonPage = () => {
         <div className="flex items-center gap-2 text-sm text-secondary font-bold flex-wrap">
           <button 
             className="flex items-center gap-1.5 text-sm text-secondary hover:text-primary transition-colors font-bold cursor-pointer bg-transparent border-none p-0" 
-            onClick={() => navigate('/')}
-            title="返回 Sixth Project 主頁"
+            onClick={() => navigate('/grade6')}
+            title="返回八大學科總覽"
           >
-            <ArrowLeft size={16} /> 返回 Sixth 主頁 (單元列表)
+            <ArrowLeft size={16} /> 返回八大學科總覽
           </button>
           {currentSubject && (
             <>
@@ -1308,10 +1313,10 @@ const LessonPage = () => {
             </div>
 
             {/* Quick Action Navigation Buttons */}
-            <div className="flex flex-wrap md:flex-col gap-2 w-full md:w-auto flex-shrink-0">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap md:flex-col gap-2 w-full md:w-auto flex-shrink-0">
               <button
                 onClick={scrollToSummaryTable}
-                className="hero-action-chip flex-1 md:flex-initial"
+                className="hero-action-chip justify-center md:justify-start"
                 title="直達單元核心速查表"
               >
                 <Zap size={14} className="text-amber-500" />
@@ -1579,6 +1584,15 @@ const LessonPage = () => {
             unitTitle={currentUnit.title}
           />
 
+          {/* 👑 一頁式頂標視覺圖卡海報與五標掌握度圓環 */}
+          <LessonTopStandardInfographic
+            unitId={unitId}
+            unitTitle={currentUnit.title}
+            subjectName={currentSubject?.shortName || currentSubject?.name || ''}
+            masteredConcepts={masteredConcepts}
+            questRefreshKey={questRefreshKey}
+          />
+
           {/* 📊 視覺化知識圖表與多維度比較矩陣 */}
           <LessonVisualInfographicDeck
             unitId={currentUnit.id}
@@ -1813,9 +1827,8 @@ const LessonPage = () => {
         </div>
       ) : (
         <div
-          className="card markdown-body animate-fade-in"
+          className="card markdown-body lesson-markdown-card animate-fade-in"
           style={{
-            padding: '36px',
             boxShadow: 'var(--shadow-sm)',
             backgroundColor: 'var(--bg-secondary)',
             borderRadius: 'var(--radius-xl)',
@@ -1854,31 +1867,28 @@ const LessonPage = () => {
                   🔍 點擊任一圖卡即可開啟全螢幕高清放大燈箱
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-3">
                 {lessonImages.map((imgItem, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setLightboxImage({ src: imgItem.src, alt: imgItem.alt })}
-                    className="group text-left p-2 rounded-xl border transition-all hover:shadow-md flex flex-col justify-between overflow-hidden"
+                    className="min-w-0 text-left p-2 rounded-xl border transition-shadow hover:shadow-md flex flex-col gap-2"
                     style={{
                       backgroundColor: 'var(--bg-secondary)',
                       borderColor: 'var(--border-light)'
                     }}
                     title={`點擊放大檢視：${imgItem.alt}`}
                   >
-                    <div className="w-full h-20 rounded-lg overflow-hidden bg-slate-900 mb-1.5 relative flex items-center justify-center">
+                    <div className="w-full aspect-[4/3] rounded-lg bg-slate-900 p-1.5 flex items-center justify-center">
                       <img
                         src={imgItem.src}
                         alt={imgItem.alt}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-contain"
                         loading="lazy"
                       />
-                      <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-900/80 text-white">
-                        圖 {imgItem.idx}
-                      </span>
                     </div>
-                    <div className="text-[11px] font-bold truncate w-full" style={{ color: 'var(--text-primary)' }}>
+                    <div className="text-xs font-bold wrap-anywhere w-full" style={{ color: 'var(--text-primary)' }}>
                       {imgItem.alt}
                     </div>
                   </button>
@@ -2406,6 +2416,13 @@ const LessonPage = () => {
         </div>
       )}
 
+      {/* 🎮 遊戲化五關卡實戰闖關評量 (4 階梯選擇題 + 1 知識點閃電配對) */}
+      <LessonGamifiedMasteryQuest
+        unitId={unitId}
+        unitTitle={currentUnit.title}
+        onQuestComplete={() => setQuestRefreshKey((k) => k + 1)}
+      />
+
       {/* 5-Second Concept Pulse Check */}
       <LessonPulseCheck 
         unitId={unitId} 
@@ -2495,6 +2512,23 @@ const LessonPage = () => {
               <ExternalLink size={14} />
             </a>
           )}
+
+          <button 
+            className="btn-outline flex items-center gap-1.5"
+            onClick={() => navigate('/top-standard')}
+            style={{
+              padding: '12px 18px',
+              fontSize: '0.92rem',
+              fontWeight: 800,
+              borderRadius: 'var(--radius-md)',
+              borderColor: '#d97706',
+              color: '#b45309',
+              backgroundColor: 'rgba(245, 158, 11, 0.08)'
+            }}
+            title="前往全版本教材對照與統測頂標攻略殿堂"
+          >
+            <Award size={16} /> 🏆 統測頂標與全版本攻略
+          </button>
 
           <button 
             className="btn-primary flex items-center gap-2" 

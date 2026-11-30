@@ -441,6 +441,56 @@ $$\text{例：He } \textcolor{#2196f3}{\textbf{is}} \text{ } \textcolor{#e91e63}
 
 </details>
 
+## 🏆 108 課綱全版本教材對照與統測頂標攻略
+
+> 📌 **課綱核心對齊**：英-E-A1、英-E-B1（108 課綱國小高年級第三學習階段英語文領綱：日常作息、時間表達與頻率副詞）　｜　🎯 **評量定位**：六年級上學期第一次段考／各縣市國小六年級英語學力檢測頂標核心
+
+### 📚 各審定版本單元切入點與段考核對表
+
+各審定本均依教育部 108 課綱編寫，但單元名稱、生活情境與練習題側重略有不同。溫習時可對照下表，把不同版本的優勢題型一次學齊（實際考試範圍仍請以學校老師公告為準）：
+
+| 教材版本 | 常見單元切入與生活情境 | 段考（期中／期末）命題焦點 | 跨版本自學檢核重點 |
+| :--- | :--- | :--- | :--- |
+| **康軒版 Wonder World** | What Time Do You Get Up? 結合校園早晨作息表、社團練習時段與家庭分工情境對話 | 主詞為第三人稱單數（he、she、my brother、Amy）時，一般動詞字尾加 -s、-es、去 y 加 -ies 的拼字變化，以及 does 助動詞問答句動詞還原 | 遮住課本例句，測試自己能否把 I brush my teeth at 6:45 立即改寫成 My sister brushes her teeth at 6:45 且不漏掉 es |
+| **南一版 Follow Me** | Daily Routines & Free Time Activities 聚焦放學後才藝課、週末休閒活動與一日時間軸規劃 | 時間的兩種英文讀法（順讀法 six forty-five 與逆讀法 a quarter to seven）以及時間介系詞 at、on、in 的精準搭配 | 看到鐘面超過 30 分（如 7:50）時，確認 to 後面是否接「下一個整點 eight」而非現在的小時 seven |
+| **翰林版 Dino / Here We Go** | How Often Do You Exercise? 透過健康生活調查表與運動習慣訪問，串聯頻率副詞與次數表達 | 頻率副詞 always（100%）、usually（80%）、often（60%）、sometimes（40%）、never（0%）在句中的「be 後動前」鐵律位置 | 把 He is never late 與 He never goes to bed late 並列比較，確認 be 動詞與一般動詞前後順序完全正確 |
+| **何嘉仁版 Super Fun / e-Star** | A Day in Different Time Zones 融入跨國筆友時差與週間課表（schedule）掃讀任務 | 複合疑問句 What time does...、When does...、How often does... 的疑問詞辨析，以及肯定簡答句中頻率副詞移到助動詞／be 動詞前的進階考法 | 遇到 Yes, I always do. 或 Yes, she usually is. 時，切記簡答句結尾的 be 動詞或助動詞前才放頻率副詞，不可寫成 Yes, she is usually. |
+| **朗文 Longman ／ 敦煌 Caves 雙語版** | Time Management & Healthy Habits 以雙語小學完整週記、長篇家庭作息短文與圖表推論為主軸 | 跨句時態一致性、have 轉為第三人稱單數 has 的不規則變化（have breakfast → has breakfast），以及負向詞 never 不與 don’t／doesn’t 雙重否定並用 | 檢查長篇閱讀題答句：問句出現 does 時，肯定詳答的動詞必須加回 -s／-es，否定句 doesn’t 後面則維持原形動詞 |
+
+### 📊 現在簡單式第三人稱單數變化與「be 後動前」頻率副詞核心對照表
+
+| 文法核心向度 | 結構公式與拼字規則 | 高頻標準例句（正確示範） | 段考與學力測驗最常設下的誘答陷阱 |
+| :--- | :--- | :--- | :--- |
+| 一般動詞第三人稱單數（+s／+es／+ies） | 一般字尾直接 +s；字尾為 o、s、sh、ch、x 加 -es；「子音 + y」去 y 加 -ies；「母音 + y」直接 +s；have 不規則變 has | Leo goes to school at 7:20, watches TV at 7:00 p.m., studies math at 8:00, and plays chess on Sundays. | 把 play（母音 a + y）誤改為 plaies，或把 have dinner 誤寫成 haves dinner；看到主詞是 My dad and I（複數）卻誤加 -s |
+| 助動詞 Do／Does 疑問句與否定句還原 | What time + do／does + 主詞 + 原形動詞（V）？否定句：主詞 + don’t／doesn’t + 原形動詞（V） | What time does your mom get up? She doesn’t get up at six; she gets up at five thirty. | 助動詞 does 已經承擔第三人稱單數標記，後面動詞若再寫 gets、has、goes 就是「雙重標記」必扣分錯誤 |
+| 頻率副詞位置口訣「be 後動前」 | 主詞 + am／is／are + 頻率副詞；主詞 + 頻率副詞 + 一般動詞（三單仍須加 -s／-es） | Mia is always on time for class. She usually walks to school and never eats fast food at night. | 誤受頻率副詞阻隔而忘記幫後面的三單動詞加 -s（誤寫 She usually walk），或把 never 與 doesn’t 同時放進同一句造成雙重否定 |
+| How often 頻率問句與次數片語 | How often + do／does + 主詞 + 原形動詞？答句可用頻率副詞，或 once／twice／three times + a day／week／month | How often does Kevin clean his room? He cleans his room twice a week, on Wednesdays and Saturdays. | 把「兩次」誤寫成 two times a week（標準考題優先選 twice a week），或把 How often（問頻率）與 What time（問時刻）答非所問 |
+
+### 🧭 段考滿分 ➔ 學力統測頂標（PR88+）三階破題藍圖
+
+```text
+┌────────────────────────────────────────────────────────────────────────┐
+│ 【第一關：抓主詞與時間】圈出 every day / on Sundays 等習慣線索 ➔ 鎖定現在簡單式 │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ 【第二關：判單複數與助動詞】主詞為 he/she/it/單數人名？                           │
+│  ├─ 肯定直述句 ➔ 動詞加 -s / -es / -ies（have 變 has）                    │
+│  └─ 疑問或否定句（有 does / doesn't）➔ 後方動詞一律強制還原成原形 V！          │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ 【第三關：套「be 後動前」放頻率副詞】is/am/are 之後、一般動詞之前；簡答句放助動詞前 │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### 🚀 邁向統測頂標（精熟 A++）：跨概念整合與秒殺驗算心法
+
+- **第一招：主詞單複數「去修飾語」秒判法**：遇到長主詞如 One of my classmates、The boy next to Amy 或 Everyone in my family 時，先括號刪去介系詞片語，找出真正核心主詞（One、The boy、Everyone 皆視為第三人稱單數），動詞立刻對應加 -s／-es；反之若主詞為 Both Mia and Ben 或 My parents，實質為兩人以上複數，動詞維持原形、助動詞用 do。
+- **第二招：助動詞「吸鐵石效應」防呆檢核**：把 does 與 doesn’t 想像成會把動詞字尾 -s 吸走的強力磁鐵——只要句子裡已經出現 does 或 doesn’t，後面的主要動詞（get、go、have、brush、study）百分之百退回原形；作答完重組題與改錯題時，用手指同時指著 does 與主要動詞做配對檢查，一秒揪出 does gets 這類失分陷阱。
+- **第三招：頻率副詞「百分比數線 × be 後動前 × 簡答前移」三合一**：在試卷空白處畫出 always（100%）＞ usually（80%–90%）＞ often（60%–70%）＞ sometimes（30%–50%）＞ seldom／rarely（10%）＞ never（0%）數線；閱讀作息統計表時先數「一週七天做了幾天」再換算對應副詞（例如 7 天全做選 always、0 天選 never），若考簡答句則記住「簡答句尾留助動／be 動，頻率副詞退到它前面」（如 Yes, he always does. / Yes, she always is.）。
+- **第四招：鐘面時間「30 分鐘分水嶺」雙向驗算**：英文逆讀時間以 30 分為界——1 到 30 分用「分鐘 + past + 當前小時」（如 8:15 = a quarter past eight，8:30 = half past eight）；31 到 59 分用「（60 − 分鐘）+ to + 下一個小時」（如 8:45 = a quarter to nine，8:50 = ten to nine）。選完答案後務必把「下一個小時減去差幾分」反算回數字鐘面，確保沒有少算一小時。
+
 ## 🧩 段考回推補強：考卷會考、容易漏掉的觀念
 
 ### Simple Present 問答：Do 還是 Does
@@ -481,6 +531,21 @@ $$\text{例：He } \textcolor{#2196f3}{\textbf{is}} \text{ } \textcolor{#e91e63}
 - **How often 問頻率**：回答 once a week（一週一次）、twice a week（一週兩次）、three times a week（一週三次）、every day（每天）。
 - **讀作息表（scanning）**：先找題目問的「星期」和「活動」，再到表格同一列、同一欄找答案。
 - **問時間的句型**：What time does + 主詞 + 原形動詞？例如 What time does your brother get up?
+
+### 現在簡單式三單動詞拼字規則與「助動詞還原」完整防錯指南
+
+描述每天重複發生的日常作息（daily routines，如 get up 起床、brush one’s teeth 刷牙、wash one’s face 洗臉、have breakfast 吃早餐、go to school 上學、take a shower 洗澡、do homework 寫作業、go to bed 上床睡覺）時，英文一律使用**現在簡單式**。當主詞是 I、you、we、they 或複數名詞（如 my sisters）時，動詞維持原形；但當主詞是**第三人稱單數**（he、she、it、單數人名 Ethan、稱謂 my brother、不可數或單數概念 everyone）時，肯定句的一般動詞必須依四大規則變化：
+1. **一般規則直接加 -s**：get → gets、walk → walks、eat → eats、take → takes、read → reads。
+2. **字尾為 o、s、x、ch、sh 加 -es**：go → goes、do → does、watch → watches、wash → washes、brush → brushes、fix → fixes。
+3. **字尾為「子音字母 + y」去 y 加 -ies**：study → studies、fly → flies、cry → cries、carry → carries；但 **「母音字母（a、e、i、o、u）+ y」直接加 -s**，如 play → plays、stay → stays、buy → buys，絕不可去 y！
+4. **完全不規則變化**：have → **has**（如 She has lunch at twelve o’clock.）。
+進入否定句與疑問句時，必須請出助動詞 **does** 或 **doesn’t**，此時原本動詞身上的 -s／-es 標記被助動詞吸收，後方動詞強制恢復原形：Does he have dinner at six? No, he doesn’t have dinner at six. 若在否定句使用頻率副詞 **never**（從不），因為 never 本身已含 0% 否定語意，後面直接接變化後的一般動詞（He never goes to bed late.），**不可**再寫 doesn’t never！
+
+### 頻率副詞「be 後動前」位置口訣、簡答變體與時間介系詞（at／on／in）精準搭配
+
+表達事情發生的頻繁程度，有兩套高頻系統：第一套是放在句中的**頻率副詞**（always 總是 100%、usually 通常約 80%、often 經常約 60%、sometimes 有時約 40%、never 從不 0%），位置嚴格遵守 **「be 後動前」** 口訣——放在 be 動詞（am、is、are）之後（如 Sam is always early for school.），但放在一般動詞之前（如 Sam usually rides a bike to school.）；若遇到否定助動詞 don’t／doesn’t，usually、often、always 放在 don’t／doesn’t 之後（He doesn’t usually stay up late.），唯獨在**肯定簡答句**裡，因為句尾省略了原形動詞或形容詞，頻率副詞必須移到 be 動詞或助動詞**前面**（A: Do you walk to school? B: Yes, I always do. ／ A: Is Amy on time? B: Yes, she usually is.）。
+第二套是放在句尾回答 **How often** 的**次數片語**：once a day（一天一次）、twice a week（一週兩次）、three times a month（一個月三次）、every morning（每天早上）。注意「一次、兩次」專用 once、twice，三次以上才用「數字 + times」。
+此外，作息時間介系詞依「時間點小到大」區分：**at** 接精確時刻與正午／午夜／夜晚（at 6:30、at noon、at night、at midnight）；**on** 接特定星期、日期或「特定某天的早午晚」（on Friday、on Sunday morning、on weekends）；**in** 接泛指的早上／下午／傍晚、月份與季節（in the morning、in the afternoon、in the evening）。
 
 ## ✍️ 基礎例題熱身
 
@@ -696,6 +761,8 @@ A 選項是 6:45；C 選項是 7:30。
 | **閱讀與時間** | 時間表和 past/to | 15、16、17、18 |
 | **時間與頻率** | 時間說法、How often、第三人稱 | 19、20、21 |
 | **重組與閱讀** | 句子重組、作息表、改錯 | 22、23、24 |
+| **頻率副詞與三單動詞綜合辨析** | 「be 後動前」、母音+y 與雙重否定防呆 | 25、26 |
+| **時間表達、週間作息掃讀與改錯實戰** | 逆讀時間、How often 與三單拼字 | 27、28 |
 
 **第 6 題**【選擇・參考東光國小112下英語】　What time ______ Tina ______ dinner?
 
@@ -1172,6 +1239,133 @@ A 選項是 6:45；C 選項是 7:30。
 
 </details>
 
+**第 25 題**【選擇・課綱】　Ethan ______ late for morning reading, and he ______ English magazines before class every day.
+
+**A.** is never ; always reads  
+**B.** never is ; reads always  
+**C.** doesn’t never ; always read  
+**D.** is always not ; usually read
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** A. is never ; always reads
+
+🔍 **審題關鍵**：第一格搭配形容詞 late 需要 be 動詞；第二格搭配一般動詞 read，且主詞 he 為第三人稱單數。
+
+📐 **解題步驟**：
+
+1. 分析前半句：late（遲到的）是形容詞，前面必須有 be 動詞 is，套用「be 後動前」口訣，頻率副詞 never 放在 is 後面，組成 is never late。
+2. 刪去 B（never is 順序顛倒）與 C（doesn’t 後缺原形 be，且 doesn’t 與 never 不可雙重否定）。
+3. 分析後半句：主詞 he 為第三人稱單數，一般動詞 read 必須加 -s 變成 reads；套用「be 後動前」，always 放在一般動詞 reads 前面，組成 always reads。
+4. 檢核 D：usually read 漏掉第三人稱單數 -s，故唯一完全正確為 A。
+
+🧠 **觀念說明**：同一個複合句同時測驗 be 動詞與一般動詞搭配頻率副詞的「be 後動前」規則，並確認頻率副詞不會抵消第三人稱單數動詞加 -s 的義務。
+
+✔️ **檢查方法**：把兩部分拆開朗讀：Ethan is never late.（be 後✔）He always reads English magazines.（動前 + 三單 s✔）。
+
+⚠️ **易錯提醒**：看到 always 出現在動詞前面，就誤以為像助動詞一樣後面要用原形 read，因而漏掉關鍵的 -s。
+
+🔁 **舉一反三**：改寫練習：My sister is usually busy on Mondays.（若把 busy 換成動詞片語 study math，應改寫為？答：My sister usually studies math on Mondays.）
+
+📖 **回課文複習**：本單元「頻率副詞 be 後動前位置口訣」與「現在簡單式三單動詞拼字規則」。
+
+</details>
+
+**第 26 題**【選擇・課綱】　A: ______ your brother brush his teeth and wash his face before 7:00?  B: Yes, he ______. He gets up at 6:30 every morning.
+
+**A.** Do ; always do  
+**B.** Does ; does always  
+**C.** Does ; always does  
+**D.** Is ; is always
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** C. Does ; always does
+
+🔍 **審題關鍵**：問句已有原形動詞 brush 與 wash，需用助動詞；肯定簡答句尾只有助動詞時，頻率副詞要放在助動詞前面。
+
+📐 **解題步驟**：
+
+1. 看問句主詞 your brother（第三人稱單數）與原形動詞 brush，疑問句開頭必須用助動詞 Does（刪去 A、D）。
+2. 看答句 B：為肯定簡答句，省略了後方的 brush his teeth...，只保留助動詞 does。
+3. 依據簡答句變體規則，頻率副詞必須移到句尾助動詞或 be 動詞「前面」，因此寫成 Yes, he always does.，不能寫成 Yes, he does always.。
+4. 因此第一格填 Does，第二格填 always does，正確答案為 C。
+
+🧠 **觀念說明**：直述句裡是 He always brushes his teeth.，簡答時用助動詞 does 代替整個動詞片語 brushes his teeth，所以 always 自然留在 does 前面。
+
+✔️ **檢查方法**：還原完整句：Yes, he always（brushes his teeth）→ 用 does 取代括號內容 → Yes, he always does. 結構完全吻合。
+
+⚠️ **易錯提醒**：死背「助動詞後面放副詞」而誤選 B（Yes, he does always.），忽略簡答句尾不能把頻率副詞懸空在最後。
+
+🔁 **舉一反三**：若問句改為 Is your sister usually early for school? 肯定簡答含 usually 怎麼說？（答：Yes, she usually is.）
+
+📖 **回課文複習**：本單元「肯定簡答句」頻率副詞位置與助動詞 Does 問答。
+
+</details>
+
+**第 27 題**【閱讀・課綱】　Read Nora’s weekly schedule: [Mon–Fri: get up at 6:45 a.m. / Mon & Thu: violin lesson at 4:50 p.m. / Sat & Sun: play badminton in the morning / Sun night: never watch TV]. Answer: (1) How else can we say 4:50? (2) How often does Nora have a violin lesson?
+
+**A.** (1) ten past four ; (2) Once a week.  
+**B.** (1) ten to five ; (2) Twice a week.  
+**C.** (1) ten to four ; (2) Two times a day.  
+**D.** (1) fifty to five ; (2) Every day.
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** B. (1) ten to five ; (2) Twice a week.
+
+🔍 **審題關鍵**：4:50 距離下一個整點 5:00 還差 10 分鐘；小提琴課出現在星期一與星期四共兩天。
+
+📐 **解題步驟**：
+
+1. 換算第一小題時間 4:50：分鐘 50 超過 30 分，改用逆讀介系詞 to，計算 60 − 50 = 10（差 10 分），下一個整點是 5 點（five），故為 ten to five。
+2. 掃讀（scan）關鍵字 violin lesson：出現在 Mon & Thu（星期一與星期四），一週共 2 次。
+3. 將「一週兩次」轉換為標準英文頻率片語：Twice a week。
+4. 核對四個選項，只有 B 同時符合 ten to five 與 Twice a week。
+
+🧠 **觀念說明**：統測與雙語版段考極常把「時間逆讀法」與「課表 How often 統計」結合在同一題組，考驗資訊擷取與時間數感轉換。
+
+✔️ **檢查方法**：反算驗證：5:00 往回扣 10 分鐘 = 4:50 ✔；Mon（1）+ Thu（1）= 2 次／週 = twice a week ✔。
+
+⚠️ **易錯提醒**：C 選項把 4:50 寫成 ten to four（實為 3:50，少算一小時），是最經典的鐘面逆讀陷阱。
+
+🔁 **舉一反三**：根據同張課表，Nora 每天早上 6:45 起床，6:45 用逆讀法怎麼說？（答：a quarter to seven）
+
+📖 **回課文複習**：本單元「鐘面時間 30 分鐘分水嶺」與「次數片語 twice a week」。
+
+</details>
+
+**第 28 題**【改錯・課綱】　Find the TWO mistakes and rewrite the whole sentence correctly: "Does Leo has lunch at home on Sunday noon? No, he always play basketball with his friends at noon."
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** has → have，且 play → plays（正確全句：Does Leo have lunch at home at noon on Sundays? / Does Leo have lunch at home on Sunday? No, he always plays basketball with his friends at noon. 核心動詞改錯為 has → have；play → plays）
+
+🔍 **審題關鍵**：檢查助動詞 Does 後方的動詞是否還原，以及第二句單數主詞 he 搭配一般動詞 play 的字尾變化。
+
+📐 **解題步驟**：
+
+1. 第一處錯誤在問句：句首已有第三人稱單數助動詞 Does，後方的動詞必須還原為原形 have，不可寫成 has。
+2. 第二處錯誤在答句：主詞 he 為第三人稱單數，頻率副詞 always 放在一般動詞前，後面的動詞 play（母音 a + y 結尾）必須直接加 -s 變成 plays。
+3. 額外留意時間介系詞：正午固定說 at noon，星期日說 on Sunday（或習慣性每週日 on Sundays）。
+4. 整合修正兩個核心動詞錯誤：has 改為 have，play 改為 plays。
+
+🧠 **觀念說明**：本題把第一單元最高頻的兩大失分點——「Does 後未還原 has」與「頻率副詞後忘加三單 -s（以及母音+y 直接加 s）」濃縮在同組對話中。
+
+✔️ **檢查方法**：確認 play 前面是母音字母 a，所以是 plays 而非 plaies；確認 Does + Leo + have 助動詞與原形配對無誤。
+
+⚠️ **易錯提醒**：只改出 Does Leo have，卻忽略答句的 he always play 少了一個 s，或誤把 play 改成 plaies。
+
+🔁 **舉一反三**：若把答句的 play basketball 換成 study English，三單形式應怎麼拼？（答：studies English，因為 d 是子音，去 y 加 -ies）
+
+📖 **回課文複習**：本單元「一般動詞第三人稱單數變化」與「助動詞 Do／Does 疑問句與否定句還原」。
+
+</details>
+
 ### 📋 考前一頁複習：本單元易錯清單
 
 - 第 6 題（第三人稱和助動詞）：does 已有 s，have 不能再變 has。
@@ -1193,6 +1387,10 @@ A 選項是 6:45；C 選項是 7:30。
 - 第 22 題（句子重組、作息表、改錯）：寫成 What time your brother does get up?
 - 第 23 題（句子重組、作息表、改錯）：把 a.m. 和 p.m. 看錯；或把 twice 寫成 two times（意思對，但 twice 更常用）。
 - 第 24 題（句子重組、作息表、改錯）：改成 gos。
+- 第 25 題（「be 後動前」、母音+y 與雙重否定防呆）：看到 always 出現在動詞前面，就誤以為像助動詞一樣後面要用原形 read，因而漏掉關鍵的 -s。
+- 第 26 題（「be 後動前」、母音+y 與雙重否定防呆）：死背「助動詞後面放副詞」而誤選 B（Yes, he does always.），忽略簡答句尾不能把頻率副詞懸空在最後。
+- 第 27 題（逆讀時間、How often 與三單拼字）：C 選項把 4:50 寫成 ten to four（實為 3:50，少算一小時），是最經典的鐘面逆讀陷阱。
+- 第 28 題（逆讀時間、How often 與三單拼字）：只改出 Does Leo have，卻忽略答句的 he always play 少了一個 s，或誤把 play 改成 plaies。
 
 ### ✅ 答案速查（寫完訂正用）
 
@@ -1220,6 +1418,10 @@ A 選項是 6:45；C 選項是 7:30。
 | 22 | What time does your brother get up? | Unit 1：問時間的句型。 |
 | 23 | (1) At five (5:00 p.m.) on Wednesday. (2) Twice a week. | Unit 1：讀作息表。 |
 | 24 | go → goes（Kevin goes to the library every Sunday.） | Unit 1：第三人稱單數。 |
+| 25 | A. is never ; always reads | 本單元「頻率副詞 be 後動前位置口訣」與「現在簡單式三單動詞拼字規則」。 |
+| 26 | C. Does ; always does | 本單元「肯定簡答句」頻率副詞位置與助動詞 Does 問答。 |
+| 27 | B. (1) ten to five ; (2) Twice a week. | 本單元「鐘面時間 30 分鐘分水嶺」與「次數片語 twice a week」。 |
+| 28 | has → have，且 play → plays（正確全句：Does Leo have lunch at home at noon on Sundays? / Does Leo have lunch at home on Sunday? No, he always plays basketball with his friends at noon. 核心動詞改錯為 has → have；play → plays） | 本單元「一般動詞第三人稱單數變化」與「助動詞 Do／Does 疑問句與否定句還原」。 |
 
 </details>
 

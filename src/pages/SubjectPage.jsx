@@ -117,9 +117,21 @@ const SubjectPage = () => {
   return (
     <div className="flex flex-col gap-6 py-3 pb-16 animate-fade-in">
       {/* Top Breadcrumb */}
-      <div>
-        <Link to="/" className="flex items-center gap-2 text-sm text-secondary hover:text-primary transition-colors font-bold" title="返回 Sixth Project 主頁">
-          <ArrowLeft size={16} /> 返回 Sixth 主頁 (八大學習領域)
+      <div className="flex items-center justify-between flex-wrap gap-2">
+        <Link to="/grade6" className="flex items-center gap-2 text-sm text-secondary hover:text-primary transition-colors font-bold" title="返回八大學習領域總覽">
+          <ArrowLeft size={16} /> 返回八大學習領域總覽
+        </Link>
+        <Link
+          to="/top-standard"
+          className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-full"
+          style={{
+            background: 'rgba(245, 158, 11, 0.14)',
+            color: '#b45309',
+            border: '1px solid rgba(245, 158, 11, 0.35)',
+            textDecoration: 'none'
+          }}
+        >
+          <Trophy size={13} /> 🏆 108全版本對照＆統測頂標攻略
         </Link>
       </div>
 

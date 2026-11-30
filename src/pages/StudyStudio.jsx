@@ -149,7 +149,8 @@ export default function StudyStudio() {
         </Link>
         <nav aria-label="主要導覽">
           <Link to="/island" className="portal-pill">🏝️ 小小學習島 (1–6年級)</Link>
-          <Link to="/" onClick={resetSession}>學習首頁</Link>
+          <Link to="/top-standard">🏆 統測頂標</Link>
+          <Link to="/grade6">八大學科</Link>
           <Link to="/exam-notes">考前講義</Link>
           <Link to="/question-bank">完整題庫</Link>
           <button onClick={() => setLarge(v => !v)} aria-pressed={large}>字級 {large ? '標準' : '放大'}</button>

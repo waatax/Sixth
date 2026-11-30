@@ -464,13 +464,8 @@
   height: auto;
   max-height: 420px;
   object-fit: contain;
-  transition: transform 0.3s ease;
   display: block;
   margin: 0 auto;
-}
-
-.lesson-visual-img-container:hover img {
-  transform: scale(1.02);
 }
 
 .lesson-visual-zoom-badge {
@@ -1343,6 +1338,130 @@
     line-height: 1.95;
   }
 }
+
+/* ==========================================================================
+   📱 2026 全裝置直橫向 RWD 精準調校 (手機直式 320-430 / 平板 / 桌機 / 手機橫式)
+   ========================================================================== */
+
+.lesson-markdown-card {
+  padding: 36px;
+}
+
+/* Tablet Portrait & Landscape (641px - 1023px) */
+@media (max-width: 1023px) {
+  .lesson-markdown-card {
+    padding: 24px 22px;
+  }
+
+  /* Avoid overlapping CupertinoTabBar on mobile & tablet */
+  .floating-reader-dock-wrapper {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 16px);
+    width: max-content;
+  }
+
+  .floating-reader-dock {
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .floating-reader-dock::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Mobile Portrait Optimal Reading Experience (<= 640px, down to 320px) */
+@media (max-width: 640px) {
+  .lesson-markdown-card {
+    padding: 16px 14px;
+    border-radius: 18px !important;
+  }
+
+  .lesson-page-wrapper .markdown-body {
+    font-size: 0.98rem;
+    line-height: 1.78;
+  }
+
+  .lesson-page-wrapper .markdown-body h1 {
+    font-size: 1.32rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .lesson-page-wrapper .markdown-body h2 {
+    font-size: 1.12rem;
+    margin-top: 1.65rem;
+    padding-left: 10px;
+  }
+
+  .lesson-page-wrapper .markdown-body h3 {
+    font-size: 1.04rem;
+    margin-top: 1.3rem;
+  }
+
+  .lesson-page-wrapper .markdown-body ul,
+  .lesson-page-wrapper .markdown-body ol {
+    padding-left: 1.25rem;
+  }
+
+  .lesson-page-wrapper .markdown-body blockquote {
+    padding: 0.95rem 0.95rem 0.95rem 2.55rem;
+    margin: 1.2rem 0;
+  }
+
+  .lesson-page-wrapper .markdown-body blockquote::before {
+    left: 10px;
+    top: 14px;
+    font-size: 1.25rem;
+  }
+
+  .lesson-page-wrapper .markdown-body .katex-display {
+    padding: 0.8rem 0.75rem;
+    margin: 1rem 0;
+    font-size: 0.92em;
+    max-width: 100%;
+  }
+
+  .visual-diagram-card .diagram-pre {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .section-nav-pill {
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 0.78rem;
+  }
+
+  .dock-btn {
+    padding: 7px 9px;
+    font-size: 0.73rem;
+  }
+}
+
+/* Mobile Landscape Compact Mode (e.g. 844x390, 667x375) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .lesson-markdown-card {
+    padding: 18px 20px;
+  }
+
+  .english-speed-sticky-bar {
+    position: static !important;
+    padding: 8px 12px !important;
+  }
+
+  .floating-reader-dock-wrapper {
+    bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .dock-btn {
+    padding: 5px 9px;
+  }
+}
+
 
 
 

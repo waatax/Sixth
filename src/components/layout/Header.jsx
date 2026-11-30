@@ -78,7 +78,8 @@ const Header = () => {
 
   // Primary navigation links for desktop
   const primaryNavLinks = [
-    { path: '/', label: '學習領域', icon: BookOpen },
+    { path: '/grade6', label: '學習領域', icon: BookOpen },
+    { path: '/top-standard', label: '統測頂標', icon: Award, badge: '頂標' },
     { path: '/duolingo', label: '學習遊戲', icon: Sparkles, badge: 'HOT' },
     { path: '/exam-notes', label: '章節講義', icon: FileText, badge: 'PDF' },
     { path: '/labs', label: '互動實驗', icon: FlaskConical, badge: 'PhET' },
@@ -88,6 +89,9 @@ const Header = () => {
 
   // Secondary prep & tools links
   const prepToolLinks = [
+    { path: '/top-standard', label: '統測頂標全版本專區', icon: Award, color: '#d97706', desc: '五標雷達、康軒南一翰林何嘉仁對照' },
+    { path: '/practice', label: '小六段考練習室', icon: CheckCircle2, color: '#0c7c8a', desc: '分科期中期末智慧抽題與提示' },
+    { path: '/island', label: '小小學習島 (1-6年級)', icon: Sparkles, color: '#0284c7', desc: '國小全學年 297 座微課程島嶼' },
     { path: '/flashcards', label: '速記閃卡', icon: BookmarkCheck, color: '#f59e0b', desc: '公式與名詞快速複習' },
     { path: '/mock-exam', label: '計時全真模擬', icon: Timer, color: '#ef4444', desc: '10分鐘精準段考檢測' },
     { path: '/mistakes', label: '錯題粉碎本', icon: CheckCircle2, color: '#10b981', desc: '弱點分析與防雷演練' },
@@ -99,15 +103,18 @@ const Header = () => {
   // Grouped mobile drawer items
   const drawerGroups = [
     {
-      title: '💡 視覺圖鑑與微知識點',
+      title: '👑 統測頂標與視覺圖鑑',
       items: [
+        { path: '/top-standard', label: '🏆 統測頂標＆全版本段考攻略殿堂', icon: Award, badge: '頂標', color: '#d97706' },
         { path: '#knowledge-hub', label: '視覺知識庫・微知識點圖鑑 (256考點)', icon: Lightbulb, badge: '圖解', color: '#f59e0b', isCustomHub: true },
       ]
     },
     {
       title: '🎓 核心學程與段考講義',
       items: [
-        { path: '/', label: '八大學科領域', icon: BookOpen, badge: null, color: 'hsl(215, 85%, 52%)' },
+        { path: '/grade6', label: '八大學科領域 (64單元完整教材)', icon: BookOpen, badge: '小六', color: 'hsl(215, 85%, 52%)' },
+        { path: '/practice', label: '🎯 小六段考練習室', icon: CheckCircle2, badge: null, color: '#0c7c8a' },
+        { path: '/island', label: '🏝️ 小小學習島 (1–6年級全學科)', icon: Sparkles, badge: null, color: '#0284c7' },
         { path: '/duolingo', label: '🎮 全科學習遊戲＆課本參考書總表', icon: Sparkles, badge: 'HOT', color: '#16a34a' },
         { path: '/exam-notes', label: '章節段考講義 (64單元全覆蓋)', icon: FileText, badge: 'PDF', color: '#6366f1' },
       ]
@@ -157,7 +164,7 @@ const Header = () => {
       >
         <div className="container flex justify-between items-center py-2" style={{ minHeight: 'var(--header-height)', gap: '10px' }}>
           {/* Left Brand Logo (信達雅：精緻教育圖騰) */}
-          <Link to="/" className="flex items-center gap-2.5 select-none" style={{ textDecoration: 'none', flexShrink: 0 }}>
+          <Link to="/grade6" className="flex items-center gap-2.5 select-none" style={{ textDecoration: 'none', flexShrink: 0 }}>
             <div
               style={{
                 background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #db2777 100%)',

@@ -4,578 +4,578 @@
     {
       "unitId": "art-u1",
       "baselineCharacters": 12083,
-      "addedCharacters": 13053,
-      "growthPercent": 108.03,
+      "addedCharacters": 19335,
+      "growthPercent": 160.02,
       "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
+      "workedQuestions": 30,
+      "disclosures": 35
     },
     {
       "unitId": "art-u2",
       "baselineCharacters": 10755,
-      "addedCharacters": 12932,
-      "growthPercent": 120.24,
+      "addedCharacters": 19888,
+      "growthPercent": 184.92,
       "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
+      "workedQuestions": 30,
+      "disclosures": 35
     },
     {
       "unitId": "art-u3",
       "baselineCharacters": 10295,
-      "addedCharacters": 12911,
-      "growthPercent": 125.41,
+      "addedCharacters": 19593,
+      "growthPercent": 190.32,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "art-u4",
       "baselineCharacters": 9680,
-      "addedCharacters": 13118,
-      "growthPercent": 135.52,
+      "addedCharacters": 19861,
+      "growthPercent": 205.18,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "art-u5",
       "baselineCharacters": 8081,
-      "addedCharacters": 13657,
-      "growthPercent": 169,
-      "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
-    },
-    {
-      "unitId": "art-u6",
-      "baselineCharacters": 7851,
-      "addedCharacters": 13734,
-      "growthPercent": 174.93,
-      "knowledgePoints": 4,
-      "workedQuestions": 28,
-      "disclosures": 33
-    },
-    {
-      "unitId": "comp-u1",
-      "baselineCharacters": 9925,
-      "addedCharacters": 13740,
-      "growthPercent": 138.44,
-      "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
-    },
-    {
-      "unitId": "comp-u2",
-      "baselineCharacters": 9840,
-      "addedCharacters": 14359,
-      "growthPercent": 145.92,
-      "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
-    },
-    {
-      "unitId": "comp-u3",
-      "baselineCharacters": 9388,
-      "addedCharacters": 14124,
-      "growthPercent": 150.45,
-      "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
-    },
-    {
-      "unitId": "comp-u4",
-      "baselineCharacters": 10035,
-      "addedCharacters": 14672,
-      "growthPercent": 146.21,
-      "knowledgePoints": 4,
-      "workedQuestions": 28,
-      "disclosures": 33
-    },
-    {
-      "unitId": "comp-u5",
-      "baselineCharacters": 8145,
-      "addedCharacters": 14172,
-      "growthPercent": 174,
-      "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
-    },
-    {
-      "unitId": "comp-u6",
-      "baselineCharacters": 8446,
-      "addedCharacters": 15180,
-      "growthPercent": 179.73,
+      "addedCharacters": 20619,
+      "growthPercent": 255.15,
       "knowledgePoints": 4,
       "workedQuestions": 29,
       "disclosures": 34
     },
     {
+      "unitId": "art-u6",
+      "baselineCharacters": 7851,
+      "addedCharacters": 20638,
+      "growthPercent": 262.87,
+      "knowledgePoints": 4,
+      "workedQuestions": 32,
+      "disclosures": 37
+    },
+    {
+      "unitId": "comp-u1",
+      "baselineCharacters": 9925,
+      "addedCharacters": 20425,
+      "growthPercent": 205.79,
+      "knowledgePoints": 4,
+      "workedQuestions": 30,
+      "disclosures": 35
+    },
+    {
+      "unitId": "comp-u2",
+      "baselineCharacters": 9840,
+      "addedCharacters": 21571,
+      "growthPercent": 219.22,
+      "knowledgePoints": 4,
+      "workedQuestions": 30,
+      "disclosures": 35
+    },
+    {
+      "unitId": "comp-u3",
+      "baselineCharacters": 9388,
+      "addedCharacters": 20995,
+      "growthPercent": 223.64,
+      "knowledgePoints": 4,
+      "workedQuestions": 30,
+      "disclosures": 35
+    },
+    {
+      "unitId": "comp-u4",
+      "baselineCharacters": 10035,
+      "addedCharacters": 22284,
+      "growthPercent": 222.06,
+      "knowledgePoints": 4,
+      "workedQuestions": 32,
+      "disclosures": 37
+    },
+    {
+      "unitId": "comp-u5",
+      "baselineCharacters": 8145,
+      "addedCharacters": 21772,
+      "growthPercent": 267.31,
+      "knowledgePoints": 4,
+      "workedQuestions": 30,
+      "disclosures": 35
+    },
+    {
+      "unitId": "comp-u6",
+      "baselineCharacters": 8446,
+      "addedCharacters": 23123,
+      "growthPercent": 273.77,
+      "knowledgePoints": 4,
+      "workedQuestions": 33,
+      "disclosures": 38
+    },
+    {
       "unitId": "eng-u1",
       "baselineCharacters": 12909,
-      "addedCharacters": 16012,
-      "growthPercent": 124.04,
-      "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
-    },
-    {
-      "unitId": "eng-u2",
-      "baselineCharacters": 14162,
-      "addedCharacters": 15630,
-      "growthPercent": 110.37,
-      "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
-    },
-    {
-      "unitId": "eng-u3",
-      "baselineCharacters": 11327,
-      "addedCharacters": 15466,
-      "growthPercent": 136.54,
-      "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
-    },
-    {
-      "unitId": "eng-u4",
-      "baselineCharacters": 12275,
-      "addedCharacters": 15547,
-      "growthPercent": 126.66,
-      "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
-    },
-    {
-      "unitId": "eng-u5",
-      "baselineCharacters": 12472,
-      "addedCharacters": 15963,
-      "growthPercent": 127.99,
-      "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
-    },
-    {
-      "unitId": "eng-u6",
-      "baselineCharacters": 13560,
-      "addedCharacters": 16993,
-      "growthPercent": 125.32,
+      "addedCharacters": 26378,
+      "growthPercent": 204.34,
       "knowledgePoints": 4,
       "workedQuestions": 28,
       "disclosures": 33
     },
     {
+      "unitId": "eng-u2",
+      "baselineCharacters": 14162,
+      "addedCharacters": 26919,
+      "growthPercent": 190.08,
+      "knowledgePoints": 4,
+      "workedQuestions": 28,
+      "disclosures": 33
+    },
+    {
+      "unitId": "eng-u3",
+      "baselineCharacters": 11327,
+      "addedCharacters": 26539,
+      "growthPercent": 234.3,
+      "knowledgePoints": 4,
+      "workedQuestions": 29,
+      "disclosures": 34
+    },
+    {
+      "unitId": "eng-u4",
+      "baselineCharacters": 12275,
+      "addedCharacters": 26466,
+      "growthPercent": 215.61,
+      "knowledgePoints": 4,
+      "workedQuestions": 30,
+      "disclosures": 35
+    },
+    {
+      "unitId": "eng-u5",
+      "baselineCharacters": 12472,
+      "addedCharacters": 24197,
+      "growthPercent": 194.01,
+      "knowledgePoints": 4,
+      "workedQuestions": 28,
+      "disclosures": 33
+    },
+    {
+      "unitId": "eng-u6",
+      "baselineCharacters": 13560,
+      "addedCharacters": 24985,
+      "growthPercent": 184.26,
+      "knowledgePoints": 4,
+      "workedQuestions": 32,
+      "disclosures": 37
+    },
+    {
       "unitId": "eng-u7",
       "baselineCharacters": 9213,
-      "addedCharacters": 15765,
-      "growthPercent": 171.12,
+      "addedCharacters": 24449,
+      "growthPercent": 265.38,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "eng-u8",
       "baselineCharacters": 9040,
-      "addedCharacters": 15640,
-      "growthPercent": 173.01,
+      "addedCharacters": 24756,
+      "growthPercent": 273.85,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "man-u1",
       "baselineCharacters": 9002,
-      "addedCharacters": 14829,
-      "growthPercent": 164.73,
+      "addedCharacters": 22497,
+      "growthPercent": 249.91,
       "knowledgePoints": 4,
-      "workedQuestions": 23,
-      "disclosures": 28
+      "workedQuestions": 27,
+      "disclosures": 32
     },
     {
       "unitId": "man-u2",
       "baselineCharacters": 8494,
-      "addedCharacters": 14140,
-      "growthPercent": 166.47,
+      "addedCharacters": 22050,
+      "growthPercent": 259.6,
       "knowledgePoints": 4,
-      "workedQuestions": 23,
-      "disclosures": 28
+      "workedQuestions": 27,
+      "disclosures": 32
     },
     {
       "unitId": "man-u3",
       "baselineCharacters": 9156,
-      "addedCharacters": 13171,
-      "growthPercent": 143.85,
+      "addedCharacters": 21373,
+      "growthPercent": 233.43,
       "knowledgePoints": 4,
-      "workedQuestions": 23,
-      "disclosures": 28
+      "workedQuestions": 27,
+      "disclosures": 32
     },
     {
       "unitId": "man-u4",
       "baselineCharacters": 8303,
-      "addedCharacters": 14576,
-      "growthPercent": 175.55,
+      "addedCharacters": 22478,
+      "growthPercent": 270.72,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "man-u5",
       "baselineCharacters": 8237,
-      "addedCharacters": 13728,
-      "growthPercent": 166.66,
+      "addedCharacters": 19649,
+      "growthPercent": 238.55,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "man-u6",
       "baselineCharacters": 8658,
-      "addedCharacters": 13630,
-      "growthPercent": 157.43,
+      "addedCharacters": 19936,
+      "growthPercent": 230.26,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "man-u7",
       "baselineCharacters": 8995,
-      "addedCharacters": 13067,
-      "growthPercent": 145.27,
+      "addedCharacters": 19445,
+      "growthPercent": 216.18,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "man-u8",
       "baselineCharacters": 8600,
-      "addedCharacters": 13919,
-      "growthPercent": 161.85,
+      "addedCharacters": 20217,
+      "growthPercent": 235.08,
       "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
+      "workedQuestions": 30,
+      "disclosures": 35
     },
     {
       "unitId": "math-u1",
       "baselineCharacters": 10891,
-      "addedCharacters": 14661,
-      "growthPercent": 134.62,
+      "addedCharacters": 21782,
+      "growthPercent": 200,
       "knowledgePoints": 4,
-      "workedQuestions": 20,
-      "disclosures": 25
+      "workedQuestions": 24,
+      "disclosures": 29
     },
     {
       "unitId": "math-u10",
       "baselineCharacters": 9609,
-      "addedCharacters": 14191,
-      "growthPercent": 147.68,
+      "addedCharacters": 19789,
+      "growthPercent": 205.94,
       "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
+      "workedQuestions": 30,
+      "disclosures": 35
     },
     {
       "unitId": "math-u11",
       "baselineCharacters": 7687,
-      "addedCharacters": 13919,
-      "growthPercent": 181.07,
+      "addedCharacters": 19342,
+      "growthPercent": 251.62,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "math-u12",
       "baselineCharacters": 8680,
-      "addedCharacters": 13687,
-      "growthPercent": 157.68,
+      "addedCharacters": 19842,
+      "growthPercent": 228.59,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "math-u2",
       "baselineCharacters": 9964,
-      "addedCharacters": 15569,
-      "growthPercent": 156.25,
+      "addedCharacters": 23878,
+      "growthPercent": 239.64,
       "knowledgePoints": 4,
-      "workedQuestions": 21,
-      "disclosures": 26
+      "workedQuestions": 25,
+      "disclosures": 30
     },
     {
       "unitId": "math-u3",
       "baselineCharacters": 7926,
-      "addedCharacters": 12446,
-      "growthPercent": 157.03,
+      "addedCharacters": 19447,
+      "growthPercent": 245.36,
       "knowledgePoints": 4,
-      "workedQuestions": 21,
-      "disclosures": 26
+      "workedQuestions": 25,
+      "disclosures": 30
     },
     {
       "unitId": "math-u4",
       "baselineCharacters": 8814,
-      "addedCharacters": 13894,
-      "growthPercent": 157.64,
+      "addedCharacters": 21096,
+      "growthPercent": 239.35,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "math-u5",
       "baselineCharacters": 9335,
-      "addedCharacters": 11889,
-      "growthPercent": 127.36,
+      "addedCharacters": 17029,
+      "growthPercent": 182.42,
       "knowledgePoints": 4,
-      "workedQuestions": 21,
-      "disclosures": 26
+      "workedQuestions": 25,
+      "disclosures": 30
     },
     {
       "unitId": "math-u6",
       "baselineCharacters": 8158,
-      "addedCharacters": 12768,
-      "growthPercent": 156.51,
+      "addedCharacters": 18532,
+      "growthPercent": 227.16,
       "knowledgePoints": 4,
-      "workedQuestions": 20,
-      "disclosures": 25
+      "workedQuestions": 24,
+      "disclosures": 29
     },
     {
       "unitId": "math-u7",
       "baselineCharacters": 8058,
-      "addedCharacters": 13521,
-      "growthPercent": 167.8,
+      "addedCharacters": 18763,
+      "growthPercent": 232.85,
       "knowledgePoints": 4,
-      "workedQuestions": 23,
-      "disclosures": 28
+      "workedQuestions": 27,
+      "disclosures": 32
     },
     {
       "unitId": "math-u8",
       "baselineCharacters": 8688,
-      "addedCharacters": 11783,
-      "growthPercent": 135.62,
+      "addedCharacters": 17324,
+      "growthPercent": 199.4,
       "knowledgePoints": 4,
-      "workedQuestions": 21,
-      "disclosures": 26
+      "workedQuestions": 25,
+      "disclosures": 30
     },
     {
       "unitId": "math-u9",
       "baselineCharacters": 8389,
-      "addedCharacters": 12489,
-      "growthPercent": 148.87,
+      "addedCharacters": 18070,
+      "growthPercent": 215.4,
       "knowledgePoints": 4,
-      "workedQuestions": 21,
-      "disclosures": 26
+      "workedQuestions": 25,
+      "disclosures": 30
     },
     {
       "unitId": "pe-u1",
       "baselineCharacters": 7984,
-      "addedCharacters": 13772,
-      "growthPercent": 172.49,
+      "addedCharacters": 20667,
+      "growthPercent": 258.86,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "pe-u2",
       "baselineCharacters": 8907,
-      "addedCharacters": 13105,
-      "growthPercent": 147.13,
+      "addedCharacters": 20075,
+      "growthPercent": 225.38,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "pe-u3",
       "baselineCharacters": 9523,
-      "addedCharacters": 11915,
-      "growthPercent": 125.12,
+      "addedCharacters": 19737,
+      "growthPercent": 207.26,
       "knowledgePoints": 4,
-      "workedQuestions": 21,
-      "disclosures": 26
+      "workedQuestions": 25,
+      "disclosures": 30
     },
     {
       "unitId": "pe-u4",
       "baselineCharacters": 7911,
-      "addedCharacters": 12919,
-      "growthPercent": 163.3,
+      "addedCharacters": 19539,
+      "growthPercent": 246.99,
       "knowledgePoints": 4,
-      "workedQuestions": 23,
-      "disclosures": 28
+      "workedQuestions": 27,
+      "disclosures": 32
     },
     {
       "unitId": "pe-u5",
       "baselineCharacters": 7854,
-      "addedCharacters": 11136,
-      "growthPercent": 141.79,
+      "addedCharacters": 18314,
+      "growthPercent": 233.18,
       "knowledgePoints": 4,
-      "workedQuestions": 21,
-      "disclosures": 26
+      "workedQuestions": 25,
+      "disclosures": 30
     },
     {
       "unitId": "pe-u6",
       "baselineCharacters": 8474,
-      "addedCharacters": 12188,
-      "growthPercent": 143.83,
+      "addedCharacters": 19480,
+      "growthPercent": 229.88,
       "knowledgePoints": 4,
-      "workedQuestions": 21,
-      "disclosures": 26
+      "workedQuestions": 25,
+      "disclosures": 30
     },
     {
       "unitId": "sci-u1",
       "baselineCharacters": 11254,
-      "addedCharacters": 13848,
-      "growthPercent": 123.05,
+      "addedCharacters": 21525,
+      "growthPercent": 191.27,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "sci-u10",
       "baselineCharacters": 8581,
-      "addedCharacters": 13538,
-      "growthPercent": 157.77,
+      "addedCharacters": 20138,
+      "growthPercent": 234.68,
       "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
+      "workedQuestions": 30,
+      "disclosures": 35
     },
     {
       "unitId": "sci-u2",
       "baselineCharacters": 11560,
-      "addedCharacters": 14379,
-      "growthPercent": 124.39,
+      "addedCharacters": 22205,
+      "growthPercent": 192.08,
       "knowledgePoints": 4,
-      "workedQuestions": 26,
-      "disclosures": 31
+      "workedQuestions": 30,
+      "disclosures": 35
     },
     {
       "unitId": "sci-u3",
       "baselineCharacters": 10493,
-      "addedCharacters": 12985,
-      "growthPercent": 123.75,
+      "addedCharacters": 20644,
+      "growthPercent": 196.74,
       "knowledgePoints": 4,
-      "workedQuestions": 21,
-      "disclosures": 26
+      "workedQuestions": 25,
+      "disclosures": 30
     },
     {
       "unitId": "sci-u4",
       "baselineCharacters": 10661,
-      "addedCharacters": 13801,
-      "growthPercent": 129.45,
+      "addedCharacters": 21617,
+      "growthPercent": 202.77,
       "knowledgePoints": 4,
-      "workedQuestions": 23,
-      "disclosures": 28
+      "workedQuestions": 27,
+      "disclosures": 32
     },
     {
       "unitId": "sci-u5",
       "baselineCharacters": 10264,
-      "addedCharacters": 13389,
-      "growthPercent": 130.45,
+      "addedCharacters": 19024,
+      "growthPercent": 185.35,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "sci-u6",
       "baselineCharacters": 10954,
-      "addedCharacters": 14513,
-      "growthPercent": 132.49,
+      "addedCharacters": 20204,
+      "growthPercent": 184.44,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "sci-u7",
       "baselineCharacters": 10420,
-      "addedCharacters": 13679,
-      "growthPercent": 131.28,
+      "addedCharacters": 19555,
+      "growthPercent": 187.67,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "sci-u8",
       "baselineCharacters": 10689,
-      "addedCharacters": 15093,
-      "growthPercent": 141.2,
+      "addedCharacters": 21631,
+      "growthPercent": 202.37,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "sci-u9",
       "baselineCharacters": 8694,
-      "addedCharacters": 13403,
-      "growthPercent": 154.16,
+      "addedCharacters": 19259,
+      "growthPercent": 221.52,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "soc-u1",
       "baselineCharacters": 9972,
-      "addedCharacters": 12072,
-      "growthPercent": 121.06,
+      "addedCharacters": 18364,
+      "growthPercent": 184.16,
       "knowledgePoints": 4,
-      "workedQuestions": 23,
-      "disclosures": 28
+      "workedQuestions": 27,
+      "disclosures": 32
     },
     {
       "unitId": "soc-u2",
       "baselineCharacters": 8743,
-      "addedCharacters": 14286,
-      "growthPercent": 163.4,
+      "addedCharacters": 20496,
+      "growthPercent": 234.43,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "soc-u3",
       "baselineCharacters": 8392,
-      "addedCharacters": 14176,
-      "growthPercent": 168.92,
+      "addedCharacters": 20383,
+      "growthPercent": 242.89,
       "knowledgePoints": 4,
-      "workedQuestions": 23,
-      "disclosures": 28
+      "workedQuestions": 27,
+      "disclosures": 32
     },
     {
       "unitId": "soc-u4",
       "baselineCharacters": 8819,
-      "addedCharacters": 13238,
-      "growthPercent": 150.11,
+      "addedCharacters": 19857,
+      "growthPercent": 225.16,
       "knowledgePoints": 4,
-      "workedQuestions": 21,
-      "disclosures": 26
+      "workedQuestions": 25,
+      "disclosures": 30
     },
     {
       "unitId": "soc-u5",
       "baselineCharacters": 8129,
-      "addedCharacters": 14164,
-      "growthPercent": 174.24,
+      "addedCharacters": 20721,
+      "growthPercent": 254.9,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "soc-u6",
       "baselineCharacters": 8637,
-      "addedCharacters": 15490,
-      "growthPercent": 179.34,
+      "addedCharacters": 22692,
+      "growthPercent": 262.73,
       "knowledgePoints": 4,
-      "workedQuestions": 25,
-      "disclosures": 30
+      "workedQuestions": 29,
+      "disclosures": 34
     },
     {
       "unitId": "soc-u7",
       "baselineCharacters": 8268,
-      "addedCharacters": 13983,
-      "growthPercent": 169.12,
+      "addedCharacters": 20922,
+      "growthPercent": 253.05,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     },
     {
       "unitId": "soc-u8",
       "baselineCharacters": 7919,
-      "addedCharacters": 14849,
-      "growthPercent": 187.51,
+      "addedCharacters": 21948,
+      "growthPercent": 277.16,
       "knowledgePoints": 4,
-      "workedQuestions": 24,
-      "disclosures": 29
+      "workedQuestions": 28,
+      "disclosures": 33
     }
   ]
 }

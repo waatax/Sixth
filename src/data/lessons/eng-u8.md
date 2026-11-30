@@ -366,6 +366,48 @@ In our daily lives, we are always comparing things:
 
 </details>
 
+## 🏆 108 課綱全版本教材對照與統測頂標攻略
+
+> 📌 **課綱核心對齊**：英-E-B1 / Ac-III-4 熟練形容詞原級（as...as）、比較級（-er / more...than）與最高級（the -est / the most...）規則及世界地標圖表比較　｜　🎯 **評量定位**：6下畢業考壓軸（第2次段考）＋ 無縫銜接國中英語比較級與圖表統計閱讀
+
+### 📚 各審定版本單元切入點與段考核對表
+
+各審定本均依教育部 108 課綱編寫，但單元名稱、生活情境與練習題側重略有不同。溫習時可對照下表，把不同版本的優勢題型一次學齊（實際考試範圍仍請以學校老師公告為準）：
+
+| 教材版本 | 常見單元切入與生活情境 | 段考（期中／期末）命題焦點 | 跨版本自學檢核重點 |
+| :--- | :--- | :--- | :--- |
+| **康軒版 Wonder World** | 動物與自然奇景兩者比較（The cheetah is faster than the horse. The blue whale is the largest animal in the world.） | 極常考短音節形容詞字尾變化（一般加 `-er`、e 結尾加 `-r`、短母音加單子音**雙寫字尾**如 `bigger, hotter, thinner`、子音加 y 改 `ier` 如 `heavier`） | `big, hot, fat, thin, sad, wet` 都是「短母音＋單一子音」結尾，變比較級與最高級**一定要重複最後一個子音**（`bigger / the biggest`）！ |
+| **南一版 Follow Me** | 三者以上範圍最高級（`the + 最高級 + in the class / of the three / in the world`）與同級比較 `as + 原級 + as` | 側重最高級前面**必須加定冠詞 `the`**，以及看到 `than` 選比較級、看到 `of all / in Taiwan`（三者以上範圍）選最高級 | 兩者相比找信號字 **`than`**；三者以上比第一名找 **`the ... of the three / in the world`**！ |
+| **翰林版 Dino / Here We Go** | 三音節以上長形容詞（`more expensive than / the most popular`）與不規則變化（`good-better-best, bad-worse-worst, many/much-more-most`） | 側重不可雙重比較（絕對不能寫 `more taller` 或 `most biggest`！）以及 `good / bad` 的不規則三態 | `expensive, beautiful, comfortable, popular, dangerous` 字很長，前面加 `more` 或 `the most`，字尾絕對不再加 `-er / -est`！ |
+| **何嘉仁版 Super Fun / e-Star** | 世界著名地標與地理紀錄（Taipei 101, Mount Jade 玉山, the Nile River）數據表格比較題 | 側重給三座山高度、三種商品價格與重量表格，判斷哪一句英文比較敘述為 True 或 False！ | 表格題看清楚年齡與新舊反向關係：1990 年蓋的房子比 2020 年蓋的房子 **`older`**（比較老），2020 年的才 **`newer`**！ |
+| **朗文 Longman ／ 敦煌 Caves 雙語版** | 修飾比較級程度（`much / a lot + 比較級`，不能用 very 修飾比較級！）與升國一整合句型 | 側重 `An elephant is much heavier than a dog.`（`much` 可修飾比較級，`very` 只能修飾原級 `very heavy`） | 空格後面已經是比較級 `bigger / faster`，前面要加強語氣「大得多、快得多」只能選 **`much`**，不能選 `very`！ |
+
+### 📊 英語形容詞比較級與最高級五大變化規則及信號詞總整理表
+
+| 形容詞類別 | 原級 (as ... as) | 比較級（搭配 than，兩者比） | 最高級（搭配 the，三者以上比） |
+| :--- | :--- | :--- | :--- |
+| 一般單音節／字尾 e | `tall` / `large` | `taller` / `larger` | `the tallest` / `the largest` |
+| 短母音＋單子音（必雙寫！） | `big` / `hot` / `thin` | **`bigger`** / **`hotter`** / **`thinner`** | **`the biggest`** / **`the hottest`** / **`the thinnest`** |
+| 子音＋y（去 y 改 i） | `heavy` / `easy` / `happy` | **`heavier`** / **`easier`** / **`happier`** | **`the heaviest`** / **`the easiest`** / **`the happiest`** |
+| 多音節長字 ＆ 不規則魔王 | `popular`｜`good`｜`bad` | **`more popular`**｜**`better`**｜**`worse`** | **`the most popular`**｜**`the best`**｜**`the worst`** |
+
+### 🧭 段考滿分 ➔ 學力統測頂標（PR88+）三階破題藍圖
+
+```text
+┌──────────────────────────┐    ┌────────────────────────────┐    ┌────────────────────────────┐
+│ 第一關：找句中關鍵信號詞  │ ➔ │ 第二關：檢查拼字與不規則    │ ➔ │ 第三關：三欄數據表邏輯推論  │
+│ as...as ➔ 填原級         │    │ big➔bigger；heavy➔heavier  │    │ 價格數字大=more expensive  │
+│ than ➔ 比較級；of all➔最高│   │ good➔better➔the best(禁gooder)│  │ 出生年早=older；跑秒數少=faster│
+└──────────────────────────┘    └────────────────────────────┘    └────────────────────────────┘
+```
+
+### 🚀 邁向統測頂標（精熟 A++）：跨概念整合與秒殺驗算心法
+
+- **表格數據題最容易翻車的「百米賽跑秒數陷阱」**：看表格比較三位選手跑 100 公尺的成績：Leo `13.5 seconds`、Max `14.8 seconds`、Sam `16.2 seconds`。數字最小（花最少秒數）的 Leo 才是跑得**最快 `the fastest`**，花 16.2 秒的 Sam 反而是 **`the slowest`**！千萬別看到 16.2 數字最大就選 Sam 最快！
+- **嚴禁「雙重比較」病句**：英文裡 `more` 跟 `-er` 不能同時出現、`most` 跟 `-est` 不能同時出現！看到選項有 `more cheaper`、`more better`、`the most tallest`，不用看題目直接打叉刪掉！
+- **`much` 修飾比較級 vs. `very` 修飾原級**：說「高鐵比公車快得多」，英文是 The HSR is **much faster** than the bus.；`very` 只能接原級（`very fast`），絕對不能寫 `very faster`！
+- **臺灣與世界地理常識英文題**：`Yushan (Jade Mountain, 3,952m)` is **the highest** mountain in Taiwan. `Zhuoshui River (濁水溪)` is **the longest** river in Taiwan. `The blue whale` is **the largest** animal in the world.
+
 ## 🧩 段考回推補強：考卷會考、容易漏掉的觀念
 
 ### 比較級和最高級規則
@@ -414,6 +456,20 @@ young → younger（比較年輕）、old → older（比較老）、expensive �
 - **as + 原級 + as**：表示「一樣」。Tom is as tall as Ben. = Tom 和 Ben 一樣高。
 - **讀比較表格**：先看題目比的是什麼（高度、價錢、年齡），再找最大或最小的數字。三者以上用最高級加 the。
 - **世界之最例句**：The Pacific Ocean is the largest ocean in the world. The cheetah is the fastest land animal.
+
+### 比較級與最高級三大黃金鐵律：信號詞、雙寫子音與不規則變化
+
+做形容詞比較題只要依序檢查三件事，保證一分不丟：
+1. **看人數範圍與信號詞**：兩個人事物相比、句中有 **`than`** $\rightarrow$ 用**比較級**；三個（含）以上相比、句中有 **`of the three / of all / in my family / in Taiwan`** $\rightarrow$ 用 **`the + 最高級`**；句中有 **`as ... as`**（和……一樣）$\rightarrow$ 中間一律放沒有變化的**原級**（如 `as tall as`）。
+2. **檢查拼字陷阱**：`big -> bigger -> the biggest`、`hot -> hotter -> the hottest`、`thin -> thinner -> the thinnest`（雙寫字尾）；`heavy -> heavier -> the heaviest`（去 y 加 ier/iest）；三音節長字 `expensive, delicious, interesting` 前加 `more / the most`。
+3. **背熟不規則三巨頭**：`good / well -> better -> the best`、`bad -> worse -> the worst`、`many / much -> more -> the most`（世上絕對沒有 `gooder` 或 `badder` 這種字！）。
+
+### 數據圖表閱讀反直覺陷阱：賽跑秒數越少越 `fast`，建造年份越早越 `old`！
+
+英語統測最愛給一張包含三樣商品或三位選手的比較表（Comparison Chart），解題時不能只比數字大小，要想清楚物理意義：
+- **價格（Price）**：NTD 900 比 NTD 500 **`more expensive`**，NTD 500 比 NTD 900 **`cheaper`**。
+- **百米跑步時間（100m Time）**：跑 **12 秒**比跑 **15 秒**花更少時間，代表速度 **`faster`**（不是 slower！）。
+- **建造年份或出生年份（Year）**：**1985 年**蓋的橋比 **2020 年**蓋的橋歷史更久，所以是 **`older`**（不是 younger / newer！）。
 
 ## ✍️ 基礎例題熱身
 
@@ -594,6 +650,8 @@ young → younger（比較年輕）、old → older（比較老）、expensive �
 | **圖表判讀** | 由表格造句 | 13、14、15、16、17、18、19 |
 | **比較級形式** | 不規則、more/most、改錯 | 20、21、22 |
 | **比較的閱讀與意思** | 表格比較、as…as、世界之最 | 23、24、25 |
+| **比較級最高級語法與不規則變化** | 雙寫與多音節比較、good/bad 不規則與 much 修飾 | 26、27 |
+| **多維數據表格比較與反直覺秒數推論** | 背包價格重量表判讀、100公尺賽跑秒數比較 | 28、29 |
 
 **第 5 題**【選擇・課綱】　An elephant is ______ than a horse.
 
@@ -1116,6 +1174,136 @@ young → younger（比較年輕）、old → older（比較老）、expensive �
 
 </details>
 
+**第 26 題**【選擇・課綱】　Choose the correct answer: "Summer in Kaohsiung is much ______ than autumn, and July is usually ______ month of the year! However, swimming in summer is ______ than staying home!"
+
+**A.** hoter ; the hotest ; gooder  
+**B.** very hotter ; hottest ; more better  
+**C.** hotter ; the hottest ; better  
+**D.** more hot ; the most hot ; best
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** C. hotter ; the hottest ; better
+
+🔍 **審題關鍵**：第一格 `hot` 短母音加單子音要雙寫 t（且前面有 `much` 修飾比較級）；第二格 `of the year` 是一年十二個月比最高級加 `the`；第三格 `good` 的比較級是不規則 `better`！
+
+📐 **解題步驟**：
+
+1. 第一格後有 `than`，`hot` 為短母音配單子音，必須雙寫 t 變 `hotter`（A 漏寫 t，B 誤加 very，D 誤用 more hot）。
+2. 第二格後有範圍 `of the year`（全年十二個月中），須用最高級並加定冠詞 `the hottest`。
+3. 第三格後有 `than`，`good` 的比較級為不規則變化 `better`（絕不可寫 `gooder` 或雙重比較 `more better`），故選 C。
+
+🧠 **觀念說明**：一題串起「雙寫 t」、「最高級必加 the」、「good 不規則變 better」與「much 修飾比較級」四大必考點。
+
+✔️ **檢查方法**：much hotter than / the hottest month of the year / better than ✔。
+
+⚠️ **易錯提醒**：選 A 忘記雙寫 t 並自創錯誤單字 `gooder`；選 B 用 `very` 修飾比較級又犯 `more better` 雙重比較。
+
+🔁 **舉一反三**：填空挑戰：`This backpack is NTD 500, and that one is NTD 500, too. This backpack is as ______ (cheap) as that one.`（答：`cheap`，因為 `as ... as` 中間永遠放原級！）
+
+📖 **回課文複習**：本頁「比較級與最高級三大黃金鐵律」。
+
+</details>
+
+**第 27 題**【選擇・課綱】　Which sentence has NO grammatical mistakes?
+
+**A.** Taipei 101 is one of the most tallest buildings in Asia.  
+**B.** This math question is more easier than the last one.  
+**C.** Mount Jade (Yushan) is higher than all the other mountains in Taiwan; it is the highest mountain in Taiwan.  
+**D.** My grandma's apple pie is deliciousest in my family.
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** C. Mount Jade (Yushan) is higher than all the other mountains in Taiwan; it is the highest mountain in Taiwan.
+
+🔍 **審題關鍵**：抓出「雙重比較」與「長字亂加 -est」的病句！
+
+📐 **解題步驟**：
+
+1. A 錯誤：`most` 與 `tallest` 重複（雙重最高級），應改為 `the tallest`。
+2. B 錯誤：`more` 與 `easier` 重複（雙重比較級），應改為 `easier`（或 `much easier`）。
+3. C 正確：前半句有 `than` 用比較級 `higher`，後半句在全臺灣範圍內用最高級 `the highest`，完全正確！
+4. D 錯誤：`delicious` 是三音節長字，不可加 `-est`，且漏掉 `the`，應改為 `the most delicious`。
+
+🧠 **觀念說明**：排除雙重比較與檢查長短音節規則，是訂正寫作與選擇題的核心能力。
+
+✔️ **檢查方法**：higher than ... / the highest mountain in Taiwan ✔。
+
+⚠️ **易錯提醒**：中文常說「更加容易」，很多同學就直接逐字翻成錯誤的 `more easier`（其實英文單寫 `easier` 就已經是「更容易」了！）。
+
+🔁 **舉一反三**：如何把 D 選項改寫成完全正確的英文句子？（答：`My grandma's apple pie is the most delicious in my family.`）
+
+📖 **回課文複習**：本頁「嚴禁雙重比較病句」。
+
+</details>
+
+**第 28 題**【閱讀・課綱】　Look at the comparison chart of three backpacks: 【Star Bag】 Price: NTD 1,200 | Weight: 450g | Size: Small ｜ 【Explorer Bag】 Price: NTD 950 | Weight: 800g | Size: Large ｜ 【Cloud Bag】 Price: NTD 600 | Weight: 600g | Size: Medium. — According to the chart, which statement is TRUE? (A) Cloud Bag is the lightest of the three. (B) Explorer Bag is more expensive than Star Bag. (C) Star Bag is the most expensive, and it is also the lightest of the three. (D) Explorer Bag is smaller than Cloud Bag.
+
+**A.** Cloud Bag is the lightest of the three.  
+**B.** Explorer Bag is more expensive than Star Bag.  
+**C.** Star Bag is the most expensive, and it is also the lightest of the three.  
+**D.** Explorer Bag is smaller than Cloud Bag.
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** C. Star Bag is the most expensive, and it is also the lightest of the three.
+
+🔍 **審題關鍵**：逐欄核對數字：價格最高是 NTD 1,200（Star Bag）；重量最輕 `lightest` 是克數最小的 450g（也是 Star Bag）！
+
+📐 **解題步驟**：
+
+1. 檢查 A：重量依序為 Star (450g) < Cloud (600g) < Explorer (800g)，最輕 `the lightest` 是 Star Bag，不是 Cloud Bag。
+2. 檢查 B：Explorer (NTD 950) 比 Star (NTD 1,200) 便宜（`cheaper`），不是 `more expensive`。
+3. 檢查 C：Star Bag 價格 NTD 1,200 最高（`the most expensive`），重量 450g 最輕（`the lightest`），兩項敘述完全正確！
+4. 檢查 D：Explorer Bag 尺寸為 Large，比 Medium 的 Cloud Bag 更大（`larger / bigger`）。
+
+🧠 **觀念說明**：跨欄比較表要同時對齊「商品名稱」與「屬性欄位（Price / Weight / Size）」，一步步核實即可穩拿分。
+
+✔️ **檢查方法**：1200 > 950 > 600 (most expensive) 且 450g < 600g < 800g (lightest) ✔。
+
+⚠️ **易錯提醒**：把 `lightest`（最輕）和 `heaviest`（最重）看反。
+
+🔁 **舉一反三**：如果想買「容量最大（the largest）」而且預算在 NTD 1,000 以內的背包，應該買哪一款？（答：`Explorer Bag`，Large 且售價 NTD 950）
+
+📖 **回課文複習**：本頁「數據圖表閱讀反直覺陷阱」。
+
+</details>
+
+**第 29 題**【選擇・課綱】　Read the 100-meter race results on Sports Day: 【Ryan】 13.2 seconds ｜ 【Jay】 14.5 seconds ｜ 【Ben】 15.8 seconds. Which sentence correctly compares the three runners?
+
+**A.** Ben ran the fastest of the three because 15.8 is the biggest number.  
+**B.** Ryan ran slower than Jay.  
+**C.** Ryan ran the fastest of the three, and Jay ran faster than Ben.  
+**D.** Jay was the slowest runner in the race.
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** C. Ryan ran the fastest of the three, and Jay ran faster than Ben.
+
+🔍 **審題關鍵**：跑同樣 100 公尺，花的「秒數越少」代表跑得「越快（faster）」！
+
+📐 **解題步驟**：
+
+1. 理解物理關係：相同距離 100 公尺下，時間 13.2 秒 ＜ 14.5 秒 ＜ 15.8 秒，花越少秒數速度越快。
+2. 因此速度排名為：Ryan（最快 `the fastest`）＞ Jay ＞ Ben（最慢 `the slowest`）。
+3. 核對選項：C「Ryan 三人中跑最快，且 Jay 跑得比 Ben 快」完全正確！
+
+🧠 **觀念說明**：這是英語結合數學速率觀念的統測經典題，考驗學生能否跳脫「數字大就選最高級 fastest」的機械反應。
+
+✔️ **檢查方法**：13.2s < 14.5s < 15.8s → Ryan fastest, Jay faster than Ben ✔。
+
+⚠️ **易錯提醒**：選 A 看到 15.8 數字最大就誤以為 Ben 跑最快！
+
+🔁 **舉一反三**：如果表格改列三座古蹟建造年份：Temple A (1790)、Temple B (1885)、Temple C (1960)，哪一座廟最古老 `the oldest`？（答：`Temple A`，年份越早歷史越久！）
+
+📖 **回課文複習**：本頁「表格數據題最容易翻車的百米賽跑秒數陷阱」。
+
+</details>
+
 ### 📋 考前一頁複習：本單元易錯清單
 
 - 第 5 題（比較級變化和 than）：biger 拼錯。
@@ -1139,6 +1327,10 @@ young → younger（比較年輕）、old → older（比較老）、expensive �
 - 第 23 題（表格比較、as…as、世界之最）：寫成 the expensivest。
 - 第 24 題（表格比較、as…as、世界之最）：看到 tall 就以為 Tom 比較高。
 - 第 25 題（表格比較、as…as、世界之最）：選 D，把比較級和最高級混用。
+- 第 26 題（雙寫與多音節比較、good/bad 不規則與 much 修飾）：選 A 忘記雙寫 t 並自創錯誤單字 `gooder`；選 B 用 `very` 修飾比較級又犯 `more better` 雙重比較。
+- 第 27 題（雙寫與多音節比較、good/bad 不規則與 much 修飾）：中文常說「更加容易」，很多同學就直接逐字翻成錯誤的 `more easier`（其實英文單寫 `easier` 就已經是「更容易」了！）。
+- 第 28 題（背包價格重量表判讀、100公尺賽跑秒數比較）：把 `lightest`（最輕）和 `heaviest`（最重）看反。
+- 第 29 題（背包價格重量表判讀、100公尺賽跑秒數比較）：選 A 看到 15.8 數字最大就誤以為 Ben 跑最快！
 
 ### ✅ 答案速查（寫完訂正用）
 
@@ -1168,6 +1360,10 @@ young → younger（比較年輕）、old → older（比較老）、expensive �
 | 23 | (1) Pencil case B is the cheapest. (2) Yes, it is. (A is more expensive than B.) | Unit 8：讀比較表格。 |
 | 24 | A. Tom and Ben are the same height. | Unit 8：as + 原級 + as。 |
 | 25 | A. The Pacific Ocean is the largest ocean in the world. | Unit 8：世界之最例句。 |
+| 26 | C. hotter ; the hottest ; better | 本頁「比較級與最高級三大黃金鐵律」。 |
+| 27 | C. Mount Jade (Yushan) is higher than all the other mountains in Taiwan; it is the highest mountain in Taiwan. | 本頁「嚴禁雙重比較病句」。 |
+| 28 | C. Star Bag is the most expensive, and it is also the lightest of the three. | 本頁「數據圖表閱讀反直覺陷阱」。 |
+| 29 | C. Ryan ran the fastest of the three, and Jay ran faster than Ben. | 本頁「表格數據題最容易翻車的百米賽跑秒數陷阱」。 |
 
 </details>
 

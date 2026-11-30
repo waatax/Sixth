@@ -438,6 +438,54 @@ $$\text{否定句：主詞} + \textcolor{#e91e63}{\textbf{shouldn't}} + \textcol
 
 </details>
 
+## 🏆 108 課綱全版本教材對照與統測頂標攻略
+
+> 📌 **課綱核心對齊**：英-E-A1、英-E-B1（108 課綱國小高年級第三學習階段英語文領綱：飲食營養、身體症狀與就醫建議）　｜　🎯 **評量定位**：六年級下學期第一次段考／健康照護對話與可數不可數名詞頂標核心
+
+### 📚 各審定版本單元切入點與段考核對表
+
+各審定本均依教育部 108 課綱編寫，但單元名稱、生活情境與練習題側重略有不同。溫習時可對照下表，把不同版本的優勢題型一次學齊（實際考試範圍仍請以學校老師公告為準）：
+
+| 教材版本 | 常見單元切入與生活情境 | 段考（期中／期末）命題焦點 | 跨版本自學檢核重點 |
+| :--- | :--- | :--- | :--- |
+| **康軒版 Wonder World** | What’s Wrong? & At the Clinic 以保健室與診所看診對話切入常見身體不適症狀 | 詢問病情雙句型 What’s wrong (with you)? ＝ What’s the matter (with you)? 與 have + a + 單數症狀名詞（have a fever／cold／headache／toothache／stomachache／runny nose／sore throat） | 遮住中文默寫 -ache 家族拼字，特別注意 stomachache（stomach + ache）與 toothache，且單數主詞 He／She 記得把 have 改為 has！ |
+| **南一版 Follow Me** | You Should Take Some Medicine 聚焦生病照護建議與日常生活健康守則 | 情態助動詞 should（應該）與 shouldn’t（不應該）後接「原形動詞」的鐵律（should see a doctor／take a rest／drink warm water；shouldn’t stay up late／eat ice cream） | 檢查主詞為第三人稱單數時，should 本身不加 -s，後面的動詞也絕不加 -s（He should take a rest，絕非 takes） |
+| **翰林版 Dino / Here We Go** | What Would You Like to Eat? 結合餐廳點餐、超市採買清單與可數／不可數食物分類 | 可數名詞複數（sandwiches、tomatoes、strawberries）與不可數飲食名詞（bread、rice、soup、beef、pork、juice、milk、tea、water）的單複數動詞與冠詞限制 | 記住不可數食物「三不原則」：前面不加 a／an、字尾不加 -s、單獨作主詞時視為單數搭配 is／much |
+| **何嘉仁版 Super Fun / e-Star** | Containers & Healthy Diet 透過食譜份量表與超商購物收據，練習容器計量詞與 How much／How many | 容器量詞結構「數字 + 容器單複數 + of + 食物」（two bowls of rice、three glasses of milk、a bottle of water、two slices of bread／pizza）與 a few／a little 辨析 | 當超過一份時，複數 -s 是加在「容器」上而非不可數食物上（three bottles of water，絕不可寫 three bottle of waters）！ |
+| **朗文 Longman ／ 敦煌 Caves 雙語版** | Nutrition Labels & Balanced Meals 雙語營養餐盤分析、速食菜單熱量比較與處方籤閱讀 | too much + 不可數名詞（too much sugar／fried food）對比 too many + 可數複數名詞（too many candies／cookies），結合 should 撰寫完整健康改善建議 | 閱讀用藥指示（Take one pill after meals three times a day）或飲食紀錄時，先圈出可數／不可數再決定用 less／fewer 或 much／many |
+
+### 📊 身體症狀照護建議（should）與「可數 vs 不可數飲食量詞系統」核心對照表
+
+| 語法與情境向度 | 關鍵結構與單複數規則 | 段考標準示範例句 | 最常失分的語法誤區 |
+| :--- | :--- | :--- | :--- |
+| 詢問病情與表達症狀（have／has a...） | What’s wrong (with + 受格)？＝ What’s the matter (with + 受格)？答句：主詞 + have／has + a + 症狀（fever, cold, headache, toothache, sore throat） | What’s the matter with Ryan? He has a high fever and a sore throat. | 忘記加不定冠詞 a（誤寫 I have headache 或 have cold）；或 with 後面誤放主格（應寫 What’s wrong with him / her? 而非 with he） |
+| 醫療與保健建議（should／shouldn’t + V） | 肯定：主詞 + should + 原形動詞；否定：主詞 + shouldn’t + 原形動詞；疑問：Should + 主詞 + 原形動詞？ | You have a toothache. You should see a dentist, and you shouldn’t eat too much candy. | 把牙痛誤配 see a doctor 而漏看更精準的 see a dentist；或在 should 後誤加 to（should to rest ✗）或三單 -s（should rests ✗） |
+| 可數複數 vs 不可數飲食與數量詞 | 可數複數配 many／a few／some／too many；不可數名詞配 much／a little／some／too much（some 與 a lot of 兩者皆可接） | Don’t drink too much cola! Eat a few apples and drink a little warm milk before bed. | 把英文不可數的 **bread（麵包）、rice（米飯）、soup（湯）、meat／beef／pork（肉類）** 用中文習慣當成可數，誤寫 two breads 或 many soups |
+| 容器計量單位（a ... of ...）與單複數動詞 | a cup of tea／coffee、a glass of milk／juice、a bowl of soup／noodles、a bottle of water、a piece／slice of cake／bread、a plate of dumplings | There are two bowls of beef noodles and a glass of apple juice on the table. | 計量片語當主詞時，動詞單複數看「容器」而非內容物：Two glasses of milk **are**（不是 is！）sixty dollars. |
+
+### 🧭 段考滿分 ➔ 學力統測頂標（PR88+）三階破題藍圖
+
+```text
+┌────────────────────────────────────────────────────────────────────────┐
+│ 【病情與飲食雙線審題】                                                    │
+│  詢問狀況：What's wrong / What's the matter (with him/her)?            │
+└──────────────────┬──────────────────────────────────┬──────────────────┘
+                   ▼                                  ▼
+┌───────────────────────────────────┐ ┌──────────────────────────────────┐
+│ 【症狀與建議線】                   │ │ 【飲食與量詞線】                  │
+│ have/has + a + fever/headache/cold│ │ 可數複數：many / a few / -s      │
+│ 建議：should / shouldn't + 原形 V │ │ 不可數：much / a little / 無 -s  │
+│ 牙痛找 dentist；發燒多休息喝溫水   │ │ 計量：two bowls/glasses of + 食物│
+└───────────────────────────────────┘ └──────────────────────────────────┘
+```
+
+### 🚀 邁向統測頂標（精熟 A++）：跨概念整合與秒殺驗算心法
+
+- **第一招：症狀「a 冠詞不離身」與受格代名詞檢核**：國小階段必考的七大常見病症——have **a** cold（感冒）、have **a** fever（發燒）、have **a** headache（頭痛）、have **a** toothache（牙痛）、have **a** stomachache（胃痛／肚子痛）、have **a** sore throat（喉嚨痛）、have **a** runny nose（流鼻水）——全部都要加冠詞 **a**！同時注意問句 What’s wrong with **him / her / them**? 介系詞 with 後面一律接「受格」，答句再轉回主格 He / She / They。
+- **第二招：不可數飲食「四大類記憶法」破除中文直譯盲點**：把常考不可數食物分成四類一次鎖死：① **液體飲品**（water、milk、juice、tea、coffee、cola、soup）；② **主食烘焙與米麵原料**（rice、bread、toast、flour；注意 noodles 與 dumplings 常以複數出現，為可數！）；③ **肉類總稱**（meat、beef、pork、chicken 當雞肉講時、fish 當魚肉講時）；④ **調味粉末與甜品**（sugar、salt、butter、cheese、ice cream、chocolate）。凡屬這四類，一律用 How much / too much / a little！
+- **第三招：容器量詞「複數跟著容器走、動詞也看容器數」**：遇到需要計數不可數食物時，請出容器當橋樑——一片吐司 a slice of toast → 三片吐司 **three slices of toast**（toast 永遠不加 es！）；一碗湯 a bowl of soup → 兩碗湯 **two bowls of soup**。若考 There is / There are，直接看緊接在後的第一個容器是單數還是複數（There **are** three bottles of water. / There **is** a bowl of noodles.）。
+- **第四招：看診處方籤與餐廳點餐閱讀「加減法與條件過濾」**：段考素養題常給出藥袋標示（如 Take two pills after breakfast and dinner for 3 days → 每天 2 餐 × 每次 2 顆 × 3 天 = 共 12 顆）或餐廳套餐優惠（如點主餐加點飲料折 10 元），作答時務必把英文數詞（one、two、twice、half price）轉成阿拉伯數字列式驗算，避免心算漏乘。
+
 ## 🧩 段考回推補強：考卷會考、容易漏掉的觀念
 
 ### 生病句型
@@ -473,6 +521,23 @@ $$\text{否定句：主詞} + \textcolor{#e91e63}{\textbf{shouldn't}} + \textcol
 - **給建議用 should / shouldn't + 原形動詞**：I have a toothache. → You should see a dentist. You shouldn't eat too much candy.
 - **a few 和 a little**：a few 接可數名詞（a few apples），a little 接不可數名詞（a little sugar、a little milk）。
 - **量詞**：a glass of milk（一杯牛奶）、a bowl of rice（一碗飯）、a slice of bread（一片麵包）、a cup of tea（一杯茶）、a bottle of water（一瓶水）。
+
+### 詢問身體狀況（What’s wrong／What’s the matter）、常見病症與 should／shouldn’t 照護建議
+
+關心他人身體不適時，最道地的兩個等義問句是 **What’s wrong?**（怎麼了？）與 **What’s the matter?**；若要指定詢問某人，在句尾加上 **with + 人名或受格代名詞**（me、you、him、her、us、them），例如：What’s wrong with Leo? ＝ What’s the matter with him?
+回答病情時使用「**主詞 + have／has + a + 身體症狀**」：
+- **-ache 疼痛家族**：**have a headache**（頭痛）、**have a toothache**（牙痛）、**have a stomachache**（肚子痛／胃痛）、have a backache（背痛）、have an earache（耳朵痛，注意 ear 母音開頭用 an！）。
+- **感冒發炎家族**：**have a cold**（感冒）、**have a fever**（發燒）、**have a sore throat**（喉嚨痛）、**have a runny nose**（流鼻水）、have a cough（咳嗽）。
+給予健康建議時，使用情態助動詞 **should**（應該）與否定 **shouldn’t**（= should not，不應該），後面不論主詞是誰，**一律接原形動詞（V原形）**：
+- 發燒感冒：You **should see a doctor**（看醫生）、**take some medicine**（吃藥）、**drink warm water**（喝溫開水）、**get some rest** / **stay in bed**（多休息）；You **shouldn’t stay up late**（熬夜）。
+- 牙痛與腸胃痛：He **should see a dentist**（看牙醫）and brush his teeth after meals; he **shouldn’t eat too much candy** or drink iced drinks.
+
+### 可數與不可數飲食名詞、數量形容詞（many／much／a few／a little）與容器量詞精解
+
+英語飲食單字依能否直接以個體計數分為兩大系統：
+1. **可數食物（Countable Nouns）**：有單複數變化，複數常見 apple → apples、egg → eggs、cookie → cookies、hamburger → hamburgers、**sandwich → sandwiches**（ch 加 es）、**tomato → tomatoes**（加 es）、**strawberry → strawberries**（去 y 加 ies），以及習慣用複數的 **noodles**（麵條）、**dumplings**（水餃）、French fries（薯條）。詢問數量用 **How many**，修飾「少許幾個」用 **a few**，修飾「太多」用 **too many**。
+2. **不可數食物（Uncountable Nouns）**：沒有複數型（字尾絕不加 -s），前面不可直接加 a／an 或數字，單獨作主詞時搭配單數動詞 **is**。必背字彙包含：**bread**（麵包）、**rice**（米飯）、**soup**（湯）、**pork**（豬肉）、**beef**（牛肉）、**juice**（果汁）、**milk**（牛奶）、**water**（水）、**tea**（茶）、**sugar**（糖）、**fried food**（油炸食物）。詢問份量或價錢用 **How much**，修飾「一點點」用 **a little**，修飾「太多」用 **too much**。（註：some 與 a lot of 可同時接可數複數與不可數名詞！）
+3. **容器計量片語（Containers）**：計算不可數或整份食物時，使用「**數字 + 容器（單／複數）+ of + 食物**」，例如：a **bowl** of soup / noodles（一碗湯／麵）、two **glasses** of milk / juice（兩玻璃杯牛奶／果汁）、three **bottles** of water（三瓶水）、a **cup** of hot tea（一杯熱茶）、two **slices** of bread / pizza（兩片麵包／披薩）、a **piece** of cake（一塊蛋糕）、a **plate** of dumplings（一盤水餃）。
 
 ## 📚 必備知識補充（題庫、講義、例題逐題回推）
 
@@ -687,6 +752,8 @@ $$\text{否定句：主詞} + \textcolor{#e91e63}{\textbf{shouldn't}} + \textcol
 | **閱讀與應用** | 建議和文章 | 15、16、17、18、19、20 |
 | **身體不適與建議** | -ache、should | 21、22 |
 | **可數與不可數** | a few / a little、量詞 | 23、24、25、26 |
+| **看診對話與情態助動詞 should 精準應用** | What’s the matter + 受格、症狀冠詞與 should + 原形動詞 | 27、28 |
+| **可數不可數飲食容器與營養菜單素養題組** | too much/too many、容器複數與菜單金額處方計算 | 29、30 |
 
 **第 7 題**【選擇・課綱】　A: What’s wrong with Amy? B: She ______ a toothache.
 
@@ -1186,6 +1253,133 @@ $$\text{否定句：主詞} + \textcolor{#e91e63}{\textbf{shouldn't}} + \textcol
 
 </details>
 
+**第 27 題**【選擇・課綱】　A: What’s the matter with ______? She looks pale.  B: She ______ a terrible toothache, so she ______ see a dentist right away and shouldn’t ______ sweet snacks.
+
+**A.** she ; have ; should ; eats  
+**B.** her ; has ; should ; eat  
+**C.** her ; has a ; shoulds ; eating  
+**D.** she ; has ; shouldn’t ; to eat
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** B. her ; has ; should ; eat
+
+🔍 **審題關鍵**：介系詞 with 後接代名詞受格；主詞 She 配 has；should 與 shouldn’t 後面都必須接原形動詞。
+
+📐 **解題步驟**：
+
+1. 第一格：介系詞 with 後方必須使用受格代名詞 her（代表後面提到的 She），刪去使用主格 she 的 A 與 D。
+2. 第二格：主詞 She 為第三人稱單數，題幹後面已有冠詞 a（a terrible toothache），故動詞直接填 has（C 的 has a 會造成 a a 重複）。
+3. 第三格與第四格：情態助動詞 should 本身絕不加 -s（刪去 C 的 shoulds），且 should 與 shouldn’t 後方都必須接原形動詞 see 與 eat。
+4. 四格依序為 her ; has ; should ; eat，完全正確為 B。
+
+🧠 **觀念說明**：一次整合「with + 受格」、「三單 has + a + 症狀」與「should／shouldn’t + 原形動詞」三大句構，是段考文法選擇最具代表性的高鑑別題。
+
+✔️ **檢查方法**：朗讀全句：What’s the matter with her? She has a terrible toothache, so she should see a dentist right away and shouldn’t eat sweet snacks. 流暢無誤。
+
+⚠️ **易錯提醒**：看後面寫 She looks pale 就順手在第一格填主格 she，忽略前面有介系詞 with。
+
+🔁 **舉一反三**：若症狀換成「耳朵痛 earache」，冠詞要用 a 還是 an？（答：an，He has an earache.）
+
+📖 **回課文複習**：本單元「詢問身體狀況、常見病症與 should／shouldn’t 照護建議」。
+
+</details>
+
+**第 28 題**【改錯・課綱】　Find the TWO mistakes and correct them: "Kevin has fever today, so he shouldn’t goes to the swimming pool."
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** has fever → has a fever；goes → go（正確全句：Kevin has a fever today, so he shouldn’t go to the swimming pool.）
+
+🔍 **審題關鍵**：檢查「發燒」片語是否漏掉不定冠詞，以及助動詞 shouldn’t 後方的動詞型態。
+
+📐 **解題步驟**：
+
+1. 第一處錯誤：英文表達「發燒」固定為 have / has a fever，單數症狀名詞 fever 前面不可漏掉不定冠詞 a，故 has fever 應改為 has a fever。
+2. 第二處錯誤：shouldn’t（= should not）是情態助動詞，後方不論主詞是否為第三人稱單數 Kevin（he），動詞一律維持原形 go，不可寫成 goes。
+3. 檢查連接詞 so 表因果關係（「因為今天發燒，所以不應該去游泳池」），語意完全合理。
+4. 整合兩處修正：補上冠詞 a，並把 goes 還原為 go。
+
+🧠 **觀念說明**：臺灣學生受中文「他發燒了」無量詞習慣影響，寫作與改錯時最常漏掉 have a fever / have a cold 中間的 a。
+
+✔️ **檢查方法**：核對同家族片語：has a cold、has a headache、has a sore throat 全部都有 a ✔；shouldn’t + go 原形 ✔。
+
+⚠️ **易錯提醒**：只改出 shouldn’t go，卻沒發現前半句 has fever 少了關鍵的 a。
+
+🔁 **舉一反三**：若改為給肯定建議「他應該吃藥並待在床上休息」，英文怎麼寫？（答：He should take some medicine and stay in bed.）
+
+📖 **回課文複習**：本單元「症狀 a 冠詞不離身」與「should／shouldn’t + 原形動詞」。
+
+</details>
+
+**第 29 題**【選擇・課綱】　Doctor Wang says, "Don’t eat ______ fried food or drink ______ sugary drinks. You can eat ______ tomatoes and drink two ______ of warm water every morning."
+
+**A.** too many ; too much ; a little ; bottle  
+**B.** too much ; too many ; a few ; bottles  
+**C.** too much ; too much ; a few ; waters  
+**D.** a few ; a little ; too many ; glass
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** B. too much ; too many ; a few ; bottles
+
+🔍 **審題關鍵**：逐一判斷四個名詞的可數性：fried food（不可數）、sugary drinks（字尾有 s 可數複數）、tomatoes（可數複數）、two + 容器複數。
+
+📐 **解題步驟**：
+
+1. 第一格：fried food（油炸食物）為不可數名詞，表達「太多」必須用 too much（刪去 A、D）。
+2. 第二格：sugary drinks（含糖飲料，這裡指一杯杯／一罐罐飲料且字尾有 -s）為可數複數名詞，「太多」必須用 too many（刪去 C）。
+3. 第三格：tomatoes（番茄，複數加 -es）為可數複數，「幾個、一些」搭配 a few。
+4. 第四格：前面有數字 two（兩……），不可數的 water 不能加 s，複數必須加在容器 bottle 上變成 two bottles of warm water，故選 B。
+
+🧠 **觀念說明**：把 too much / too many、a few / a little 與容器量詞單複數合在一句醫囑裡，能徹底檢驗學生對名詞可數性的實戰判別力。
+
+✔️ **檢查方法**：配對檢查：too much + fried food（不可數✔）、too many + drinks（複數✔）、a few + tomatoes（複數✔）、two bottles of water（容器複數✔）。
+
+⚠️ **易錯提醒**：看到 drink 就以為一定是液體不可數而誤選 C（too much），沒看清楚題目寫的是複數名詞 sugary drinks！
+
+🔁 **舉一反三**：如果要說「在紅茶裡只加一點點糖」，「一點點糖」英文怎麼說？（答：a little sugar）
+
+📖 **回課文複習**：本單元「可數與不可數飲食名詞、數量形容詞與容器量詞精解」。
+
+</details>
+
+**第 30 題**【閱讀・課綱】　Read the Healthy Cafe Menu & Note: [1 bowl of beef noodles: NTD 110 / 1 turkey sandwich: NTD 65 / 1 slice of lemon pie: NTD 55 / 1 glass of fresh milk: NTD 40. Combo Deal: Order any main dish (noodles or sandwich) + milk, save NTD 15!] Mia has a mild sore throat, so the doctor told her not to eat dry toast or pies. She orders one bowl of beef noodles and two glasses of fresh milk for her mom and herself. How much does Mia pay?
+
+**A.** NTD 190  
+**B.** NTD 175  
+**C.** NTD 160  
+**D.** NTD 135
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** B. NTD 175
+
+🔍 **審題關鍵**：Mia 點了 1 碗牛肉麵（主餐）和 2 杯鮮奶；注意 1 份主餐配 1 杯鮮奶可折抵 15 元，第 2 杯鮮奶維持原價！
+
+📐 **解題步驟**：
+
+1. 計算原價總額：1 碗牛肉麵（NTD 110）+ 2 杯鮮奶（NTD 40 × 2 = NTD 80）= NTD 190。
+2. 檢視套餐優惠條件（Combo Deal）：點任一主餐（beef noodles）加鮮奶（milk）可省 NTD 15；因為 Mia 只點了 1 份主餐，只能組成 1 組套餐折抵 1 次 NTD 15。
+3. 扣除折扣：NTD 190 − NTD 15 = NTD 175。
+4. 核對選項，NTD 175 對應 B。
+
+🧠 **觀念說明**：結合容器量詞（one bowl of、two glasses of）、醫囑條件過濾與真實餐廳套餐折扣計算，完全對齊國中會考與國小頂標素養閱讀題型。
+
+✔️ **檢查方法**：拆組驗算：（牛肉麵 110 + 第一杯鮮奶 40 − 套餐折 15）= 135 元；加上第二杯單點鮮奶 40 元 → 135 + 40 = 175 元 ✔。
+
+⚠️ **易錯提醒**：A（190 元）忘記扣掉套餐優惠 15 元；C（160 元）誤把兩杯鮮奶都扣了 15 元（忘記只有一碗主餐）。
+
+🔁 **舉一反三**：為什麼 Mia 沒有點 a slice of lemon pie？（答：Because she has a mild sore throat, and the doctor told her not to eat pies.）
+
+📖 **回課文複習**：本單元「容器計量片語」與「餐廳點餐閱讀加減法與條件過濾」。
+
+</details>
+
 ### 📋 考前一頁複習：本單元易錯清單
 
 - 第 7 題（生病與建議）：不要用 is。
@@ -1208,6 +1402,10 @@ $$\text{否定句：主詞} + \textcolor{#e91e63}{\textbf{shouldn't}} + \textcol
 - 第 24 題（a few / a little、量詞）：寫成 two milks。
 - 第 25 題（a few / a little、量詞）：只回答「drink cola」，沒有說要改什麼。
 - 第 26 題（a few / a little、量詞）：主詞是 you 卻加 -s。
+- 第 27 題（What’s the matter + 受格、症狀冠詞與 should + 原形動詞）：看後面寫 She looks pale 就順手在第一格填主格 she，忽略前面有介系詞 with。
+- 第 28 題（What’s the matter + 受格、症狀冠詞與 should + 原形動詞）：只改出 shouldn’t go，卻沒發現前半句 has fever 少了關鍵的 a。
+- 第 29 題（too much/too many、容器複數與菜單金額處方計算）：看到 drink 就以為一定是液體不可數而誤選 C（too much），沒看清楚題目寫的是複數名詞 sugary drinks！
+- 第 30 題（too much/too many、容器複數與菜單金額處方計算）：A（190 元）忘記扣掉套餐優惠 15 元；C（160 元）誤把兩杯鮮奶都扣了 15 元（忘記只有一碗主餐）。
 
 ### ✅ 答案速查（寫完訂正用）
 
@@ -1236,6 +1434,10 @@ $$\text{否定句：主詞} + \textcolor{#e91e63}{\textbf{shouldn't}} + \textcol
 | 24 | (1) B；(2) A；(3) C；(4) D | Unit 4：量詞。 |
 | 25 | (1) A slice of bread and a glass of milk. (2) He should drink less cola (drink water instead), because cola has too much sugar. | Unit 4：量詞、給建議。 |
 | 26 | drinks → drink（You should drink more water.） | Unit 4：給建議用 should。 |
+| 27 | B. her ; has ; should ; eat | 本單元「詢問身體狀況、常見病症與 should／shouldn’t 照護建議」。 |
+| 28 | has fever → has a fever；goes → go（正確全句：Kevin has a fever today, so he shouldn’t go to the swimming pool.） | 本單元「症狀 a 冠詞不離身」與「should／shouldn’t + 原形動詞」。 |
+| 29 | B. too much ; too many ; a few ; bottles | 本單元「可數與不可數飲食名詞、數量形容詞與容器量詞精解」。 |
+| 30 | B. NTD 175 | 本單元「容器計量片語」與「餐廳點餐閱讀加減法與條件過濾」。 |
 
 </details>
 

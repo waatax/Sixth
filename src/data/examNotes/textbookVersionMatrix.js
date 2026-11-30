@@ -48,11 +48,11 @@ export const textbookVersionMatrix = {
     hotKeywords: '鋪色部分面積、圓環、葉形、吃草範圍、割補法'
   },
   'math-u7': {
-    kangHsuan: '常考日常生活混合開銷記帳、多項商品打折加運費，重視四則運算先乘除後加減與括號層級。',
-    hanLin: '側重乘法分配律提取公因數（$a \\times b \\pm a \\times c = a(b \\pm c)$）速算技巧。',
-    nanI: '側重連除化為除以乘積（$A \\div B \\div C = A \\div (B \\times C)$）與符號逆運算求解未知數。',
-    quickRescue: '先算括號內，再乘除後加減；相同因數提括號外，連除變為除以乘積！',
-    hotKeywords: '簡化計算、乘法分配律、四則混合運算、逆運算'
+    kangHsuan: '常考高鐵、捷運、走路與跑步之時速與分速生活情境，以及往返兩地的平均速率計算。',
+    hanLin: '側重時速與秒速雙向互換（$\\div 3.6$ 與 $\\times 3.6$）、相向相遇（距離 $\\div$ 速率和）及同向追趕（距離差 $\\div$ 速率差）。',
+    nanI: '側重順流逆流水流問題（順流速 = 船速 + 水速、逆流速 = 船速 - 水速）與平均速率嚴禁直接相加除以 2 之陷阱。',
+    quickRescue: '距離 = 速率 × 時間；時速 $\\div 3.6$ 變秒速；平均速率 = 總距離 $\\div$ 總時間，切勿把兩個速率直接除以 2！',
+    hotKeywords: '時速、分速、秒速、平均速率、相向相遇、追趕問題、流水問題'
   },
   'math-u8': {
     kangHsuan: '常考不同柱體（三角柱、梯形柱、圓柱）生活容器容積、注水上升高度與排開水體積。',
@@ -62,11 +62,11 @@ export const textbookVersionMatrix = {
     hotKeywords: '底面積、柱高、表面積、側面積展開、底面周長、沈入水中水面上升'
   },
   'math-u9': {
-    kangHsuan: '常考高鐵、捷運、走路與跑步之時速與分速生活情境，以及平均速率計算。',
-    hanLin: '側重時速與秒速雙向互換（$\\div 3.6$ 與 $\\times 3.6$）及追趕問題（距離差 $\\div$ 速度差）。',
-    nanI: '側重順流逆流水流問題（順流速 = 船速 + 水速、逆流速 = 船速 - 水速）與平均速率嚴禁直接平均之陷阱。',
-    quickRescue: '距離 = 速率 × 時間；時速 $\\div 3.6$ 變秒速；平均速率 = 總距離 $\\div$ 總時間，切勿速度直接除以 2！',
-    hotKeywords: '時速、分速、秒速、平均速率、追趕問題、流水問題'
+    kangHsuan: '常考校園平面圖、臺灣地圖與觀光導覽圖之比例尺實地距離換算，重視公分與公尺／公里單位轉換。',
+    hanLin: '側重方格紙繪製放大圖與縮圖、對應角相等（角度不變）與對應邊成比例之幾何辨析。',
+    nanI: '側重邊長放大 $n$ 倍時面積放大 $n^2$ 倍之平方關係推導，以及比例尺三種表示法（比、分數、線段圖）互換。',
+    quickRescue: '縮放圖對應角永遠不變！邊長變 $n$ 倍，面積變 $n \\times n$ 倍；實際距離 = 圖上距離 $\\div$ 比例尺（1 公尺 = 100 公分、1 公里 = 100000 公分）！',
+    hotKeywords: '放大圖、縮圖、對應角相等、面積平方倍、比例尺、圖上距離與實際距離'
   },
   'math-u10': {
     kangHsuan: '常考購物折扣利潤（加兩成、打八五折）、父子年齡差倍、母子薪資生活應用題。',
@@ -288,58 +288,66 @@ export const textbookVersionMatrix = {
   // 🇬🇧 英語文領域 (8 單元)
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   'eng-u1': {
-    kangHsuan: '常考日常作息時間表達（What time do you get up? at 7:00）、頻率副詞位置（always, usually, sometimes, never）。',
-    hanLin: '側重現在簡單式第三人稱單數主詞（He/She/It）動詞加 -s/-es 規則與 does 問句。',
-    nanI: '側重頻率副詞放在 be 動詞之後、一般動詞之前的語法防雷題。',
+    kangHsuan: 'Wonder World 常考日常作息時間表達（What time do you get up? at 7:00）、頻率副詞位置（always, usually, sometimes, never）。',
+    hanLin: 'Dino / Here We Go 側重現在簡單式第三人稱單數主詞（He/She/It）動詞加 -s/-es 規則與 does 問句。',
+    nanI: 'Follow Me 側重頻率副詞放在 be 動詞之後、一般動詞之前的語法防雷題。',
+    hessLongman: '何嘉仁 Super Fun・e-Star／朗文／敦煌側重班表作息圖表聽讀配對、How often 頻率問答與整點／半點（half past / a quarter to）生活口語。',
     quickRescue: '三單動詞加 -s/-es；頻率副詞位置口訣：「be 後動前」（be動詞之後，一般動詞之前）！',
     hotKeywords: 'Daily Routines, What time, third-person singular -s/-es, frequency adverbs'
   },
   'eng-u2': {
-    kangHsuan: '常考過去假期旅遊故事（Where did you go? I went to...）、規則動詞加 -ed 讀音 (/t/, /d/, /ɪd/)。',
-    hanLin: '側重高頻不規則過去式動詞三態變化（go-went, see-saw, eat-ate, have-had, buy-bought, take-took）。',
-    nanI: '側重助動詞 did 出現時，後方主要動詞必須「強制打回原形」的大考第一殺手陷阱。',
-    quickRescue: '過去時間配過去式動詞；助動詞 did 一出現，主要動詞一律打回原形！',
+    kangHsuan: 'Wonder World 常考過去假期旅遊故事（Where did you go? I went to...）、規則動詞加 -ed 讀音 (/t/, /d/, /ɪd/)。',
+    hanLin: 'Dino / Here We Go 側重高頻不規則過去式動詞變化（go-went, see-saw, eat-ate, have-had, buy-bought, take-took）。',
+    nanI: 'Follow Me 側重助動詞 did 出現時，後方主要動詞必須「強制還原原形」的大考第一防雷重點。',
+    hessLongman: '何嘉仁 Super Fun・e-Star／朗文／敦煌側重旅遊明信片與日記短文閱讀、was / were 過去狀態問答與時間副詞連貫敘事。',
+    quickRescue: '過去時間配過去式動詞；助動詞 did 一出現，主要動詞一律還原原形！',
     hotKeywords: 'Past tense, irregular verbs, Did you...? yesterday, last week, ago'
   },
   'eng-u3': {
-    kangHsuan: '常考城市景點問路（How can I get to the museum? Turn left, go straight, next to...）。',
-    hanLin: '側重方位與空間介系詞（across from 對面, between A and B, on the corner of, behind, in front of）。',
-    nanI: '側重祈使句指路句型與情態助動詞 can / could you tell me the way to...? 禮貌用語。',
+    kangHsuan: 'Wonder World 常考城市景點問路（How can I get to the museum? Turn left, go straight, next to...）。',
+    hanLin: 'Dino / Here We Go 側重方位與空間介系詞（across from 對面, between A and B, on the corner of, behind, in front of）。',
+    nanI: 'Follow Me 側重祈使句指路句型與情態助動詞 can / could you tell me the way to...? 禮貌用語。',
+    hessLongman: '何嘉仁 Super Fun・e-Star／朗文／敦煌側重街區地圖路線追蹤聽力題、交通工具搭配（by MRT / on foot）與地標定位判讀。',
     quickRescue: '直走 Go straight, 左轉 Turn left, 右轉 Turn right；對面 across from, 之間 between A and B！',
     hotKeywords: 'Asking for directions, turn left/right, next to, across from, between'
   },
   'eng-u4': {
-    kangHsuan: '常考身體不適就醫問答（What is wrong with you? I have a headache/stomachache/fever.）。',
-    hanLin: '側重飲食均衡建議（You should drink more water / take a rest. You should not eat too much fast food.）。',
-    nanI: '側重可數名詞與不可數名詞（water, juice, medicine）搭配 some/any 與量詞之辨別。',
+    kangHsuan: 'Wonder World 常考身體不適就醫問答（What is wrong with you? I have a headache/stomachache/fever.）。',
+    hanLin: 'Dino / Here We Go 側重飲食均衡建議（You should drink more water / take a rest. You should not eat too much fast food.）。',
+    nanI: 'Follow Me 側重可數名詞與不可數名詞（water, juice, medicine）搭配 some/any 與量詞之辨別。',
+    hessLongman: '何嘉仁 Super Fun・e-Star／朗文／敦煌側重診所對話角色扮演、餐盤點餐量詞（a glass of / a bowl of）與健康生活習慣圖表閱讀。',
     quickRescue: '詢問病情：What is wrong? 症狀用 have a cold/fever；情態助動詞 should 後接原形動詞！',
     hotKeywords: 'What is wrong, have a headache, should/should not, healthy diet'
   },
   'eng-u5': {
-    kangHsuan: '常考東西方節慶文化（Christmas, Halloween, Chinese New Year, Dragon Boat Festival）活動與習俗。',
-    hanLin: '側重時間介系詞精準搭配（in 年月季節、on 特定日子星期、at 具體鐘點時刻）。',
-    nanI: '側重問句 When is ...? 與序數（first, second, third, fourth...）及月份拼寫。',
+    kangHsuan: 'Wonder World 常考東西方節慶文化（Christmas, Halloween, Lunar New Year, Dragon Boat Festival）活動與習俗。',
+    hanLin: 'Dino / Here We Go 側重時間介系詞精準搭配（in 年月季節、on 特定日子星期、at 具體鐘點時刻）。',
+    nanI: 'Follow Me 側重問句 When is ...? 與序數（first, second, third, fourth...）及月份拼寫。',
+    hessLongman: '何嘉仁 Super Fun・e-Star／朗文／敦煌側重國際文化比較短文（Moon Festival vs. Thanksgiving）、行事曆日期讀寫與節慶祝賀語。',
     quickRescue: '時間介系詞心法：in 年月季節（in May），on 具體某天（on Monday, on May 5th），at 具體時刻（at 3:00）！',
     hotKeywords: 'Festivals, time prepositions (in/on/at), ordinal numbers, cultural traditions'
   },
   'eng-u6': {
-    kangHsuan: '常考長篇生活閱讀短文素養題、圖表菜單火車票判讀與尋找文章細節 (Scanning & Skimming)。',
-    hanLin: '側重自然拼讀法 (Phonics) 長短母音對照（a_e, ee, ea, igh, oa）與常見複合子音（ch, sh, th, ph）。',
-    nanI: '側重升中銜接 1200 必考核心字彙詞性（名詞、動詞、形容詞、副詞）之語意填空。',
+    kangHsuan: 'Wonder World 常考長篇生活閱讀短文素養題、圖表菜單火車票判讀與尋找文章細節 (Scanning & Skimming)。',
+    hanLin: 'Dino / Here We Go 側重自然拼讀法 (Phonics) 長短母音對照（a_e, ee, ea, igh, oa）與常見複合子音（ch, sh, th, ph）。',
+    nanI: 'Follow Me 側重升中銜接必備核心字彙詞性（名詞、動詞、形容詞、副詞）與前後文線索推論。',
+    hessLongman: '何嘉仁 Super Fun・e-Star／朗文／敦煌側重 GEPT 初級情境閱讀（海報、時刻表、電子郵件）與字首字尾（un-, re-, -er）構詞技巧。',
     quickRescue: '母音加 e 長母音發原音；先看問題抓關鍵字，再去文章掃描定位找答案！',
     hotKeywords: 'Reading comprehension, Phonics rules, Scanning, Sight words'
   },
   'eng-u7': {
-    kangHsuan: '常考未來計畫與夢想職業（What do you want to be in the future? I want to be a doctor.）。',
-    hanLin: '側重未來式句型（will + 原形動詞 與 be going to + 原形動詞）之肯定、否定與疑問句。',
-    nanI: '側重 want to be 與 would like to be 句型後接職業名詞加不定冠詞 a/an（an engineer, a pilot）。',
+    kangHsuan: 'Wonder World 常考未來計畫與夢想職業（What do you want to be in the future? I want to be a doctor.）。',
+    hanLin: 'Dino / Here We Go 側重未來式句型（will + 原形動詞 與 be going to + 原形動詞）之肯定、否定與疑問句。',
+    nanI: 'Follow Me 側重 want to be 與 would like to be 句型後接職業名詞加不定冠詞 a/an（an engineer, a pilot）。',
+    hessLongman: '何嘉仁 Super Fun・e-Star／朗文／敦煌側重暑假旅遊行程表規劃、天氣預報搭配未來活動（If it is sunny, we will...）與興趣職業配對。',
     quickRescue: '未來式 will 或 be going to 後面一律接原形動詞！職業名詞母音開頭記得加 an！',
     hotKeywords: 'Future plans, will / be going to, Dream jobs, want to be a/an'
   },
   'eng-u8': {
-    kangHsuan: '常考世界奇景與動物之比較（The blue whale is bigger than the elephant.）。',
-    hanLin: '側重形容詞比較級與最高級變化規則（+er/+est, 字尾 y 變 i 加 er, 雙母音加 more/most, good-better-best）。',
-    nanI: '側重「as ... as 和...一樣」同級比較句型，以及最高級前方必加定冠詞「the」之鐵律。',
+    kangHsuan: 'Wonder World 常考世界奇景與動物之比較（The blue whale is bigger than the elephant.）。',
+    hanLin: 'Dino / Here We Go 側重形容詞比較級與最高級變化規則（+er/+est, 字尾 y 變 i 加 er, 多音節加 more/most, good-better-best）。',
+    nanI: 'Follow Me 側重「as ... as 和...一樣」同級比較句型，以及最高級前方必加定冠詞「the」之鐵律。',
+    hessLongman: '何嘉仁 Super Fun・e-Star／朗文／敦煌側重跨國地理統計長條圖比較題、三者以上極值推論與升國一語法總複習整合。',
     quickRescue: '兩者比較加 -er than，三者以上 the 最高級 -est；長字多音節前面加 more 與 the most！',
     hotKeywords: 'Comparative -er than, Superlative the -est, more / the most, irregular forms'
   },

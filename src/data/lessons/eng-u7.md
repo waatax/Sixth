@@ -373,6 +373,48 @@ Graduation is just around the corner! (畢業就在眼前了！)
 
 </details>
 
+## 🏆 108 課綱全版本教材對照與統測頂標攻略
+
+> 📌 **課綱核心對齊**：英-E-A2 / Ac-III-3 熟練未來式（be going to / will + 原形動詞）表達假期計畫與天氣預報，並掌握夢想職業與不定冠詞 a / an 搭配　｜　🎯 **評量定位**：6下畢業考核心（第2次段考）＋ 小六畢業升國一時態整合必考
+
+### 📚 各審定版本單元切入點與段考核對表
+
+各審定本均依教育部 108 課綱編寫，但單元名稱、生活情境與練習題側重略有不同。溫習時可對照下表，把不同版本的優勢題型一次學齊（實際考試範圍仍請以學校老師公告為準）：
+
+| 教材版本 | 常見單元切入與生活情境 | 段考（期中／期末）命題焦點 | 跨版本自學檢核重點 |
+| :--- | :--- | :--- | :--- |
+| **康軒版 Wonder World** | 暑假旅遊計畫（What are you going to do this summer? I am going to visit my grandparents.） | 極常考依主詞（I / He / They）正確變化 `am / is / are going to + 原形動詞` 以及未來時間副詞 `tomorrow, next week` | `be going to` 前面的 `be` 動詞要隨主詞變 `am / is / are`，後面的 `to` 之後**永遠接原形動詞**！ |
+| **南一版 Follow Me** | 夢想職業表達（What do you want to be? I want to be an engineer / a doctor / a pilot.） | 側重母音音素開頭職業前加 `an`（`an engineer, an artist, an astronaut, an actor, an office worker`）與職業內容配對 | 判斷加 `a` 還是 `an` 看第一個發音是不是母音：`an engineer`、但 `a uniform`（u 發子音 `/ju/` 用 a）！ |
+| **翰林版 Dino / Here We Go** | 未來助動詞 `will / won't + 原形動詞` 與天氣預報（It will be sunny / rainy tomorrow.） | 側重 `will not` 的縮寫是 **`won't`**，以及 `will be + 形容詞（天氣／狀態）` vs. `will + 一般原形動詞（動作）`！ | `rainy / sunny` 是形容詞，前面一定要有 `be`：`It will be rainy tomorrow.`（若用動詞 `rain` 則是 `It will rain tomorrow.`，別寫成 `It will rainy`！） |
+| **何嘉仁版 Super Fun / e-Star** | 旅遊行程表（Itinerary：Day 1 / Day 2 交通與景點規劃）與明信片寫作時態切換 | 側重同一篇短文中「昨天已經去過（過去式 went）」與「明天即將要去（未來式 is going to go / will go）」的雙時態對比！ | 圈出每句的時間路標：`yesterday / last night` 選過去式；`tomorrow / tonight / next Sunday` 選未來式！ |
+| **朗文 Longman ／ 敦煌 Caves 雙語版** | 興趣專長連結未來志向（love animals -> vet；good at drawing -> designer）與天氣穿搭建議 | 側重閱讀人物特質短文推論最適合的 Dream Career（如 `vet` 獸醫、`flight attendant` 空服員、`programmer` 程式設計師） | `want to be + a/an + 職業`（想成為某職業）vs. `want to + 原形動詞`（想做某動作），別漏掉 `be`！ |
+
+### 📊 未來式雙句型（be going to vs. will）、天氣句型與夢想職業冠詞總表
+
+| 句型或主題 | 標準文法公式 | 經典正確例句 | 段考與統測頂標致命陷阱 |
+| :--- | :--- | :--- | :--- |
+| be going to 未來計畫 | 主詞 ＋ **am / is / are going to ＋ 原形動詞** | She **is going to camp** by the lake next weekend. | 漏掉 `am / is / are`（誤寫 `She going to camp`），或在 `to` 後面誤加 `-ing`！ |
+| will 未來預測／意願 | 主詞 ＋ **will（否定 won't）＋ 原形動詞** | They **will visit** Tainan tomorrow. / He **won't be** late. | 第三人稱單數後誤加 s 寫成 `wills` 或 `will goes`（助動詞 will 後面一律接原形！） |
+| 未來天氣兩種正確說法 | ① `It will be + 天氣形容詞`　② `It will + 天氣動詞` | It will **be rainy** tomorrow. ＝ It will **rain** tomorrow. | 把形容詞直接放 will 後面寫成 `It will rainy` 或 `It will snowing`！ |
+| 夢想職業與 a / an | want to **be** ＋ **a / an** ＋ 單數職業名詞 | I want to **be an** engineer / **an** astronaut / **a** vet. | 母音開頭職業（engineer / artist / actor / astronaut）忘記用 `an`，或複數主詞沒對應複數職業 |
+
+### 🧭 段考滿分 ➔ 學力統測頂標（PR88+）三階破題藍圖
+
+```text
+┌──────────────────────────┐    ┌────────────────────────────┐    ┌────────────────────────────┐
+│ 第一關：抓未來時間路標    │ ➔ │ 第二關：檢查動詞與詞性      │ ➔ │ 第三關：三時態混合短文統測  │
+│ tomorrow/next week/soon  │    │ will / be going to + 原形V │    │ yesterday(過) vs every(現) │
+│ 否定縮寫：will not=won't │    │ rainy是形容詞前必加 be！   │    │ vs tomorrow(未) 逐句判時態 │
+└──────────────────────────┘    └────────────────────────────┘    └────────────────────────────┘
+```
+
+### 🚀 邁向統測頂標（精熟 A++）：跨概念整合與秒殺驗算心法
+
+- **國小畢業考壓軸大魔王——「過去、現在、未來」三時態大合體**：一篇旅遊日記裡常寫 `Yesterday we went to Sun Moon Lake.（過去式）Every morning my dad drinks coffee.（現在簡單式三單）Tomorrow we are going to take a boat ride.（未來式）`——解克漏字時**逐句圈時間副詞**，絕不能整篇都選同一種時態！
+- **`be going to` 與 `will` 的替換計算格數**：填空題如果給 2 格寫 `______ ______ visit`，填 `will` 不夠格數或太多格（`will visit` 共 2 字）；如果給 4 格 `______ ______ ______ visit`，那就是填 `is / am / are going to visit`！看格數與前面有沒有 `is / are` 秒判。
+- **天氣形容詞 vs. 動詞必背辨識**：字尾有 `-y` 的 `sunny, cloudy, windy, rainy, snowy` 全都是**形容詞**，前面一定要配 `is / was / will be / is going to be`！只有 `rain`（下雨）和 `snow`（下雪）可以當動詞放在 `will` 後面。
+- **職業線索關鍵字速配**：`take care of sick animals` $\rightarrow$ `vet`（獸醫）；`fly a plane` $\rightarrow$ `pilot`（飛行員）；`design bridges or robots` $\rightarrow$ `an engineer`（工程師）；`put out fires` $\rightarrow$ `firefighter`（消防員）！
+
 ## 🧩 段考回推補強：考卷會考、容易漏掉的觀念
 
 ### 未來式兩種句型
@@ -410,6 +452,20 @@ tomorrow、next week、next month、this weekend、in the future、someday。
 - **will 和 be going to 後面都接原形動詞**：I will went（✗）→ I will go（○）。
 - **未來的時間詞**：tomorrow、next week、next year、in the future、this weekend。
 - **職業描述**：A dentist takes care of people's teeth. A pilot flies planes. A firefighter puts out fires. A farmer grows food. A vet takes care of sick animals. A cook (chef) makes food.
+
+### 未來式 `will` 與 `be going to` 完整互換，以及未來天氣句型防錯
+
+表達「未來即將發生的事（如 `tomorrow, tonight, this weekend, next month, in the future`）」有兩大主力句型：
+1. **`am / is / are + going to + 原形動詞`**：強調事先已經規劃好的打算，問句把 `Am / Is / Are` 移到句首，例如 `Are you going to play badminton after school? Yes, I am.`。
+2. **`will + 原形動詞`**（否定 `will not = won't`）：任何人稱主詞都用 `will`，問句把 `Will` 移到句首，例如 `Will Leo join the band next semester? Yes, he will. / No, he won't.`。
+3. **預報明天降雨防雷**：因為 `rainy` 是形容詞，一定要有 `be` 動詞撐腰寫成 **`It will be rainy tomorrow.`**（或 `It is going to be rainy.`）；如果用動詞 `rain` 則寫成 **`It will rain tomorrow.`**，千萬別混搭成錯誤的 `It will rainy`！
+
+### 夢想職業 `want to be a / an ...` 母音 `an` 清單與三時態切換實戰
+
+談論未來志向句型為 **`What do you want to be in the future? I want to be a / an + 職業.`**
+- 必背加 **`an`** 的五大母音開頭職業：**`an actor / actress`（演員）、`an artist`（藝術家）、`an astronaut`（太空人）、`an engineer`（工程師）、`an office worker`（上班族）**。
+- 必背加 **`a`** 的常見職業：`a doctor, a nurse, a vet（獸醫）, a pilot（機師）, a firefighter, a baker, a scientist, a reporter`。
+遇到克漏字短文時，先畫出每句時間詞：`every day / usually` 用現在式、`yesterday / two days ago` 用過去式、`tomorrow / next Friday` 用未來式！
 
 ## ✍️ 基礎例題熱身
 
@@ -621,6 +677,8 @@ be going to 後面必須接「原形動詞」：What are you going to do...?
 | **時態判別** | 時間詞線索 | 11、12 |
 | **職業應用** | 職業與工作配對 | 13、14、15、16、17、18、19 |
 | **職業與夢想** | 職業描述、閱讀、寫作 | 23、24、25 |
+| **未來式語法與天氣預報防雷** | be going to 與 will be rainy 句型辨析、三時態對比 | 26、27 |
+| **夢想職業推論與旅遊行程表素養閱讀** | 興趣配對職業冠詞、兩日遊行程問答 | 28、29 |
 
 **第 6 題**【選擇・課綱】　I ______ going to visit my grandma next Sunday.
 
@@ -1111,6 +1169,130 @@ be going to 後面必須接「原形動詞」：What are you going to do...?
 
 </details>
 
+**第 26 題**【選擇・課綱】　Choose the grammatically CORRECT sentence about the weather and weekend plans.
+
+**A.** The weather report says it will rainy tomorrow, so we won't go camping.  
+**B.** My sister going to practices the piano for the concert next Sunday.  
+**C.** It is going to be sunny this Saturday, and my family will have a picnic in the park.  
+**D.** Will your brother visits the science museum with us tomorrow morning?
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** C. It is going to be sunny this Saturday, and my family will have a picnic in the park.
+
+🔍 **審題關鍵**：逐項抓蟲：A 裡 `rainy` 是形容詞少了 `be`；B 少了 `is` 且 `to` 後不能加 s；D 助動詞 `Will` 後面必須用原形動詞！
+
+📐 **解題步驟**：
+
+1. A 錯誤：`rainy` 是形容詞，前面缺原形 be 動詞，應改為 `it will be rainy` 或 `it will rain`。
+2. B 錯誤：`going to` 前面漏掉 be 動詞 `is`，且 `to` 後方應接原形 `practice` 不可加 s。
+3. C 正確：`is going to be + 形容詞 sunny` 與 `will + 原形動詞 have` 文法結構完全正確！
+4. D 錯誤：句首已有未來助動詞 `Will`，主要動詞必須還原為原形 `visit`。
+
+🧠 **觀念說明**：把學生最常犯的四種未來式語法錯誤濃縮在一題四個選項中，逐一排雷印象最深刻。
+
+✔️ **檢查方法**：is going to be sunny / will have a picnic 完全正確 ✔。
+
+⚠️ **易錯提醒**：選 A 是中文直譯「明天將會下雨的」忘記英文形容詞前面一定要有 `be` 動詞！
+
+🔁 **舉一反三**：請把 `He will not play basketball tonight.` 中的 `will not` 改寫成一個字的縮寫。（答：`won't`）
+
+📖 **回課文複習**：本頁「未來式 will 與 be going to 完整互換，以及未來天氣句型防錯」。
+
+</details>
+
+**第 27 題**【選擇・課綱】　Read Emma's diary: "Last Saturday, my dad ______ me to the aerospace museum. I saw a real rocket there! Now I read space books every night, and I ______ an astronaut when I grow up!"
+
+**A.** takes ; want to be  
+**B.** took ; am going to be  
+**C.** will take ; will be  
+**D.** took ; went to be
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** B. took ; am going to be
+
+🔍 **審題關鍵**：第一句時間是 `Last Saturday`（上週六，過去式）；最後一句是 `when I grow up`（長大後的未來志向，且 `astronaut` 前有 `an`）！
+
+📐 **解題步驟**：
+
+1. 第一格時間副詞為 `Last Saturday`（過去時間），動詞 `take` 必須用不規則過去式 `took`（刪除 A、C）。
+2. 第二格 `when I grow up` 表達對未來的明確志向「我將要成為一名太空人」，用未來式 `am going to be` 搭配後方的 `an astronaut`（D 的 `went` 時態與語意皆錯）。
+3. 故選 B。
+
+🧠 **觀念說明**：真實日記常跨越「過去經歷啟發」到「現在努力」再到「未來夢想」，讀懂時間軸就能穩拿跨時態題組分數。
+
+✔️ **檢查方法**：Last Saturday -> took；grow up -> am going to be an astronaut ✔。
+
+⚠️ **易錯提醒**：沒看第一句開頭 `Last Saturday` 就選 A，或把第二格也慣性選過去式 D。
+
+🔁 **舉一反三**：為什麼 `astronaut`（太空人）前面要用 `an` 而不是 `a`？（答：因為 `astronaut` 是母音 `/æ/` 開頭！）
+
+📖 **回課文複習**：本頁「國小畢業考壓軸大魔王——過去、現在、未來三時態大合體」。
+
+</details>
+
+**第 28 題**【選擇・課綱】　Read the profile: "Lucas is very patient and loves animals. Whenever he sees a stray cat or a hurt bird, he wants to help them get healthy again. Science is his favorite subject." What does Lucas most likely want to be in the future?
+
+**A.** An engineer.  
+**B.** A pilot.  
+**C.** A vet.  
+**D.** A baker.
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** C. A vet.
+
+🔍 **審題關鍵**：關鍵線索：`loves animals`、`help hurt birds get healthy again`（照顧受傷生病的動物讓牠們康復）！
+
+📐 **解題步驟**：
+
+1. 擷取關鍵資訊：熱愛動物、幫助受傷動物恢復健康、最喜歡自然科學。
+2. 對照職業：`engineer`（工程師）、`pilot`（飛行員）、`vet`（veterinarian 獸醫）、`baker`（烘焙師）。
+3. 專門治療照顧動物的醫生為 `vet`，故選 C。
+
+🧠 **觀念說明**：透過興趣與工作內容描述推論職業，是各大審定本六年級下學期的共通核心題型。
+
+✔️ **檢查方法**：help hurt animals get healthy -> vet ✔。
+
+⚠️ **易錯提醒**：若另一題描述 `loves building bridges and coding robots`，答案才會是 `An engineer`（注意配 `An`！）。
+
+🔁 **舉一反三**：如果同學說 "I love flying in the sky and traveling around the world in the cockpit." 他想當什麼？（答：`A pilot.` 飛行員）
+
+📖 **回課文複習**：本頁「夢想職業 want to be a / an ... 母音 an 清單」。
+
+</details>
+
+**第 29 題**【閱讀・課綱】　Read the Chen family's 2-day trip plan to Tainan: 【Saturday】 Morning: Take the HSR (High Speed Rail) to Tainan / Afternoon: Visit Anping Fort / Evening: Eat beef soup at the night market. 【Sunday】 Morning: Go boat sightseeing at Sicao Green Tunnel / Afternoon: Buy mango ice & take the 4:30 p.m. HSR home. — Answer in English or choose the right fact: How are they going to go to Tainan on Saturday morning, and what are they going to do on Sunday morning?
+
+<details>
+<summary>看答案與解說</summary>
+
+✅ **正確答案** They are going to go to Tainan by HSR (take the HSR), and they are going to go boat sightseeing at Sicao Green Tunnel on Sunday morning.
+
+🔍 **審題關鍵**：分別定位【Saturday】Morning 的交通方式與【Sunday】Morning 的活動內容！
+
+📐 **解題步驟**：
+
+1. 掃描【Saturday】Morning：`Take the HSR to Tainan`，代表週六早上搭乘高鐵前往臺南。
+2. 掃描【Sunday】Morning：`Go boat sightseeing at Sicao Green Tunnel`，代表週日早上在四草綠色隧道搭船導覽。
+3. 以未來式 `They are going to ...` 完整對應回答。
+
+🧠 **觀念說明**：行程表（Itinerary）將日期、時段、交通工具與活動結構化呈現，訓練快速跨欄檢索能力。
+
+✔️ **檢查方法**：Saturday Morning (HSR) & Sunday Morning (Sicao Green Tunnel) 完全對應原表 ✔。
+
+⚠️ **易錯提醒**：把週六下午的 `Visit Anping Fort` 與週日早上的活動看錯列！
+
+🔁 **舉一反三**：請問陳家預計在星期天幾點搭高鐵回家？（答：`At 4:30 p.m.`）
+
+📖 **回課文複習**：本頁「何嘉仁版 Super Fun / e-Star 旅遊行程表」對照表。
+
+</details>
+
 ### 📋 考前一頁複習：本單元易錯清單
 
 - 第 6 題（will 和 be going to）：will 不能和 going to 連用。
@@ -1133,6 +1315,10 @@ be going to 後面必須接「原形動詞」：What are you going to do...?
 - 第 23 題（職業描述、閱讀、寫作）：把 put out（撲滅）看成 put on（穿上）。
 - 第 24 題（職業描述、閱讀、寫作）：第一題寫成 He will open a restaurant，那是 in the future 的計畫。
 - 第 25 題（職業描述、閱讀、寫作）：寫 I will a doctor.，漏了 be。
+- 第 26 題（be going to 與 will be rainy 句型辨析、三時態對比）：選 A 是中文直譯「明天將會下雨的」忘記英文形容詞前面一定要有 `be` 動詞！
+- 第 27 題（be going to 與 will be rainy 句型辨析、三時態對比）：沒看第一句開頭 `Last Saturday` 就選 A，或把第二格也慣性選過去式 D。
+- 第 28 題（興趣配對職業冠詞、兩日遊行程問答）：若另一題描述 `loves building bridges and coding robots`，答案才會是 `An engineer`（注意配 `An`！）。
+- 第 29 題（興趣配對職業冠詞、兩日遊行程問答）：把週六下午的 `Visit Anping Fort` 與週日早上的活動看錯列！
 
 ### ✅ 答案速查（寫完訂正用）
 
@@ -1161,6 +1347,10 @@ be going to 後面必須接「原形動詞」：What are you going to do...?
 | 23 | (1) C；(2) A；(3) D；(4) B | Unit 7：職業描述。 |
 | 24 | (1) He is going to take a cooking class. (2) A cook / chef (restaurant owner). | Unit 7：職業描述、be going to。 |
 | 25 | Example: I will be a vet in the future. I want to take care of sick animals because I love dogs and cats. | Unit 7：will。 |
+| 26 | C. It is going to be sunny this Saturday, and my family will have a picnic in the park. | 本頁「未來式 will 與 be going to 完整互換，以及未來天氣句型防錯」。 |
+| 27 | B. took ; am going to be | 本頁「國小畢業考壓軸大魔王——過去、現在、未來三時態大合體」。 |
+| 28 | C. A vet. | 本頁「夢想職業 want to be a / an ... 母音 an 清單」。 |
+| 29 | They are going to go to Tainan by HSR (take the HSR), and they are going to go boat sightseeing at Sicao Green Tunnel on Sunday morning. | 本頁「何嘉仁版 Super Fun / e-Star 旅遊行程表」對照表。 |
 
 </details>
 

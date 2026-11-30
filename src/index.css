@@ -1,5 +1,5 @@
-/* 圖層順序：Tailwind theme → 舊版工具類 → Tailwind utilities；未分層的元件與護眼覆寫樣式優先於全部圖層 */
-@layer theme, legacy, utilities;
+/* 圖層順序：base 重置 → Tailwind theme → 舊版工具類 → Tailwind utilities；未分層的元件與護眼覆寫樣式優先於全部圖層 */
+@layer base, theme, legacy, utilities;
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Fira+Code:wght@400;500&display=swap');
 @import 'katex/dist/katex.min.css';
 @import 'tailwindcss/theme.css' layer(theme);
@@ -244,9 +244,10 @@
 }
 
 /* ==========================================================================
-   2. Base Reset & Smooth Transition
+   2. Base Reset & Smooth Transition (置於 @layer base，不覆蓋 Tailwind utilities)
    ========================================================================== */
 
+@layer base {
 * {
   box-sizing: border-box;
   margin: 0;
@@ -319,6 +320,7 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
+}
 }
 
 /* ==========================================================================
@@ -999,10 +1001,10 @@ button, a, input, select, textarea, [role="button"] {
   border: 1px solid rgba(99, 102, 241, 0.15);
 }
 
-/* Dynamic Island Floating Capsule */
+/* Dynamic Island Floating Capsule (Positioned cleanly below sticky Header so it never blocks nav buttons) */
 .dynamic-island-wrapper {
   position: fixed;
-  top: env(safe-area-inset-top, 12px);
+  top: calc(74px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
@@ -1044,6 +1046,33 @@ button, a, input, select, textarea, [role="button"] {
 @media (min-width: 1024px) {
   .cupertino-tab-bar {
     display: none;
+  }
+}
+
+/* Mobile Portrait & Landscape Optimizations for CupertinoTabBar & Global Containers */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .cupertino-tab-item {
+    min-height: 44px;
+    padding: 4px 4px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .cupertino-tab-bar {
+    padding: 3px 10px calc(3px + env(safe-area-inset-bottom, 4px));
+  }
+
+  .cupertino-tab-item {
+    flex-direction: row;
+    gap: 6px;
+    min-height: 38px;
+    font-size: 0.74rem;
   }
 }
 
