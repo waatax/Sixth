@@ -279,7 +279,7 @@ export function QuestionCard({
   const [hint, setHint] = useState(false);
   const [savedToBook, setSavedToBook] = useState(false);
   const heading = useRef(null);
-  const startedAt = useRef(Date.now());
+  const startedAt = useRef(0);
   const items = useMemo(() => (q.type === "ord" ? shuffled(q.items) : []), [q]);
   useEffect(() => {
     startedAt.current = Date.now();

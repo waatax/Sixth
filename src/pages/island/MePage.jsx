@@ -11,11 +11,10 @@ import { OctalysisRadar, StageSwitcherBar } from "./ThreeEngineWidgets.jsx";
 
 const DAY = 86400000;
 
-function ActivityChart({ island }) {
+function ActivityChart({ island, nowTs }) {
   const [active, setActive] = useState(null);
-  const now = Date.now();
   const days = Array.from({ length: 14 }, (_, i) => {
-    const key = taipeiDay(now - (13 - i) * DAY);
+    const key = taipeiDay(nowTs - (13 - i) * DAY);
     return { key, xp: island.days[key]?.xp || 0, answers: island.days[key]?.answers || 0 };
   });
   const max = Math.max(...days.map((d) => d.xp), 30);
@@ -55,7 +54,7 @@ function ActivityChart({ island }) {
 }
 
 export default function MePage() {
-  const { island, progress, engine, stage, octalysis, journey, stats, setPref, setBartle, updateEngine } = useIsland();
+  const { island, progress, engine, nowTs, stage, octalysis, journey, stats, setPref, setBartle, updateEngine } = useIsland();
   const grade = island.grade || 3;
   const level = levelOf(island.xp);
   const streak = streakOf(island);
@@ -152,6 +151,23 @@ export default function MePage() {
         </div>
       </section>
 
+      {/* Strategy Dashboard (5 Elements from Yu-kai Chou Octalysis) */}
+      {stage.strategyDashboard && (
+        <section className="isl-card" aria-labelledby="strat-title">
+          <div className="isl-card-head">
+            <h2 id="strat-title">📋 八角策略資訊板（{stage.label}五要素）</h2>
+            <span>Strategy Dashboard</span>
+          </div>
+          <dl className="te-strategy-grid">
+            <div><dt>1. 可量化學習指標</dt><dd>{stage.strategyDashboard.metrics}</dd></div>
+            <div><dt>2. 目標學習者畫像</dt><dd>{stage.strategyDashboard.persona}</dd></div>
+            <div><dt>3. 核心期望行動</dt><dd>{stage.strategyDashboard.desiredActions}</dd></div>
+            <div><dt>4. 意義回饋機制</dt><dd>{stage.strategyDashboard.feedback}</dd></div>
+            <div><dt>5. 誘因與健康獎勵</dt><dd>{stage.strategyDashboard.incentives}</dd></div>
+          </dl>
+        </section>
+      )}
+
       {/* CD4 IKEA Effect Ownership Assets */}
       <section className="isl-card" aria-labelledby="assets-title">
         <div className="isl-card-head">
@@ -221,7 +237,7 @@ export default function MePage() {
       )}
 
       <div className="isl-me-cols">
-        <section className="isl-card"><ActivityChart island={island} /></section>
+        <section className="isl-card"><ActivityChart island={island} nowTs={nowTs} /></section>
         <section className="isl-card" aria-labelledby="grade-prog">
           <h2 id="grade-prog">{gradeNames[grade - 1]}年級各科進度</h2>
           <ul className="isl-bars">

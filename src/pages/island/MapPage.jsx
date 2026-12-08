@@ -93,19 +93,17 @@ export default function MapPage() {
   const go = (g, s) => setParams({ grade: String(g), subject: s }, { replace: true });
   const q = query.trim().toLowerCase();
   const results = useMemo(() => (q ? gardenLessons.filter((l) => q.split(/\s+/).every((word) => haystack(l).includes(word))).slice(0, 40) : []), [q]);
-  const lessons = useMemo(() => gardenLessons.filter((l) => l.grade === grade && l.subject === subject), [grade, subject]);
-  const lessonMetaMap = useMemo(() => new Map(lessons.map((l) => [l.id, analyzeLessonMetalearning(l)])), [lessons]);
+  const lessons = gardenLessons.filter((l) => l.grade === grade && l.subject === subject);
+  const lessonMetaMap = new Map(lessons.map((l) => [l.id, analyzeLessonMetalearning(l)]));
 
-  const filteredLessons = useMemo(() => {
-    if (pillarFilter === "all") return lessons;
-    if (pillarFilter === "core") return lessons.filter((l) => lessonMetaMap.get(l.id)?.idiotIndex.priority === "core" || engine.emphasizedIds.includes(l.id));
-    return lessons.filter((l) => lessonMetaMap.get(l.id)?.primaryPillar.id === pillarFilter);
-  }, [lessons, pillarFilter, lessonMetaMap, engine.emphasizedIds]);
+  const filteredLessons =
+    pillarFilter === "all"
+      ? lessons
+      : pillarFilter === "core"
+        ? lessons.filter((l) => lessonMetaMap.get(l.id)?.idiotIndex.priority === "core" || engine.emphasizedIds.includes(l.id))
+        : lessons.filter((l) => lessonMetaMap.get(l.id)?.primaryPillar.id === pillarFilter);
 
-  const pruneMetrics = useMemo(
-    () => computePruningMetrics(lessons, engine.prunedIds, engine.restoredIds),
-    [lessons, engine.prunedIds, engine.restoredIds],
-  );
+  const pruneMetrics = computePruningMetrics(lessons, engine.prunedIds, engine.restoredIds);
 
   const next = recommendLesson(lessons, progress);
   const done = lessons.filter((l) => lessonState(l, progress).complete).length;

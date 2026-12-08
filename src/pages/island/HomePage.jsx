@@ -31,7 +31,7 @@ function GradePicker({ grade, onPick, big }) {
 }
 
 export default function HomePage() {
-  const { island, progress, engine, stage, journey, telemetry, setPref, setStage } = useIsland();
+  const { island, progress, engine, nowTs, stage, journey, telemetry, setPref, setStage } = useIsland();
   const [params, setParams] = useSearchParams();
   const asked = Number(params.get("grade"));
   useEffect(() => {
@@ -96,7 +96,7 @@ export default function HomePage() {
   const due = lessons.filter((l) => lessonState(l, progress).due);
   const completed = lessons.filter((l) => lessonState(l, progress).complete).length;
   const stagePack = STAGE_CURRICULUM_PACKS[stage.id] || null;
-  const dueCards = engine.questionBook.filter((c) => c.due <= Date.now()).length;
+  const dueCards = engine.questionBook.filter((c) => c.due <= nowTs).length;
 
   const moduleStats = {
     pruning: engine.prunedIds.length ? `已裁剪 ${engine.prunedIds.length} 項` : "10% 地圖",

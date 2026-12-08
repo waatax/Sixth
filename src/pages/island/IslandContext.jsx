@@ -4,6 +4,7 @@ import { lessonState, readGarden, recordGardenAnswer, saveGarden } from "../../u
 import { addActivity, answerXp, checkStickers, levelOf, readIsland, saveIsland } from "../../utils/islandGame.js";
 import {
   addAbExperiment,
+  addCustomTopic,
   addParallelTask,
   addProjectMilestone,
   addQuestionBookItem,
@@ -14,6 +15,7 @@ import {
   logTelemetryEvent,
   readEngine,
   recordSprint,
+  removeCustomTopic,
   removeParallelTask,
   removeQuestionBookItem,
   reviewQuestionBookItem,
@@ -22,6 +24,7 @@ import {
   stageById,
   toggleEmphasizeItem,
   toggleParallelTask,
+  togglePilotStep,
   toggleProjectMilestone,
   togglePruneItem,
 } from "../../utils/threeEngine.js";
@@ -52,16 +55,20 @@ export function IslandProvider({ children }) {
   const [progress, setProgress] = useState(readGarden);
   const [island, setIsland] = useState(readIsland);
   const [engine, setEngine] = useState(readEngine);
+  const [nowTs, setNowTs] = useState(() => Date.now());
   const [toasts, setToasts] = useState([]);
   const [saveFailed, setSaveFailed] = useState(false);
   const refs = useRef({ progress, island, engine });
-  refs.current = { progress, island, engine };
+
+  useEffect(() => {
+    refs.current = { progress, island, engine };
+  }, [progress, island, engine]);
 
   const stats = useMemo(() => statsOf(progress), [progress]);
   const stage = useMemo(() => stageById(engine.stage), [engine.stage]);
   const octalysis = useMemo(() => computeOctalysisProfile(engine, island, stats), [engine, island, stats]);
   const journey = useMemo(() => computeJourneyPhase(engine, island, stats), [engine, island, stats]);
-  const telemetry = useMemo(() => diagnoseTelemetry(progress, engine, gardenLessons), [progress, engine]);
+  const telemetry = useMemo(() => diagnoseTelemetry(progress, engine, gardenLessons, nowTs), [progress, engine, nowTs]);
 
   const commit = useCallback((nextProgress, nextIsland, nextEngine = refs.current.engine) => {
     const before = levelOf(refs.current.island.xp).level;
@@ -70,6 +77,7 @@ export function IslandProvider({ children }) {
     setProgress(nextProgress);
     setIsland(withStickers);
     setEngine(nextEngine);
+    setNowTs(Date.now());
     const saved = saveGarden(nextProgress) && saveIsland(withStickers) && saveEngine(nextEngine);
     setSaveFailed(!saved);
     const after = levelOf(withStickers.xp);
@@ -92,7 +100,6 @@ export function IslandProvider({ children }) {
       const { progress: p, island: i, engine: e } = refs.current;
       const old = p.records[question.key];
       const isReview = Boolean(old) && Date.now() >= old.due;
-      // Repeating before the review date is fine practice but earns only a token reward (Guardrail #1: No hollow PBL).
       const xp = old && !isReview ? (correct ? 2 : 1) : answerXp(correct, isReview);
       const nextProgress = recordGardenAnswer(p, question, correct);
       const faultCode = correct ? null : classifyFaultCode(question, latencyMs, usedHint);
@@ -171,6 +178,9 @@ export function IslandProvider({ children }) {
   const setBartle = useCallback((bartleId) => updateEngine((e) => ({ ...e, bartle: bartleId })), [updateEngine]);
   const togglePrune = useCallback((itemId) => updateEngine((e) => togglePruneItem(e, itemId)), [updateEngine]);
   const toggleEmphasize = useCallback((itemId) => updateEngine((e) => toggleEmphasizeItem(e, itemId)), [updateEngine]);
+  const addCustomSyllabus = useCallback((topic) => updateEngine((e) => addCustomTopic(e, topic)), [updateEngine]);
+  const deleteCustomSyllabus = useCallback((id) => updateEngine((e) => removeCustomTopic(e, id)), [updateEngine]);
+  const togglePilot = useCallback((id) => updateEngine((e) => togglePilotStep(e, id)), [updateEngine]);
   const addQuestionCard = useCallback((item) => updateEngine((e) => addQuestionBookItem(e, item)), [updateEngine]);
   const reviewQuestionCard = useCallback((id, recalled) => updateEngine((e) => reviewQuestionBookItem(e, id, recalled)), [updateEngine]);
   const removeQuestionCard = useCallback((id) => updateEngine((e) => removeQuestionBookItem(e, id)), [updateEngine]);
@@ -184,7 +194,6 @@ export function IslandProvider({ children }) {
   const saveFeynman = useCallback(
     (entry) => {
       const { progress: p, island: i, engine: e } = refs.current;
-      // High-value White Hat reward tied strictly to real Feynman intuition mastery (CD3)
       const bonusXp = entry.score >= 75 ? 12 : 5;
       commit(p, addActivity(i, { xp: bonusXp }), saveFeynmanEntry(e, entry));
     },
@@ -222,6 +231,7 @@ export function IslandProvider({ children }) {
       setProgress(readGarden());
       setIsland(readIsland());
       setEngine(readEngine());
+      setNowTs(Date.now());
     };
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
@@ -232,6 +242,7 @@ export function IslandProvider({ children }) {
       progress,
       island,
       engine,
+      nowTs,
       stage,
       octalysis,
       journey,
@@ -250,6 +261,9 @@ export function IslandProvider({ children }) {
       updateEngine,
       togglePrune,
       toggleEmphasize,
+      addCustomSyllabus,
+      deleteCustomSyllabus,
+      togglePilot,
       addQuestionCard,
       reviewQuestionCard,
       removeQuestionCard,
@@ -268,6 +282,7 @@ export function IslandProvider({ children }) {
       progress,
       island,
       engine,
+      nowTs,
       stage,
       octalysis,
       journey,
@@ -286,6 +301,9 @@ export function IslandProvider({ children }) {
       updateEngine,
       togglePrune,
       toggleEmphasize,
+      addCustomSyllabus,
+      deleteCustomSyllabus,
+      togglePilot,
       addQuestionCard,
       reviewQuestionCard,
       removeQuestionCard,

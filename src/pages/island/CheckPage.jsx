@@ -19,7 +19,7 @@ const QUESTION_TYPES = [
 ];
 
 export default function CheckPage() {
-  const { island, progress, engine, stage, answer, checkDone, addQuestionCard } = useIsland();
+  const { island, progress, engine, stage, answer, checkDone, addQuestionCard, saveFeynman } = useIsland();
   const [grade, setGrade] = useState(island.grade || 3);
   const [subject, setSubject] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
@@ -31,6 +31,8 @@ export default function CheckPage() {
   const [marks, setMarks] = useState([]);
   const [faultLog, setFaultLog] = useState([]);
   const [bulkSaved, setBulkSaved] = useState(false);
+  const [takeaway, setTakeaway] = useState("");
+  const [takeawaySaved, setTakeawaySaved] = useState(false);
 
   useEffect(() => {
     document.title = "實戰小考與遙測診斷｜小小學習島";
@@ -243,6 +245,40 @@ export default function CheckPage() {
         ) : (
           <p className="isl-perfect"><CheckCircle2 size={20} aria-hidden="true" /> 全部答對！隔幾天再做一次跨科交錯模擬，確認真正進入長期記憶。</p>
         )}
+
+        {/* White-Hat Return Ritual (especially after Overkill / Black-Hat pressure) */}
+        <section className="te-whitehat-return" aria-label="白帽回歸收穫記錄">
+          <b>🌿 白帽回歸：把這次實戰數據轉化為長期掌控感</b>
+          <p>別停留在答對幾題的焦慮裡——寫下一句「今天最值得記住的底層發現」，存入你的費曼資產庫：</p>
+          <div className="te-input-row">
+            <input
+              type="text"
+              className="te-input"
+              style={{ flex: "1 1 200px" }}
+              value={takeaway}
+              onChange={(e) => { setTakeaway(e.target.value); setTakeawaySaved(false); }}
+              placeholder="例如：以後看題先圈出單位與否定詞，因為……"
+              aria-label="本次實戰核心收穫"
+            />
+            <button
+              type="button"
+              className="te-mini-btn on"
+              disabled={!takeaway.trim()}
+              onClick={() => {
+                saveFeynman({
+                  topic: `實戰小考白帽復盤（${pct}%）`,
+                  text: takeaway.trim(),
+                  score: 80,
+                  verdict: "實戰元反饋復盤完成",
+                });
+                setTakeawaySaved(true);
+                setTakeaway("");
+              }}
+            >
+              {takeawaySaved ? "✓ 已存入費曼資產庫" : "存入復盤資產"}
+            </button>
+          </div>
+        </section>
         <div className="isl-result-actions">
           <button type="button" className="isl-btn" onClick={() => setRun(null)}><RotateCcw size={16} aria-hidden="true" /> 再測一次</button>
           <Link to="/engine/drill" className="isl-btn-soft">🔬 進入瓶頸鑽研實驗室</Link>

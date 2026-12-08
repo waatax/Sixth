@@ -1,4 +1,4 @@
-// Three-Engine Core State & Cognitive Algorithms (Pure, Immutable, SSR-safe)
+// Three-Engine Core State & Cognitive Algorithms (v4.5 — Pure, Immutable, SSR-safe)
 // Storage lives independently under "sixth-engine-v1" so legacy island/garden records remain untouched.
 import {
   BARTLE_TYPES,
@@ -17,6 +17,13 @@ const VALID_STAGES = new Set(EDUCATION_STAGES.map((s) => s.id));
 const VALID_BARTLE = new Set(BARTLE_TYPES.map((b) => b.id));
 const VALID_FAULTS = new Set(Object.keys(FAULT_CODES));
 
+export const DEFAULT_PILOT_WEEK = [
+  { id: "pw-1", label: "投入 10% 課前研究：拆解核心公理與「概念／事實／程序」三欄", done: false },
+  { id: "pw-2", label: "執行馬斯克五步減法：標記至少 1 個高白痴指數單元暫緩裁剪", done: false },
+  { id: "pw-3", label: "完成 1 次試跑衝刺（5/25/50 分）測試真實專注負荷", done: false },
+  { id: "pw-4", label: "做 1 次前向盲測或實戰小考，建立首批遙測基線數據", done: false },
+];
+
 export const emptyEngine = () => ({
   version: 1,
   stage: "elementary",
@@ -27,6 +34,8 @@ export const emptyEngine = () => ({
   prunedIds: [],
   restoredIds: [],
   emphasizedIds: [],
+  customTopics: [],
+  pilotWeek: DEFAULT_PILOT_WEEK.map((x) => ({ ...x })),
   questionBook: [],
   telemetryLog: [],
   sprints: [],
@@ -66,6 +75,35 @@ export function readEngine(storage = globalThis.localStorage) {
     if (Array.isArray(raw.emphasizedIds))
       clean.emphasizedIds = [...new Set(raw.emphasizedIds.map((x) => safeText(x, 64)).filter(Boolean))].slice(0, 400);
 
+    if (Array.isArray(raw.customTopics)) {
+      clean.customTopics = raw.customTopics
+        .filter((x) => x && x.id && x.title)
+        .slice(0, 40)
+        .map((x) => ({
+          id: safeText(x.id, 64),
+          stage: VALID_STAGES.has(x.stage) ? x.stage : clean.stage,
+          subject: safeText(x.subject || "自訂科目", 40),
+          title: safeText(x.title, 80),
+          axiom: safeText(x.axiom || "鎖定最核心不可妥協原理", 180),
+          concepts: [safeText(x.concept || "核心原理理解", 120)],
+          facts: [safeText(x.fact || "高頻必記門檻", 120)],
+          procedures: [safeText(x.procedure || "直接實戰演練", 120)],
+          bottleneck: safeText(x.bottleneck || "真實考場遷移與時間分配", 120),
+          examFreq: Math.max(1, Math.min(100, Math.round(safeNum(x.examFreq, 50)))),
+          idiotIndex: Math.max(0.5, Math.min(9.9, Number(safeNum(x.idiotIndex, 1.8).toFixed(1)))),
+          minutes: Math.max(5, Math.min(600, Math.round(safeNum(x.minutes, 45)))),
+          prunable: safeNum(x.idiotIndex, 1.8) >= 2.5,
+          isCustom: true,
+        }));
+    }
+
+    if (Array.isArray(raw.pilotWeek) && raw.pilotWeek.length === DEFAULT_PILOT_WEEK.length) {
+      clean.pilotWeek = DEFAULT_PILOT_WEEK.map((def, i) => ({
+        ...def,
+        done: Boolean(raw.pilotWeek[i]?.done),
+      }));
+    }
+
     if (Array.isArray(raw.questionBook)) {
       clean.questionBook = raw.questionBook
         .filter((x) => x && x.id && x.prompt)
@@ -78,8 +116,8 @@ export function readEngine(storage = globalThis.localStorage) {
           lessonId: safeText(x.lessonId || "", 64),
           faultCode: VALID_FAULTS.has(x.faultCode) ? x.faultCode : "ERR-C",
           streak: Math.max(0, Math.min(4, Math.floor(safeNum(x.streak, 0)))),
-          due: safeNum(x.due, Date.now()),
-          createdAt: safeNum(x.createdAt, Date.now()),
+          due: safeNum(x.due, 0),
+          createdAt: safeNum(x.createdAt, 0),
         }));
     }
 
@@ -123,7 +161,7 @@ export function readEngine(storage = globalThis.localStorage) {
           text: safeText(x.text, 600),
           score: Math.max(0, Math.min(100, Math.round(safeNum(x.score, 60)))),
           verdict: safeText(x.verdict || "", 120),
-          time: safeNum(x.time, Date.now()),
+          time: safeNum(x.time, 0),
         }));
     }
 
@@ -139,7 +177,7 @@ export function readEngine(storage = globalThis.localStorage) {
           scoreA: Math.max(0, Math.min(100, Math.round(safeNum(x.scoreA, 0)))),
           scoreB: Math.max(0, Math.min(100, Math.round(safeNum(x.scoreB, 0)))),
           winner: ["A", "B", "tie", "running"].includes(x.winner) ? x.winner : "running",
-          time: safeNum(x.time, Date.now()),
+          time: safeNum(x.time, 0),
         }));
     }
 
@@ -190,6 +228,15 @@ export function bartleById(bartleId) {
   return BARTLE_TYPES.find((b) => b.id === bartleId) || BARTLE_TYPES[1];
 }
 
+// Learning Idiot Index formula: time-cost vs real exam/transfer frequency
+export function calculateIdiotIndex(minutes, examFreq) {
+  const safeMins = Math.max(5, safeNum(minutes, 30));
+  const safeFreq = Math.max(4, Math.min(100, safeNum(examFreq, 50)));
+  // Normalized so 35m @ 90% freq ≈ 1.0, 120m @ 10% freq ≈ 6.0+
+  const raw = (safeMins / 35) * (90 / safeFreq);
+  return Math.max(0.6, Math.min(9.9, Number(raw.toFixed(1))));
+}
+
 // Deterministic Metalearning & First-Principles Analyzer for every elementary lesson (297 lessons)
 export function analyzeLessonMetalearning(lesson) {
   if (!lesson) return null;
@@ -199,15 +246,12 @@ export function analyzeLessonMetalearning(lesson) {
   const hasEng = lesson.subject === "english";
   const hasCodes = (lesson.codes || []).length > 0;
 
-  // Map panels & fields into Scott Young's 3-Column Metalearning Structure:
-  // Concept (需深度理解), Fact (需記憶留存), Procedure (需反覆演練)
   const concept = p[0] ? `${p[0].label}：${p[0].value}` : lesson.goal;
   const fact = p[1] ? `${p[1].label}：${p[1].value}` : lesson.trap;
   const procedure = p[2]
     ? `${p[2].label}：${p[2].value}`
     : "脫離課文提示，直接做真實情境提取題驗證遷移";
 
-  // Identify primary cognitive pillar of this lesson
   const primaryPillar = hasMath || lesson.questions?.some((q) => q.type === "num" || q.type === "ord")
     ? "procedure"
     : hasEng || lesson.questions?.some((q) => q.type === "pair")
@@ -220,8 +264,6 @@ export function analyzeLessonMetalearning(lesson) {
     procedure: { id: "procedure", label: "程序演練", badge: "⚙️ 程序實戰", tip: "直接動手做題並用時間切片將步驟練成反射直覺" },
   }[primaryPillar];
 
-  // Idiot Index heuristic: official curriculum core math/science = very low Idiot Index (must keep)
-  // Elective/extended without official code = higher Idiot Index when time-constrained (can defer/prune)
   const corePriority = hasCodes || hasMath || hasSci ? "core" : lesson.subject === "mandarin" || hasEng ? "essential" : "enrich";
   const idiotScore = corePriority === "core" ? 1.1 : corePriority === "essential" ? 1.5 : 2.6;
   const roiLabel = corePriority === "core" ? "核心公理・高遷移" : corePriority === "essential" ? "主科骨幹・必保底" : "素養延伸・可彈性裁剪";
@@ -243,11 +285,7 @@ export function analyzeLessonMetalearning(lesson) {
     lessonId: lesson.id,
     axiom,
     primaryPillar: pillarMeta,
-    columns: {
-      concept,
-      fact,
-      procedure,
-    },
+    columns: { concept, fact, procedure },
     bottleneck: lesson.trap,
     idiotIndex: {
       score: idiotScore,
@@ -271,7 +309,6 @@ export function computePruningMetrics(items, prunedIds = [], restoredIds = []) {
   const keptCount = Math.max(0, total - activePruned.length);
   const cutRatio = total ? Math.round((activePruned.length / total) * 100) : 0;
 
-  // Musk's 10% add-back heuristic
   const everPruned = activePruned.length + restoredSet.size;
   const addBackRatio = everPruned > 0 ? Math.round((restoredSet.size / everPruned) * 100) : 0;
   let muskVerdict = "尚未啟動減法裁剪：先檢視高白痴指數的邊緣單元，大膽標記暫緩！";
@@ -313,15 +350,48 @@ export function classifyFaultCode(question, latencyMs = 6000, usedHint = false) 
   return "ERR-C";
 }
 
+// 2D Roger Craig Subject × Question-Type Weakness Matrix
+export function buildWeaknessMatrix(gardenProgress, lessons = [], grade = 6) {
+  const types = ["mcq", "tf", "num", "ord", "pair"];
+  const gradeLessons = lessons.filter((l) => l.grade === grade);
+  const subjectIds = [...new Set(gradeLessons.map((l) => l.subject))];
+
+  const rows = subjectIds.map((subId) => {
+    const subLessons = gradeLessons.filter((l) => l.subject === subId);
+    const cells = {};
+    for (const tid of types) cells[tid] = { attempts: 0, correct: 0, accuracy: null, status: "untested" };
+
+    for (const lesson of subLessons) {
+      for (const q of lesson.questions || []) {
+        const rec = gardenProgress?.records?.[q.key];
+        if (!rec) continue;
+        const tid = q.tf ? "tf" : q.type || "mcq";
+        if (!cells[tid]) continue;
+        cells[tid].attempts += rec.attempts;
+        cells[tid].correct += rec.correct;
+      }
+    }
+    for (const tid of types) {
+      const c = cells[tid];
+      if (c.attempts > 0) {
+        c.accuracy = Math.round((c.correct / c.attempts) * 100);
+        c.status = c.accuracy < 65 ? "bottleneck" : c.accuracy < 85 ? "growing" : "mastered";
+      }
+    }
+    return { subjectId: subId, cells };
+  });
+
+  return { types, rows };
+}
+
 // Roger Craig Weakness Heatmap + Flow Channel + Safety Margin Telemetry Engine
-export function diagnoseTelemetry(gardenProgress, engineState, lessons = []) {
+export function diagnoseTelemetry(gardenProgress, engineState, lessons = [], now = Date.now()) {
   const bySubject = {};
   const byType = {};
   const faultCounts = { "ERR-C": 0, "ERR-F": 0, "ERR-P": 0, "ERR-T": 0 };
   let totalAttempts = 0;
   let totalCorrect = 0;
   let dueCount = 0;
-  const now = Date.now();
 
   for (const lesson of lessons) {
     for (const q of lesson.questions || []) {
@@ -343,7 +413,6 @@ export function diagnoseTelemetry(gardenProgress, engineState, lessons = []) {
     }
   }
 
-  // Merge telemetry log fault codes + latencies
   const logs = engineState?.telemetryLog || [];
   let latencySum = 0;
   let latencyCount = 0;
@@ -356,7 +425,6 @@ export function diagnoseTelemetry(gardenProgress, engineState, lessons = []) {
       latencyCount++;
     }
   }
-  // If user answered before telemetry log existed, estimate fault distribution from wrong records
   const totalLoggedFaults = Object.values(faultCounts).reduce((a, b) => a + b, 0);
   if (totalLoggedFaults === 0) {
     for (const sub of Object.values(bySubject)) {
@@ -384,14 +452,14 @@ export function diagnoseTelemetry(gardenProgress, engineState, lessons = []) {
   const overallAccuracy = totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : null;
   const avgLatencySec = latencyCount ? Number((latencySum / latencyCount / 1000).toFixed(1)) : null;
 
-  // Csikszentmihalyi Flow Channel Calibration
+  // Csikszentmihalyi Flow Channel Calibration (coordinates cleanly separated from SVG text labels)
   let flowZone = {
     id: "calibrate",
     label: "等待基線訊號",
     color: "#55637a",
     advice: "先做 3 題直接實戰或 1 次小考，系統即可量測你的心流難度區間。",
-    x: 50,
-    y: 50,
+    x: 42,
+    y: 44,
   };
   if (overallAccuracy !== null) {
     if (overallAccuracy < 62) {
@@ -400,8 +468,8 @@ export function diagnoseTelemetry(gardenProgress, engineState, lessons = []) {
         label: "焦慮過載區（難度偏高）",
         color: "#be123c",
         advice: "正確率低於 62%，立刻切回「瓶頸鑽研室」做前置知識連鎖與時間切片降噪。",
-        x: 28,
-        y: 78,
+        x: 24,
+        y: 74,
       };
     } else if (overallAccuracy > 91) {
       flowZone = {
@@ -409,8 +477,8 @@ export function diagnoseTelemetry(gardenProgress, engineState, lessons = []) {
         label: "舒適無聊區（難度偏低）",
         color: "#0e7490",
         advice: "正確率高於 91%，已達程序化門檻！請升級至跨科交錯小考或 Overkill 過度挑戰模式。",
-        x: 80,
-        y: 26,
+        x: 78,
+        y: 28,
       };
     } else {
       flowZone = {
@@ -418,22 +486,23 @@ export function diagnoseTelemetry(gardenProgress, engineState, lessons = []) {
         label: "黃金心流頻道（甜蜜點）",
         color: "#1c7a45",
         advice: "正確率落在 62–91% 最佳資訊增益區（合意的困難），保持目前節奏推進！",
-        x: 56,
-        y: 54,
+        x: 52,
+        y: 52,
       };
     }
   }
 
-  // Primary Rate-Determining Step (Bottleneck)
   const weakestSubject = subjectList[0] || null;
   const weakestType = typeList[0] || null;
   const topFaultEntry = Object.entries(faultCounts).sort((a, b) => b[1] - a[1])[0];
   const topFault = topFaultEntry && topFaultEntry[1] > 0 ? FAULT_CODES[topFaultEntry[0]] : null;
 
-  // Safety Margin Calculator (critical for Senior / Certification Guardrail #4)
   const target = engineState?.examTargetScore || 80;
   const currentBaseline = overallAccuracy ?? 0;
-  const srsBonus = Math.min(10, Math.round((Object.values(gardenProgress?.records || {}).filter((r) => r.streak >= 2).length / 10) * 5));
+  const srsBonus = Math.min(
+    10,
+    Math.round((Object.values(gardenProgress?.records || {}).filter((r) => r.streak >= 2).length / 10) * 5),
+  );
   const projectedScore = overallAccuracy === null ? null : Math.min(100, currentBaseline + srsBonus);
   const safetyMargin = projectedScore === null ? null : projectedScore - target;
 
@@ -457,6 +526,7 @@ export function diagnoseTelemetry(gardenProgress, engineState, lessons = []) {
 }
 
 // Live Octalysis 8-Core-Drives Profile & Guardrail Health Audit
+// Calibrated cleanly against each Education Stage's White/Black Hat baseline specification!
 export function computeOctalysisProfile(engineState, island, stats = { complete: 0, mastered: 0, reads: 0, subjects: 0 }) {
   const stage = stageById(engineState?.stage);
   const totalAnswers = Object.values(island?.days || {}).reduce((n, d) => n + (d.answers || 0), 0);
@@ -467,18 +537,22 @@ export function computeOctalysisProfile(engineState, island, stats = { complete:
   const abCount = engineState?.abExperiments?.length || 0;
   const sprintCount = engineState?.sprints?.length || 0;
   const prunedCount = engineState?.prunedIds?.length || 0;
+  const customCount = engineState?.customTopics?.length || 0;
 
-  const clamp = (n) => Math.max(12, Math.min(100, Math.round(n)));
+  const clamp = (n) => Math.max(8, Math.min(100, Math.round(n)));
+  const isKids = stage.id === "elementary";
+  const whiteBase = Math.round(stage.hatBalance.white * 0.52);
+  const blackBase = Math.round(stage.hatBalance.black * 0.65);
 
   const scores = {
-    1: clamp(32 + (engineState?.missionGoal ? 25 : 0) + stats.subjects * 5 + (stage.primaryDrives.includes(1) ? 18 : 0)),
-    2: clamp(24 + stats.complete * 6 + stats.mastered * 8 + (island?.checks?.length || 0) * 10 + (stage.primaryDrives.includes(2) ? 14 : 0)),
-    3: clamp(22 + feynmanCount * 16 + abCount * 14 + (stage.primaryDrives.includes(3) ? 18 : 0)),
-    4: clamp(24 + qbCount * 10 + likes * 8 + prunedCount * 6 + (stage.primaryDrives.includes(4) ? 14 : 0)),
-    5: clamp(20 + feynmanCount * 10 + (engineState?.bartle === "socializer" ? 20 : 0) + (stage.primaryDrives.includes(5) ? 16 : 0)),
-    6: clamp((stage.id === "elementary" ? 12 : 26) + sprintCount * 10 + (engineState?.examDate ? 22 : 0) + (stage.primaryDrives.includes(6) ? 18 : 0)),
-    7: clamp(28 + Math.min(28, stats.reads * 4) + (stage.primaryDrives.includes(7) ? 20 : 0)),
-    8: clamp(stage.id === "elementary" ? 10 : 18 + (stage.primaryDrives.includes(8) ? 28 : 0) + (engineState?.examDate ? 14 : 0)),
+    1: clamp(whiteBase + (engineState?.missionGoal ? 22 : 0) + stats.subjects * 5 + (stage.primaryDrives.includes(1) ? 16 : 4)),
+    2: clamp(whiteBase + (engineState?.examDate ? 8 : 0) + stats.complete * 6 + stats.mastered * 8 + (island?.checks?.length || 0) * 10 + (stage.primaryDrives.includes(2) ? 14 : 2)),
+    3: clamp(whiteBase + feynmanCount * 15 + abCount * 14 + (stage.primaryDrives.includes(3) ? 16 : 2)),
+    4: clamp(28 + qbCount * 9 + likes * 7 + (prunedCount + customCount) * 6 + (stage.primaryDrives.includes(4) ? 14 : 0)),
+    5: clamp(24 + feynmanCount * 10 + (engineState?.bartle === "socializer" ? 18 : 0) + (stage.primaryDrives.includes(5) ? 14 : 0)),
+    6: clamp((isKids ? 8 : blackBase) + sprintCount * 7 + (engineState?.examDate ? 10 : 0) + (stage.primaryDrives.includes(6) ? 12 : 0)),
+    7: clamp((isKids ? 28 : Math.max(16, blackBase)) + Math.min(24, stats.reads * 4) + (stage.primaryDrives.includes(7) ? 14 : 0)),
+    8: clamp(isKids ? 8 : blackBase + (stage.primaryDrives.includes(8) ? 14 : 0) + (engineState?.examDate ? 6 : 0)),
   };
 
   const whiteAvg = Math.round((scores[1] + scores[2] + scores[3]) / 3);
@@ -487,15 +561,14 @@ export function computeOctalysisProfile(engineState, island, stats = { complete:
   const rightAvg = Math.round((scores[3] + scores[5] + scores[7]) / 3);
   const whiteRatio = Math.round((whiteAvg / Math.max(1, whiteAvg + blackAvg)) * 100);
 
-  // Overjustification / Guardrail Check
   const gameHeavy = totalGames >= 4 && totalGames > stats.complete * 2;
   const healthMessage = gameHeavy
     ? "注意過度辯證與局部優化：遊戲場次明顯多於實戰課堂，建議回到直接實戰或費曼驗收！"
-    : stage.id === "elementary"
+    : isKids
       ? "白帽顯性探索健康運作中：高內在好奇＋零黑帽焦慮懲罰。"
-      : whiteRatio >= 58
-        ? "動機結構健康：白帽掌控感領先，適度黑帽僅用於突破拖延啟動。"
-        : "黑帽緊迫度偏高：完成本次衝刺後，請務必回到費曼創作或資產回顧回歸白帽！";
+      : whiteRatio >= 54
+        ? "動機結構健康：白帽掌控感穩居主導，適度黑帽僅用於突破拖延與考期起動。"
+        : "黑帽緊迫度偏高：完成本次衝刺後，請務必執行白帽回歸（費曼整理或資產回顧）！";
 
   return {
     drives: OCTALYSIS_DRIVES.map((d) => ({ ...d, score: scores[d.id] })),
@@ -506,15 +579,17 @@ export function computeOctalysisProfile(engineState, island, stats = { complete:
     whiteRatio,
     totalAnswers,
     healthMessage,
-    guardrailOk: !gameHeavy && (stage.id !== "elementary" || whiteRatio >= 65),
+    guardrailOk: !gameHeavy && (!isKids || whiteRatio >= 65),
   };
 }
 
 // Compute 4-Phase Octalysis Journey + Ultralearning 5-Step Execution State
 export function computeJourneyPhase(engineState, island, stats = { complete: 0, mastered: 0, reads: 0 }) {
   const hasGradeOrGoal = (island?.grade || 0) > 0 || Boolean(engineState?.missionGoal) || engineState?.stage !== "elementary";
+  const pilotDone = (engineState?.pilotWeek || []).filter((x) => x.done).length;
   const hasOnboarded =
     stats.complete >= 1 ||
+    pilotDone >= 2 ||
     (engineState?.prunedIds?.length || 0) >= 1 ||
     (engineState?.sprints?.length || 0) >= 1;
   const hasScaffolding =
@@ -543,7 +618,7 @@ export function computeJourneyPhase(engineState, island, stats = { complete: 0, 
       currentIndex === 0
         ? "選擇你的學習階段與目標，完成第一次課前探索"
         : currentIndex === 1
-          ? "到「減法大廳」完成三欄拆解或做完 1 堂微課，進入攀登期"
+          ? "到「減法大廳」完成三欄拆解／試跑週或做完 1 堂微課，進入攀登期"
           : currentIndex === 2
             ? "完成跨日 SRS 複習、累積問題筆記本並執行費曼直覺驗收"
             : "持續低頻維護核心技能，記錄 A/B 學習實驗並以教代學邁向精通",
@@ -611,7 +686,7 @@ export function evaluateFeynmanExplanation(rawText, topicTitle = "", axiom = "")
   };
 }
 
-// Module 5: Reusable Production Prompt Generator (Section 5 of Report)
+// Section 5: Reusable Production Prompt Generator
 export function generateEnginePrompt(patternId, config = {}) {
   const stage = stageById(config.stage);
   const subject = config.subject || (stage.id === "elementary" ? "國小數學（分數與幾何）" : STAGE_CURRICULUM_PACKS[stage.id]?.topics?.[0]?.subject || "核心科目");
@@ -715,6 +790,47 @@ export function toggleEmphasizeItem(state, itemId) {
     ...state,
     emphasizedIds: has ? state.emphasizedIds.filter((id) => id !== itemId) : [...state.emphasizedIds, itemId],
     prunedIds: has ? state.prunedIds : state.prunedIds.filter((id) => id !== itemId),
+  };
+}
+
+export function addCustomTopic(state, topic, now = Date.now()) {
+  const title = safeText(topic.title || "", 80).trim();
+  if (!title) return state;
+  const minutes = Math.max(5, Math.min(600, Math.round(safeNum(topic.minutes, 45))));
+  const examFreq = Math.max(1, Math.min(100, Math.round(safeNum(topic.examFreq, 50))));
+  const idiotIndex = calculateIdiotIndex(minutes, examFreq);
+  const item = {
+    id: `ct-${now}-${Math.random().toString(36).slice(2, 5)}`,
+    stage: VALID_STAGES.has(topic.stage) ? topic.stage : state.stage,
+    subject: safeText(topic.subject || "自訂科目", 40).trim() || "自訂科目",
+    title,
+    axiom: safeText(topic.axiom || "先問：這章節最不可妥協的底層原理是什麼？", 180).trim(),
+    concepts: [safeText(topic.concept || "核心原理與因果推導", 120).trim()],
+    facts: [safeText(topic.fact || "必記門檻／關鍵定義（SRS 提取）", 120).trim()],
+    procedures: [safeText(topic.procedure || "直接實戰解題或作品交付", 120).trim()],
+    bottleneck: safeText(topic.bottleneck || "真實應用遷移斷點", 120).trim(),
+    examFreq,
+    idiotIndex,
+    minutes,
+    prunable: idiotIndex >= 2.5,
+    isCustom: true,
+  };
+  return { ...state, customTopics: [item, ...state.customTopics].slice(0, 40) };
+}
+
+export function removeCustomTopic(state, id) {
+  return {
+    ...state,
+    customTopics: state.customTopics.filter((t) => t.id !== id),
+    prunedIds: state.prunedIds.filter((x) => x !== id),
+    emphasizedIds: state.emphasizedIds.filter((x) => x !== id),
+  };
+}
+
+export function togglePilotStep(state, id) {
+  return {
+    ...state,
+    pilotWeek: (state.pilotWeek || DEFAULT_PILOT_WEEK).map((s) => (s.id === id ? { ...s, done: !s.done } : s)),
   };
 }
 
@@ -828,10 +944,7 @@ export function toggleParallelTask(state, id) {
 }
 
 export function removeParallelTask(state, id) {
-  return {
-    ...state,
-    parallelTasks: state.parallelTasks.filter((t) => t.id !== id),
-  };
+  return { ...state, parallelTasks: state.parallelTasks.filter((t) => t.id !== id) };
 }
 
 export function addProjectMilestone(state, title, now = Date.now()) {

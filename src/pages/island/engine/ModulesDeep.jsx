@@ -1,28 +1,52 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Copy, Lock, Plus, Radio, RotateCcw, ShieldCheck, Trash2, Unlock } from "lucide-react";
+import { ArrowRight, Check, Copy, Lock, Mic, MicOff, Plus, Radio, RotateCcw, ShieldCheck, Sparkles, Trash2, Unlock } from "lucide-react";
 import { gardenLessons } from "../../../data/elementaryGarden.js";
 import {
   ARCHITECTURAL_GUARDRAILS,
   DRILL_TOOLS,
   FAULT_CODES,
+  HYBRID_SKILL_COMBOS,
   REUSABLE_PROMPT_PATTERNS,
+  STAGE_COPYCAT_TEMPLATES,
   STAGE_CURRICULUM_PACKS,
   SYSTEM_PROMPT_DIMENSIONS,
 } from "../../../data/threeEngineData.js";
 import { taipeiDay } from "../../../utils/gardenEngine.js";
-import { evaluateFeynmanExplanation, generateEnginePrompt } from "../../../utils/threeEngine.js";
+import {
+  analyzeLessonMetalearning,
+  buildWeaknessMatrix,
+  evaluateFeynmanExplanation,
+  generateEnginePrompt,
+} from "../../../utils/threeEngine.js";
+import { playSound } from "../../../utils/soundEffects.js";
 import { useIsland } from "../IslandContext.jsx";
-import { gradeNames, subjectById } from "../parts.jsx";
+import { gradeNames, Rich, subjectById } from "../parts.jsx";
 
 // =========================================================================
-// MODULE 04: 瓶頸微技能診斷與鑽研實驗室 (Drill & Bottleneck Lab)
+// MODULE 04: 瓶頸微技能診斷與鑽研實驗室 (2D Roger Craig Heatmap + 5 Interactive Drills)
 // =========================================================================
 export function BottleneckDrillPanel() {
-  const { telemetry, island } = useIsland();
+  const { telemetry, island, progress, stage, saveFeynman } = useIsland();
   const [activeTool, setActiveTool] = useState("time-slicing");
+
+  // Tool 1: Time Slicing (15s rapid axiom recall)
   const [sliceSec, setSliceSec] = useState(15);
   const [sliceRunning, setSliceRunning] = useState(false);
+  const [sliceIdx, setSliceIdx] = useState(0);
+  const [sliceFlipped, setSliceFlipped] = useState(false);
+
+  // Tool 2: Cognitive Components step
+  const [compStage, setCompStage] = useState(0);
+
+  // Tool 3: Copycat Master Skeleton drafts
+  const [copycatDrafts, setCopycatDrafts] = useState({});
+  const [copycatSaved, setCopycatSaved] = useState(false);
+
+  // Tool 4: Magnifying Glass 5-question sprint
+  const [magIdx, setMagIdx] = useState(0);
+  const [magPick, setMagPick] = useState(null);
+  const [magHits, setMagHits] = useState(0);
 
   useEffect(() => {
     if (!sliceRunning) return undefined;
@@ -39,40 +63,92 @@ export function BottleneckDrillPanel() {
   }, [sliceRunning]);
 
   const targetGrade = island.grade || 6;
-  // Find prerequisite lessons (one grade earlier in the weakest subject) for Prerequisite Chaining
-  const prereqLessons = useMemo(() => {
-    const weakSubId = telemetry.weakestSubject?.id || "math";
-    const lowerGrade = Math.max(1, targetGrade - 1);
-    return gardenLessons.filter((l) => l.grade === lowerGrade && l.subject === weakSubId).slice(0, 4);
-  }, [telemetry.weakestSubject, targetGrade]);
+  const weakSubId = telemetry.weakestSubject?.id || "math";
+  const stagePack = STAGE_CURRICULUM_PACKS[stage.id] || null;
+  const copycatTemplate = STAGE_COPYCAT_TEMPLATES[stage.id] || STAGE_COPYCAT_TEMPLATES.elementary;
 
-  const weakLessons = useMemo(() => {
-    const wrongItems = telemetry.weakestSubject?.wrongKeys || [];
-    if (wrongItems.length) {
-      const seen = new Set();
-      return wrongItems
-        .filter((w) => {
-          if (seen.has(w.lessonId)) return false;
-          seen.add(w.lessonId);
-          return true;
-        })
-        .slice(0, 4);
+  const matrix = useMemo(
+    () => buildWeaknessMatrix(progress, gardenLessons, targetGrade),
+    [progress, targetGrade],
+  );
+
+  // Build real rapid-fire Time-Slicing cards
+  const sliceCards = useMemo(() => {
+    if (stagePack) {
+      return stagePack.topics.map((t) => ({
+        title: `${t.subject} · ${t.title}`,
+        prompt: t.sampleQ.question,
+        firstStep: t.sampleQ.axiomHint,
+        trap: t.bottleneck,
+      }));
     }
     return gardenLessons
-      .filter((l) => l.grade === targetGrade)
-      .slice(0, 3)
-      .map((l) => ({ lessonId: l.id, lessonTitle: l.title }));
-  }, [telemetry.weakestSubject, targetGrade]);
+      .filter((l) => l.grade === targetGrade && (l.subject === weakSubId || weakSubId === "math"))
+      .slice(0, 8)
+      .map((l) => ({
+        title: `${subjectById(l.subject)?.name || l.subject} · ${l.title}`,
+        prompt: l.questions[0]?.question || l.goal,
+        firstStep: l.questions[0]?.hint || l.goal,
+        trap: l.trap,
+      }));
+  }, [stagePack, targetGrade, weakSubId]);
 
-  const typeLabel = { mcq: "選擇題", tf: "是非題", num: "填數字", ord: "順序題", pair: "配對題" };
+  const currentSlice = sliceCards[sliceIdx % Math.max(1, sliceCards.length)];
+
+  // Cognitive Component target lesson
+  const compLesson = useMemo(() => {
+    const list = gardenLessons.filter((l) => l.grade === targetGrade && l.subject === weakSubId);
+    return list[0] || gardenLessons.find((l) => l.grade === targetGrade) || gardenLessons[0];
+  }, [targetGrade, weakSubId]);
+  const compMeta = useMemo(() => analyzeLessonMetalearning(compLesson), [compLesson]);
+
+  // Magnifying Glass 5-question pool
+  const magQuestions = useMemo(() => {
+    if (stagePack) {
+      return stagePack.topics.slice(0, 5).map((t) => ({
+        key: t.id,
+        title: t.title,
+        question: t.sampleQ.question,
+        options: t.sampleQ.options,
+        answerIndex: t.sampleQ.answerIndex,
+        explanation: t.sampleQ.explanation,
+      }));
+    }
+    const pool = gardenLessons
+      .filter((l) => l.grade === targetGrade && l.subject === weakSubId)
+      .flatMap((l) => l.questions.filter((q) => q.type === "mcq").map((q) => ({ ...q, title: l.title })));
+    return pool.slice(0, 5);
+  }, [stagePack, targetGrade, weakSubId]);
+
+  const activeMag = magQuestions[magIdx % Math.max(1, magQuestions.length)];
+
+  const prereqLessons = useMemo(() => {
+    const lowerGrade = Math.max(1, targetGrade - 1);
+    return gardenLessons.filter((l) => l.grade === lowerGrade && l.subject === weakSubId).slice(0, 4);
+  }, [weakSubId, targetGrade]);
+
+  const typeLabel = { mcq: "選擇", tf: "是非", num: "填數字", ord: "排序", pair: "配對" };
+
+  function handleSaveCopycat() {
+    const combined = copycatTemplate.steps
+      .map((s, i) => `${s.label}：${copycatDrafts[i] || "（待補）"}`)
+      .join("；");
+    saveFeynman({
+      topic: `模仿法骨架 · ${copycatTemplate.title}`,
+      text: combined,
+      score: 82,
+      verdict: "已完成大師骨架臨摹",
+    });
+    setCopycatSaved(true);
+  }
 
   return (
     <div className="te-panel">
-      {/* Roger Craig Weakness Visualization & Rate-Determining Step */}
+      {/* Roger Craig 2D Weakness Heatmap + Rate-Determining Step */}
       <section className="isl-card" style={{ display: "grid", gap: 10 }}>
-        <h2>🔬 速率決定步驟（Rate-Determining Step）診斷圖</h2>
+        <h2>🔬 Roger Craig 2D 弱點熱力圖與速率決定瓶頸</h2>
         <p style={{ fontSize: ".86em", color: "var(--muted)" }}>
-          借鏡 Roger Craig 弱點視覺化分析：單點鑽研只為了解決拖垮整體表現的唯一核心瓶頸，絕不陷入糟糕的局部優化。
+          單點鑽研只為了解決拖垮整體表現的唯一核心瓶頸（Rate-Determining Step），絕不陷入糟糕的局部優化。
         </p>
         <div className="te-kpi-row">
           <div className="te-kpi">
@@ -93,36 +169,46 @@ export function BottleneckDrillPanel() {
           </div>
         </div>
 
-        {telemetry.subjectList.length > 0 ? (
-          <ul className="isl-bars">
-            {telemetry.subjectList.map((s) => {
-              const sub = subjectById(s.id);
-              return (
-                <li key={s.id}>
-                  <span>{sub?.name || s.id}</span>
-                  <i>
-                    <b
-                      style={{
-                        width: `${s.accuracy}%`,
-                        background: s.accuracy < 65 ? "#be123c" : s.accuracy < 85 ? "#d97706" : "#1c7a45",
-                      }}
-                    />
-                  </i>
-                  <small>{s.accuracy}%</small>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="te-axiom-line">
-            目前尚未累積足夠實戰樣本。請先到 <Link to="/check" style={{ textDecoration: "underline", fontWeight: 800 }}>實戰小考</Link> 完成 5 題，系統會自動標繪你的弱點熱力圖！
-          </p>
-        )}
+        <div className="isl-table-wrap">
+          <table className="isl-table te-heatmap-table">
+            <caption className="sr-only">各科目與五大題型掌握度熱力圖</caption>
+            <thead>
+              <tr>
+                <th scope="col">科目（{gradeNames[targetGrade - 1]}年級）</th>
+                {matrix.types.map((t) => <th key={t} scope="col">{typeLabel[t]}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {matrix.rows.map((row) => {
+                const sub = subjectById(row.subjectId);
+                return (
+                  <tr key={row.subjectId}>
+                    <th scope="row">{sub?.name || row.subjectId}</th>
+                    {matrix.types.map((t) => {
+                      const cell = row.cells[t];
+                      return (
+                        <td key={t} className={`te-hm-${cell.status}`}>
+                          {cell.accuracy === null ? "–" : `${cell.accuracy}%`}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div className="te-command-meta">
+          <span className="te-badge warn">🔴 &lt;65% 核心瓶頸</span>
+          <span className="te-badge accent">🟡 65–84% 成長區</span>
+          <span className="te-badge good">🟢 ≥85% 已穩固</span>
+          <Link to="/check" className="te-mini-btn">去做 5 題更新熱力圖</Link>
+        </div>
       </section>
 
-      {/* Five Drill Tools Interactive Lab */}
+      {/* Five Interactive Drill Tools Lab */}
       <section className="isl-card" style={{ display: "grid", gap: 10 }}>
-        <h2>⚙️ 五大專業鑽研工具（Direct → Drill）</h2>
+        <h2>⚙️ 五大專業鑽研工具（Direct → Drill 互動實戰）</h2>
         <div className="isl-chips" role="group" aria-label="選擇五大鑽研工具">
           {DRILL_TOOLS.map((t) => (
             <button
@@ -143,13 +229,21 @@ export function BottleneckDrillPanel() {
             <p style={{ fontSize: ".88em" }}><b>適用時機：</b>{tool.when}</p>
             <p style={{ fontSize: ".88em" }}><b>操作方式：</b>{tool.how}</p>
 
-            {tool.id === "time-slicing" && (
+            {/* 1. Interactive Time-Slicing 15s Card Runner */}
+            {tool.id === "time-slicing" && currentSlice && (
               <div className="te-timer-box">
-                <span className="te-badge accent">15 秒破題起手式時間切片</span>
+                <span className="te-badge accent">15 秒破題起手式切片 · {currentSlice.title}</span>
                 <div className="te-timer-clock">{sliceSec}s</div>
-                <small style={{ color: "var(--muted)" }}>
-                  看一道題目，只在 15 秒內口述「這題要用的第一條公理與第一步算式」，不必算完！
-                </small>
+                <p style={{ fontWeight: 700, fontSize: ".96em", color: "var(--ink)" }}>
+                  <Rich>{currentSlice.prompt}</Rich>
+                </p>
+                {sliceFlipped && (
+                  <p className="te-axiom-line" style={{ width: "100%", textAlign: "left" }}>
+                    <b>⚡ 關鍵起手公理：</b><Rich>{currentSlice.firstStep}</Rich>
+                    <br />
+                    <b>🚧 陷阱防雷：</b><Rich>{currentSlice.trap}</Rich>
+                  </p>
+                )}
                 <div className="te-btn-row">
                   <button
                     type="button"
@@ -159,39 +253,145 @@ export function BottleneckDrillPanel() {
                       setSliceRunning((r) => !r);
                     }}
                   >
-                    {sliceRunning ? "暫停切片" : "啟動 15 秒破題倒數"}
+                    {sliceRunning ? "暫停 15s" : "啟動 15 秒破題倒數"}
                   </button>
-                  <button type="button" className="isl-btn-soft" onClick={() => { setSliceRunning(false); setSliceSec(15); }}>
-                    重設 15s
+                  <button type="button" className="te-mini-btn" onClick={() => setSliceFlipped((v) => !v)}>
+                    {sliceFlipped ? "隱藏破題答案" : "核對第一步公理"}
+                  </button>
+                  <button
+                    type="button"
+                    className="te-mini-btn"
+                    onClick={() => {
+                      setSliceRunning(false);
+                      setSliceSec(15);
+                      setSliceFlipped(false);
+                      setSliceIdx((n) => n + 1);
+                    }}
+                  >
+                    換下一張切片 →
                   </button>
                 </div>
               </div>
             )}
 
-            {tool.id === "prerequisite-chaining" && (
-              <div style={{ display: "grid", gap: 6 }}>
-                <b style={{ fontSize: ".86em" }}>🔗 自動偵測最短前置知識回溯鏈（{gradeNames[Math.max(0, targetGrade - 2)]}年級基礎）：</b>
-                {prereqLessons.map((l) => (
-                  <Link key={l.id} to={`/explore/${l.id}`} className="te-task-row" style={{ justifyContent: "space-between" }}>
-                    <span>{gradeNames[l.grade - 1]}年級 · {l.title}</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                ))}
+            {/* 2. Interactive Cognitive Components 3-Step Isolation */}
+            {tool.id === "cognitive-components" && compLesson && compMeta && (
+              <div style={{ display: "grid", gap: 8 }}>
+                <div className="te-stage-top">
+                  <b>拆解目標：{subjectById(compLesson.subject)?.name} · {compLesson.title}</b>
+                  <span className="te-badge accent">第 {compStage + 1}/3 認知子項</span>
+                </div>
+                <div className="isl-chips" role="group" aria-label="切換認知成分子項">
+                  {["1. 概念公理", "2. 易錯陷阱", "3. 實戰程序"].map((lbl, i) => (
+                    <button key={lbl} type="button" className={compStage === i ? "on" : ""} onClick={() => setCompStage(i)}>
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+                <p className="te-axiom-line">
+                  {compStage === 0 && <><b>只檢驗概念理解：</b><Rich>{compMeta.columns.concept}</Rich>（<Rich>{compMeta.axiom}</Rich>）</>}
+                  {compStage === 1 && <><b>只檢驗陷阱辨識：</b><Rich>{compLesson.trap}</Rich></>}
+                  {compStage === 2 && <><b>只檢驗程序步驟：</b><Rich>{compMeta.columns.procedure}</Rich></>}
+                </p>
+                <div className="te-btn-row" style={{ justifyContent: "flex-start" }}>
+                  <button type="button" className="te-mini-btn on" onClick={() => setCompStage((s) => (s + 1) % 3)}>
+                    切換下一個獨立成分 →
+                  </button>
+                  <Link to={`/explore/${compLesson.id}`} className="te-mini-btn">回完整課堂整合驗證</Link>
+                </div>
               </div>
             )}
 
-            {(tool.id === "magnifying-glass" || tool.id === "cognitive-components" || tool.id === "copycat") && (
+            {/* 3. Interactive Copycat Master Skeleton */}
+            {tool.id === "copycat" && (
+              <div style={{ display: "grid", gap: 8 }}>
+                <b>🪞 {copycatTemplate.title}（{stage.fullName}專屬臨摹）</b>
+                {copycatTemplate.steps.map((step, i) => (
+                  <label key={step.label} style={{ display: "grid", gap: 4, fontSize: ".86em", fontWeight: 700 }}>
+                    {step.label}
+                    <input
+                      type="text"
+                      className="te-input"
+                      value={copycatDrafts[i] || ""}
+                      onChange={(e) => {
+                        setCopycatDrafts((d) => ({ ...d, [i]: e.target.value }));
+                        setCopycatSaved(false);
+                      }}
+                      placeholder={step.placeholder}
+                    />
+                  </label>
+                ))}
+                <button type="button" className="te-mini-btn on" style={{ justifySelf: "start" }} onClick={handleSaveCopycat}>
+                  {copycatSaved ? "✓ 已存入費曼資產庫" : "完成骨架臨摹並存入資產庫"}
+                </button>
+              </div>
+            )}
+
+            {/* 4. Interactive Magnifying Glass 5-Question Single-Bottleneck Sprint */}
+            {tool.id === "magnifying-glass" && activeMag && (
+              <div style={{ display: "grid", gap: 8 }}>
+                <div className="te-stage-top">
+                  <b>🔎 單點連續 5 題突破（{activeMag.title}）</b>
+                  <span className="te-badge good">命中 {magHits} 題 · 第 {(magIdx % magQuestions.length) + 1}/{magQuestions.length}</span>
+                </div>
+                <p style={{ fontWeight: 700 }}><Rich>{activeMag.question}</Rich></p>
+                <div className="isl-options">
+                  {activeMag.options.map((opt, i) => {
+                    const cls = [
+                      magPick === i && "picked",
+                      magPick !== null && i === activeMag.answerIndex && "right",
+                      magPick === i && i !== activeMag.answerIndex && "wrong",
+                    ].filter(Boolean).join(" ");
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        className={cls}
+                        disabled={magPick !== null}
+                        onClick={() => {
+                          setMagPick(i);
+                          const ok = i === activeMag.answerIndex;
+                          if (ok) setMagHits((h) => h + 1);
+                          if (island.sound) playSound(ok ? "correct" : "wrong");
+                        }}
+                      >
+                        <span className="isl-letter" aria-hidden="true">{"ABCD"[i]}</span>
+                        <span><Rich>{opt}</Rich></span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {magPick !== null && (
+                  <div className={`isl-feedback ${magPick === activeMag.answerIndex ? "good" : "again"}`}>
+                    <p><Rich>{activeMag.explanation}</Rich></p>
+                    <button
+                      type="button"
+                      className="te-mini-btn on"
+                      style={{ justifySelf: "start" }}
+                      onClick={() => {
+                        setMagPick(null);
+                        setMagIdx((n) => n + 1);
+                      }}
+                    >
+                      下一題單點特訓 →
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 5. Prerequisite Chaining Visual Back-Tracker */}
+            {tool.id === "prerequisite-chaining" && (
               <div style={{ display: "grid", gap: 6 }}>
-                <b style={{ fontSize: ".86em" }}>🎯 建議立刻單點突破的單元：</b>
-                {weakLessons.map((w) => (
-                  <Link key={w.lessonId} to={`/explore/${w.lessonId}`} className="te-task-row" style={{ justifyContent: "space-between" }}>
-                    <span>{w.lessonTitle}</span>
+                <p className="te-axiom-line">
+                  <b>🔗 連鎖路徑：</b>{gradeNames[targetGrade - 1]}年級{subjectById(weakSubId)?.name || ""}實戰卡關 → 回溯 {gradeNames[Math.max(0, targetGrade - 2)]}年級底層公理 → 補齊後立刻回原題驗證遷移。
+                </p>
+                {prereqLessons.map((l) => (
+                  <Link key={l.id} to={`/explore/${l.id}`} className="te-task-row" style={{ justifyContent: "space-between" }}>
+                    <span>{gradeNames[l.grade - 1]}年級前置補洞 · {l.title}</span>
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 ))}
-                <Link to="/check" className="te-mini-btn on" style={{ justifySelf: "start" }}>
-                  前往單一題型聚焦測驗
-                </Link>
               </div>
             )}
           </div>
@@ -205,7 +405,7 @@ export function BottleneckDrillPanel() {
 // MODULE 05: 主動提取、遙測反饋與抗遺忘引擎 (Retrieval, Telemetry & SRS)
 // =========================================================================
 export function TelemetrySrsPanel() {
-  const { engine, telemetry, addQuestionCard, reviewQuestionCard, removeQuestionCard, updateEngine } = useIsland();
+  const { engine, nowTs, telemetry, addQuestionCard, reviewQuestionCard, removeQuestionCard, updateEngine } = useIsland();
   const [prompt, setPrompt] = useState("");
   const [answer, setAnswer] = useState("");
   const [subject, setSubject] = useState("核心科目");
@@ -222,9 +422,9 @@ export function TelemetrySrsPanel() {
 
   const daysUntilExam = useMemo(() => {
     if (!engine.examDate) return null;
-    const diff = Date.parse(`${engine.examDate}T00:00:00+08:00`) - Date.now();
+    const diff = Date.parse(`${engine.examDate}T00:00:00+08:00`) - nowTs;
     return Math.ceil(diff / 86400000);
-  }, [engine.examDate]);
+  }, [engine.examDate, nowTs]);
 
   return (
     <div className="te-panel">
@@ -357,7 +557,7 @@ export function TelemetrySrsPanel() {
             {engine.questionBook.map((card) => {
               const open = Boolean(revealed[card.id]);
               const fc = FAULT_CODES[card.faultCode] || FAULT_CODES["ERR-C"];
-              const isDue = card.due <= Date.now();
+              const isDue = card.due <= nowTs;
               return (
                 <div key={card.id} className="te-qb-card">
                   <div className="te-stage-top">
@@ -423,10 +623,10 @@ export function TelemetrySrsPanel() {
 }
 
 // =========================================================================
-// MODULE 06: 費曼直覺驗收與 A/B 實驗創造室 (Intuition & Experimentation)
+// MODULE 06: 費曼直覺驗收與 A/B 實驗創造室 (Voice Feynman + Struggle Lock + A/B + Hybrid Skills)
 // =========================================================================
 export function FeynmanStudioPanel() {
-  const { engine, stage, saveFeynman, addExperiment } = useIsland();
+  const { engine, stage, saveFeynman, addExperiment, addMilestone } = useIsland();
   const [topic, setTopic] = useState(
     stage.id === "elementary"
       ? "分數除以分數為什麼要顛倒相乘"
@@ -434,8 +634,10 @@ export function FeynmanStudioPanel() {
   );
   const [draft, setDraft] = useState("");
   const [evalRes, setEvalRes] = useState(null);
+  const [listening, setListening] = useState(false);
+  const recRef = useRef(null);
 
-  // 10-Minute Struggle Lock Timer (protect intuition building before peeking at solution)
+  // 10-Minute Struggle Lock Timer
   const [struggleSec, setStruggleSec] = useState(600);
   const [struggleOn, setStruggleOn] = useState(false);
 
@@ -445,6 +647,20 @@ export function FeynmanStudioPanel() {
   const [varB, setVarB] = useState("先盲測＋10分掙扎再對公理");
   const [scoreA, setScoreA] = useState(65);
   const [scoreB, setScoreB] = useState(88);
+
+  // Hybrid Skills Sandbox
+  const [skillA, setSkillA] = useState(HYBRID_SKILL_COMBOS[0].skillA);
+  const [skillB, setSkillB] = useState(HYBRID_SKILL_COMBOS[0].skillB);
+  const [hybridPushed, setHybridPushed] = useState(false);
+
+  const hasSpeechRec =
+    typeof window !== "undefined" && Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+
+  useEffect(() => {
+    return () => {
+      recRef.current?.stop?.();
+    };
+  }, []);
 
   useEffect(() => {
     if (!struggleOn) return undefined;
@@ -460,6 +676,29 @@ export function FeynmanStudioPanel() {
     return () => clearInterval(t);
   }, [struggleOn]);
 
+  function toggleVoiceDictation() {
+    if (!hasSpeechRec) return;
+    if (listening) {
+      recRef.current?.stop?.();
+      setListening(false);
+      return;
+    }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const rec = new SR();
+    rec.lang = "zh-TW";
+    rec.interimResults = false;
+    rec.continuous = false;
+    rec.onresult = (ev) => {
+      const spoken = ev.results?.[0]?.[0]?.transcript || "";
+      if (spoken) setDraft((prev) => (prev ? `${prev} ${spoken}` : spoken));
+    };
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    recRef.current = rec;
+    setListening(true);
+    rec.start();
+  }
+
   function runFeynman() {
     if (!draft.trim()) return;
     const res = evaluateFeynmanExplanation(draft, topic, "");
@@ -473,15 +712,33 @@ export function FeynmanStudioPanel() {
     addExperiment({ hypothesis: hypo, variantA: varA, variantB: varB, scoreA, scoreB });
   }
 
+  function handlePushHybrid() {
+    if (!skillA.trim() || !skillB.trim()) return;
+    addMilestone(`跨界實戰作品：結合「${skillA.trim()} × ${skillB.trim()}」產出最小可驗證原型`);
+    setHybridPushed(true);
+  }
+
   const mm = String(Math.floor(struggleSec / 60)).padStart(2, "0");
   const ss = String(struggleSec % 60).padStart(2, "0");
 
   return (
     <div className="te-panel">
       <div className="te-grid-2">
-        {/* Feynman Whiteboard + Depth-Illusion Detector */}
+        {/* Feynman Voice & Whiteboard + Depth-Illusion Detector */}
         <section className="isl-card" style={{ display: "grid", gap: 10 }}>
-          <h2>💡 費曼直覺驗收白板（黃金角落 CD3）</h2>
+          <div className="isl-card-head">
+            <h2>💡 費曼語音／白板驗收（黃金角落 CD3）</h2>
+            {hasSpeechRec && (
+              <button
+                type="button"
+                className={`te-mini-btn ${listening ? "warn" : ""}`}
+                aria-pressed={listening}
+                onClick={toggleVoiceDictation}
+              >
+                {listening ? <><MicOff size={14} aria-hidden="true" /> 停止收音</> : <><Mic size={14} aria-hidden="true" /> 語音口述</>}
+              </button>
+            )}
+          </div>
           <p style={{ fontSize: ".86em", color: "var(--muted)" }}>
             不用抽象術語、舉出生活實例並講透「為什麼成立」。系統將偵測術語跳躍並拋出蘇格拉底層層追問。
           </p>
@@ -571,6 +828,57 @@ export function FeynmanStudioPanel() {
           )}
         </section>
       </div>
+
+      {/* Hybrid Skills Cross-Domain Sandbox */}
+      <section className="isl-card" style={{ display: "grid", gap: 10 }}>
+        <h2><Sparkles size={18} aria-hidden="true" style={{ verticalAlign: "middle" }} /> 跨界技能組合沙盒（Hybrid Skills · 探索極端）</h2>
+        <p style={{ fontSize: ".86em", color: "var(--muted)" }}>
+          《Ultralearning》第九原則：將兩項各自前 20% 的技能交叉融合，在安全邊際內創造前 1% 的獨特解法，並一鍵推送到模組三專案工作坊！
+        </p>
+        <div className="isl-chips" role="group" aria-label="推薦跨界組合靈感">
+          {HYBRID_SKILL_COMBOS.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className={skillA === c.skillA && skillB === c.skillB ? "on" : ""}
+              onClick={() => {
+                setSkillA(c.skillA);
+                setSkillB(c.skillB);
+                setHybridPushed(false);
+              }}
+            >
+              {c.skillA.slice(0, 4)} × {c.skillB.slice(0, 4)}
+            </button>
+          ))}
+        </div>
+        <div className="te-grid-2">
+          <input
+            type="text"
+            className="te-input"
+            value={skillA}
+            onChange={(e) => { setSkillA(e.target.value); setHybridPushed(false); }}
+            placeholder="核心技能 A"
+            aria-label="跨界核心技能 A"
+          />
+          <input
+            type="text"
+            className="te-input"
+            value={skillB}
+            onChange={(e) => { setSkillB(e.target.value); setHybridPushed(false); }}
+            placeholder="跨界技能 B"
+            aria-label="跨界核心技能 B"
+          />
+        </div>
+        <p className="te-axiom-line">
+          <b>🎯 生成跨界微型實驗題目：</b>結合「{skillA || "技能 A"}」×「{skillB || "技能 B"}」，在 7 天內產出一份給非專業觀眾 3 分鐘就能看懂的互動案例或工具原型。
+        </p>
+        <div className="te-btn-row" style={{ justifyContent: "flex-start" }}>
+          <button type="button" className="te-mini-btn on" onClick={handlePushHybrid}>
+            {hybridPushed ? "✓ 已推送至模組三專案工作坊" : "推送為模組三專案里程碑"}
+          </button>
+          <Link to="/engine/arena" className="te-mini-btn">查看我的專案清單 →</Link>
+        </div>
+      </section>
 
       {/* Learning Method A/B Experiment Tracker */}
       <section className="isl-card" style={{ display: "grid", gap: 10 }}>
@@ -670,7 +978,6 @@ export function PromptEngineeringPanel() {
 
   return (
     <div className="te-panel">
-      {/* Live Prompt Pattern Builder */}
       <section className="isl-card" style={{ display: "grid", gap: 10 }}>
         <div className="isl-card-head">
           <h2>🤖 四大場景點火 Prompt 產生器</h2>
@@ -714,7 +1021,6 @@ export function PromptEngineeringPanel() {
         <pre className="te-prompt-pre">{generated}</pre>
       </section>
 
-      {/* Core System Prompt Architecture 4 Dimensions */}
       <section className="isl-card" style={{ display: "grid", gap: 10 }}>
         <h2>🧩 核心 System Prompt 設計維度（System Prompt Architecture）</h2>
         <div className="isl-table-wrap">
@@ -740,7 +1046,6 @@ export function PromptEngineeringPanel() {
         </div>
       </section>
 
-      {/* Live 4 Guardrails Compliance Audit */}
       <section className="isl-card" style={{ display: "grid", gap: 10 }}>
         <div className="isl-card-head">
           <h2>🛡️ 四大不可妥協系統防錯紅線即時稽核</h2>
