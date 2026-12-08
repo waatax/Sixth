@@ -50,6 +50,8 @@ jobs:
         run: node scripts/verify-learning-garden.mjs
       - name: Verify learning garden route rendering
         run: node scripts/verify-garden-render.mjs
+      - name: Verify Three-Engine cross-stage architecture and routes
+        run: node scripts/verify-three-engine.mjs
       - name: Verify printable handout assets
         run: |
           node scripts/build-exam-review.mjs --check

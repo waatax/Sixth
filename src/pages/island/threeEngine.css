@@ -1,0 +1,840 @@
+/* Three-Engine Cross-Stage Learning OS Styles
+   Designed for zero horizontal overflow from 320px (with large 18.5px text) to 1440px+ desktop.
+   Supports Explicit (Elementary) -> Hybrid (Junior) -> Implicit (Senior/Uni) -> Pure-Implicit (Certification) visual modes. */
+
+/* Stage-adaptive subtle canvas & typography hierarchy */
+.isl-stage-senior,
+.isl-stage-university,
+.isl-stage-certification {
+  --r: 16px;
+}
+.isl-stage-certification .isl-card,
+.isl-stage-university .isl-card,
+.isl-stage-senior .isl-card {
+  border-width: 1.5px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+/* Stage Switcher & Journey Strip (Band 1 on Home & Engine) */
+.te-stage-bar {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.te-stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.te-stage-eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: .82em;
+  font-weight: 800;
+  color: var(--sea-dark);
+}
+.te-hat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--sea-soft);
+  color: var(--sea-dark);
+  font-size: .76em;
+  font-weight: 800;
+}
+.te-stage-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.te-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 5px 11px;
+  border-radius: 12px;
+  background: #f5f7fa;
+  border: 2px solid var(--line);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: .86em;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.te-stage-pill small {
+  font-size: .76em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.te-stage-pill.on {
+  background: var(--sea);
+  border-color: var(--sea);
+  color: #fff;
+}
+.te-stage-pill.on small {
+  color: rgba(255, 255, 255, .9);
+}
+
+/* 4-Phase Dynamic Motivation Journey Bar */
+.te-journey-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.te-journey-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #f5f7fa;
+  border: 1.5px solid transparent;
+  font-size: .78em;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.te-journey-step i {
+  font-style: normal;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: .88em;
+}
+.te-journey-step.done {
+  background: var(--good-soft);
+  color: var(--good);
+}
+.te-journey-step.done i {
+  background: var(--good);
+  color: #fff;
+}
+.te-journey-step.active {
+  background: var(--sea-soft);
+  border-color: var(--sea);
+  color: var(--sea-dark);
+  font-weight: 800;
+}
+.te-journey-step.active i {
+  background: var(--sea);
+  color: #fff;
+}
+
+/* Stage Command Hero (for non-elementary stages & Desert Oasis banner) */
+.te-command-hero {
+  background: linear-gradient(135deg, var(--card) 0%, var(--sea-soft) 100%);
+  border: 2px solid color-mix(in srgb, var(--sea) 32%, white);
+  border-radius: var(--r);
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+.te-command-hero h1 {
+  font-size: 1.32em;
+  line-height: 1.35;
+}
+.te-command-hero p {
+  color: var(--muted);
+  font-size: .92em;
+}
+.te-command-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.te-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  font-size: .76em;
+  font-weight: 700;
+  color: var(--ink);
+}
+.te-badge.accent {
+  background: var(--sea-soft);
+  border-color: color-mix(in srgb, var(--sea) 35%, white);
+  color: var(--sea-dark);
+}
+.te-badge.warn {
+  background: var(--again-soft);
+  border-color: #f4be8c;
+  color: var(--again);
+}
+.te-badge.good {
+  background: var(--good-soft);
+  border-color: #9ed9b4;
+  color: var(--good);
+}
+
+/* Six Core Modules Launcher Grid */
+.te-six-section {
+  display: grid;
+  gap: 10px;
+}
+.te-six-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.te-six-head a {
+  color: var(--sea-dark);
+  font-weight: 800;
+  font-size: .86em;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.te-six-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+.te-mod-card {
+  display: grid;
+  gap: 5px;
+  padding: 12px 13px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  transition: border-color .15s, transform .1s;
+}
+.te-mod-card:hover {
+  border-color: var(--sea);
+}
+.te-mod-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.te-mod-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 800;
+  font-size: .8em;
+  color: var(--sea-dark);
+  background: var(--sea-soft);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.te-mod-stat {
+  font-size: .74em;
+  font-weight: 700;
+  color: var(--muted);
+}
+.te-mod-card b {
+  font-family: var(--head);
+  font-size: 1em;
+  line-height: 1.3;
+}
+.te-mod-card small {
+  color: var(--muted);
+  font-size: .8em;
+  line-height: 1.45;
+}
+
+/* Lesson Three-Engine Metalearning & Forward-Test Cards */
+.te-forward-box {
+  background: linear-gradient(135deg, #fffdf4 0%, var(--ss) 100%);
+  border: 2px dashed color-mix(in srgb, var(--sc) 45%, white);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+}
+.te-forward-box summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: .9em;
+  color: var(--sc);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.te-forward-box summary::-webkit-details-marker { display: none; }
+.te-forward-box textarea {
+  width: 100%;
+  min-height: 62px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  resize: vertical;
+  font-size: .9em;
+}
+
+.te-meta-card {
+  background: #f8fbfd;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+.te-meta-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.te-meta-head h2 {
+  font-size: .98em;
+  color: var(--ink);
+}
+.te-axiom-line {
+  background: var(--ss);
+  color: var(--ink);
+  padding: 8px 10px;
+  border-radius: 10px;
+  border-left: 4px solid var(--sc);
+  font-size: .9em;
+  line-height: 1.5;
+}
+.te-3col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.te-3col > div {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 2px;
+}
+.te-3col b {
+  font-size: .82em;
+  color: var(--sc);
+}
+.te-3col p {
+  font-size: .86em;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.te-meta-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: .8em;
+  color: var(--muted);
+}
+
+/* Telemetry & Question-Book inline feedback actions */
+.te-fb-telemetry {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, .72);
+  border-radius: 10px;
+  border: 1.5px solid rgba(168, 80, 28, .22);
+  font-size: .86em;
+}
+.te-fb-telemetry-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.te-fault-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: .82em;
+}
+.te-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1.5px solid var(--line) !important;
+  color: var(--sea-dark);
+  font-weight: 700;
+  font-size: .82em;
+}
+.te-mini-btn.on {
+  background: var(--sea);
+  border-color: var(--sea) !important;
+  color: #fff;
+}
+.te-mini-btn.warn {
+  background: var(--again-soft);
+  border-color: #f1ba8a !important;
+  color: var(--again);
+}
+
+/* Struggle Shield Banner (Senior / Uni / Certification) */
+.te-struggle-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  font-size: .84em;
+  color: #1e3a8a;
+}
+
+/* Quick Feynman Check on Lesson Result */
+.te-quick-feynman {
+  width: 100%;
+  text-align: left;
+  background: #f8fbfd;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 13px;
+  display: grid;
+  gap: 8px;
+}
+.te-quick-feynman textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 9px 11px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  resize: vertical;
+  font-size: .92em;
+}
+.te-quick-feynman textarea:focus {
+  outline: none;
+  border-color: var(--sea);
+}
+
+/* Map Module 1 Pruning Bar */
+.te-map-prune-bar {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+.te-map-prune-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.te-station-pruned .isl-station-card {
+  opacity: .56;
+  border-style: dashed;
+}
+.te-station-core .isl-station-card {
+  border-color: var(--sea);
+  background: linear-gradient(90deg, var(--sea-soft) 0%, #fff 28%);
+}
+.te-station-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* Three-Engine Workbench (/engine) */
+.te-page {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.te-page-head {
+  display: grid;
+  gap: 6px;
+}
+.te-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.te-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: #fff;
+  border: 2px solid var(--line);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: .84em;
+}
+.te-tab-btn.on {
+  background: var(--sea);
+  border-color: var(--sea);
+  color: #fff;
+}
+.te-panel {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.te-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.te-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.te-kpi {
+  background: #f6f8fb;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 2px;
+}
+.te-kpi b {
+  font-family: var(--head);
+  font-size: 1.35em;
+  color: var(--sea-dark);
+  line-height: 1.2;
+}
+.te-kpi small {
+  color: var(--muted);
+  font-size: .78em;
+}
+
+/* Timer Display (Module 2 & 6) */
+.te-timer-box {
+  background: linear-gradient(135deg, var(--sea-soft) 0%, #fff 100%);
+  border: 2px solid color-mix(in srgb, var(--sea) 30%, white);
+  border-radius: 18px;
+  padding: 18px 14px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.te-timer-clock {
+  font-family: var(--head);
+  font-size: 2.5em;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: .04em;
+  line-height: 1.1;
+}
+.te-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Kanban & Checklists */
+.te-track-list {
+  display: grid;
+  gap: 7px;
+}
+.te-task-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  background: #f6f8fb;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+}
+.te-task-row.done {
+  background: var(--good-soft);
+  border-color: #a9dfbe;
+}
+.te-task-row.done span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.te-task-check {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #fff;
+  border: 2px solid var(--sea);
+  color: var(--sea);
+}
+.te-task-row.done .te-task-check {
+  background: var(--good);
+  border-color: var(--good);
+  color: #fff;
+}
+.te-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.te-input,
+.te-select,
+.te-textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: .92em;
+}
+.te-input:focus,
+.te-select:focus,
+.te-textarea:focus {
+  outline: none;
+  border-color: var(--sea);
+}
+.te-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+/* Prompt Output Block (zero overflow) */
+.te-prompt-pre {
+  margin: 0;
+  padding: 12px;
+  background: #172033;
+  color: #edf2f7;
+  border-radius: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .82em;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+/* Octalysis SVG & Bartle Cards */
+.te-octa-wrap {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+}
+.te-octa-svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+.te-drive-list {
+  display: grid;
+  gap: 6px;
+}
+.te-drive-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: .84em;
+}
+.te-drive-bar {
+  height: 10px;
+  background: #e6ebf1;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.te-drive-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+
+.te-bartle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.te-bartle-card {
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: #f6f8fb;
+  border: 2px solid var(--line);
+  display: grid;
+  gap: 3px;
+}
+.te-bartle-card.on {
+  background: var(--sea-soft);
+  border-color: var(--sea);
+}
+.te-bartle-card small {
+  color: var(--muted);
+  font-size: .8em;
+  line-height: 1.4;
+}
+
+/* Question-Book Card */
+.te-qb-card {
+  background: #f8fbfd;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+.te-qb-answer {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--good-soft);
+  color: var(--ink);
+  font-size: .9em;
+}
+
+/* Stage Topic Pack Card (Junior / Senior / Uni / Certification) */
+.te-topic-list {
+  display: grid;
+  gap: 10px;
+}
+.te-topic-card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 13px;
+  display: grid;
+  gap: 8px;
+}
+.te-topic-card.pruned {
+  opacity: .6;
+  border-style: dashed;
+}
+.te-topic-card.emphasized {
+  border-color: var(--sea);
+}
+
+/* Guardrail Cards */
+.te-guard-list {
+  display: grid;
+  gap: 8px;
+}
+.te-guard-item {
+  background: #fff9f2;
+  border: 1.5px solid #f2cfa6;
+  border-left: 5px solid #b45309;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 3px;
+}
+.te-guard-item b {
+  font-size: .92em;
+  color: #78350f;
+}
+.te-guard-item p {
+  font-size: .84em;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.te-guard-item small {
+  font-size: .78em;
+  color: var(--good);
+  font-weight: 700;
+}
+
+/* Welcome Stage Picker */
+.te-welcome-stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.te-welcome-stage-btn {
+  display: grid;
+  gap: 2px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--line);
+  text-align: center;
+  font-weight: 700;
+}
+.te-welcome-stage-btn.on {
+  background: var(--sea);
+  border-color: var(--sea);
+  color: #fff;
+}
+.te-welcome-stage-btn small {
+  font-size: .74em;
+  color: var(--muted);
+}
+.te-welcome-stage-btn.on small {
+  color: rgba(255, 255, 255, .9);
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 560px) {
+  .te-six-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .te-bartle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .te-welcome-stages {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 720px) {
+  .te-journey-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .te-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .te-3col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .te-kpi-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .te-octa-wrap {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .te-six-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

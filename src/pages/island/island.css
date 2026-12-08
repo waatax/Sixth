@@ -93,8 +93,8 @@ html:has(.isl) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .isl-read[aria-pressed="true"] { background: var(--sc); color: #fff; }
 .isl-card { background: var(--card); border: 2px solid var(--line); border-radius: var(--r); padding: 16px; }
 .isl-card > h2, .isl-card-head h2 { margin-bottom: 10px; }
-.isl-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.isl-card-head a, .isl-card-head span { color: var(--sea-dark); font-weight: 700; font-size: .88em; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.isl-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.isl-card-head a, .isl-card-head span { color: var(--sea-dark); font-weight: 700; font-size: .88em; display: inline-flex; align-items: center; gap: 3px; }
 .isl-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; color: var(--sc); font-weight: 800; font-size: .86em; }
 .isl-lead { color: var(--muted); margin: 4px 0 14px; }
 .isl-ring { position: relative; display: inline-grid; place-items: center; flex: none; }
@@ -771,7 +771,7 @@ html:has(.isl) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .isl-g6-hub-head p {
   margin: 0;
   font-size: .88em;
-  color: var(--isl-muted);
+  color: var(--muted);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -786,9 +786,9 @@ html:has(.isl) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   min-width: 0;
   padding: 8px 10px;
   border-radius: 12px;
-  border: 1.5px solid var(--isl-line);
-  background: var(--isl-card);
-  color: var(--isl-ink);
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
   font-weight: 800;
   font-size: .86em;
   text-decoration: none;

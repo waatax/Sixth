@@ -149,6 +149,7 @@ export default function StudyStudio() {
         </Link>
         <nav aria-label="主要導覽">
           <Link to="/island" className="portal-pill">🏝️ 小小學習島 (1–6年級)</Link>
+          <Link to="/engine">⚡ 三引擎室</Link>
           <Link to="/top-standard">🏆 統測頂標</Link>
           <Link to="/grade6">八大學科</Link>
           <Link to="/exam-notes">考前講義</Link>

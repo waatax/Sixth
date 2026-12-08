@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
+import { ArrowRight, BookmarkPlus, CheckCircle2, Radio, RotateCcw, ShieldAlert } from "lucide-react";
 import { gardenLessons, subjectsForGrade } from "../../data/elementaryGarden.js";
+import { FAULT_CODES } from "../../data/threeEngineData.js";
 import { shuffled, streakOf } from "../../utils/islandGame.js";
+import { classifyFaultCode } from "../../utils/threeEngine.js";
 import { useIsland } from "./IslandContext.jsx";
 import { fireConfetti, gradeNames, QuestionCard, Rich, Ring, subjectById, SubjectIcon, subjectVars } from "./parts.jsx";
 
@@ -17,18 +19,29 @@ const QUESTION_TYPES = [
 ];
 
 export default function CheckPage() {
-  const { island, progress, answer, checkDone } = useIsland();
+  const { island, progress, engine, stage, answer, checkDone, addQuestionCard } = useIsland();
   const [grade, setGrade] = useState(island.grade || 3);
   const [subject, setSubject] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
   const [length, setLength] = useState(10);
+  const [overkill, setOverkill] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(0);
   const [run, setRun] = useState(null);
   const [index, setIndex] = useState(0);
   const [marks, setMarks] = useState([]);
+  const [faultLog, setFaultLog] = useState([]);
+  const [bulkSaved, setBulkSaved] = useState(false);
+
   useEffect(() => {
-    document.title = "小考檢查｜小小學習島";
+    document.title = "實戰小考與遙測診斷｜小小學習島";
   }, []);
   const subjects = subjectsForGrade(grade);
+
+  useEffect(() => {
+    if (!overkill || !run || index >= run.length || secondsLeft <= 0) return undefined;
+    const id = setInterval(() => setSecondsLeft((s) => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(id);
+  }, [overkill, run, index, secondsLeft]);
 
   function start() {
     const lessons = shuffled(gardenLessons.filter((l) => l.grade === grade && (subject === "all" || l.subject === subject)));
@@ -54,11 +67,19 @@ export default function CheckPage() {
     setRun(shuffled(questions));
     setIndex(0);
     setMarks([]);
+    setFaultLog([]);
+    setBulkSaved(false);
+    setSecondsLeft(overkill ? questions.length * 20 : 0);
   }
-  function onAnswered(correct) {
-    answer(run[index].q, correct, { silent: true });
+
+  function onAnswered(correct, meta = {}) {
+    const item = run[index];
+    answer(item.q, correct, { silent: true, latencyMs: meta.latencyMs, usedHint: meta.usedHint, subject: item.lesson.subject });
     setMarks((m) => [...m, correct]);
+    const fc = correct ? null : meta.faultCode || classifyFaultCode(item.q, meta.latencyMs, meta.usedHint);
+    setFaultLog((f) => [...f, fc]);
   }
+
   function onNext() {
     const nextIndex = index + 1;
     if (nextIndex === run.length) {
@@ -76,11 +97,18 @@ export default function CheckPage() {
         <div className="isl-check-bar" role="progressbar" aria-label="小考進度" aria-valuemin={0} aria-valuemax={run.length} aria-valuenow={index}>
           <span style={{ width: `${(index / run.length) * 100}%` }} />
         </div>
-        <p className="isl-check-count" style={subjectVars(subjectById(item.lesson.subject))}>
-          第 {index + 1} / {run.length} 題 · {subjectById(item.lesson.subject).name}
-        </p>
-        <QuestionCard key={`${item.q.key}-${index}`} question={item.q} testMode onAnswered={onAnswered} onNext={onNext} />
-        <p className="isl-check-note">小考不會馬上公布答案，全部做完再一起看。</p>
+        <div className="te-stage-top">
+          <p className="isl-check-count" style={subjectVars(subjectById(item.lesson.subject))}>
+            第 {index + 1} / {run.length} 題 · {subjectById(item.lesson.subject).name}
+          </p>
+          {overkill && (
+            <span className={`isl-timer ${secondsLeft <= 20 ? "low" : ""}`} role="timer">
+              🔥 Overkill {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}
+            </span>
+          )}
+        </div>
+        <QuestionCard key={`${item.q.key}-${index}`} question={item.q} testMode stageId={stage.id} onAnswered={onAnswered} onNext={onNext} />
+        <p className="isl-check-note">高擬真飛行模擬：作答中途不公布提示，全部做完產出遙測故障碼診斷。</p>
       </div>
     );
   }
@@ -88,7 +116,9 @@ export default function CheckPage() {
   if (run) {
     const correct = marks.filter(Boolean).length;
     const pct = Math.round((correct / run.length) * 100);
-    const wrong = run.filter((_, i) => !marks[i]);
+    const wrong = run
+      .map((item, i) => ({ ...item, faultCode: faultLog[i] || classifyFaultCode(item.q, 7000, false), ok: marks[i] }))
+      .filter((x) => !x.ok);
     const bySubject = {};
     run.forEach((item, i) => {
       const s = (bySubject[item.lesson.subject] ||= { total: 0, correct: 0 });
@@ -108,21 +138,55 @@ export default function CheckPage() {
       t.total++;
       if (marks[i]) t.correct++;
     });
-    const message = pct >= 90 ? "這個範圍你很熟了！" : pct >= 60 ? "基礎不錯，把錯的補起來就更穩了。" : "沒關係，這正是知道要學什麼的好機會。";
+
+    const weakestSub = Object.entries(bySubject).sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)[0];
+    const safetyDelta = pct - (engine.examTargetScore || 80);
+    const message =
+      pct >= 90
+        ? "高遷移驗證通過！安全邊際充足，建議過幾天再做跨日提取。"
+        : pct >= 60
+          ? "已定位核心瓶頸：把下方故障碼項目收進問題筆記本並啟動單點鑽研。"
+          : "極具價值的遙測數據！壞消息最救命——直接回補下列速率決定步驟。";
+
+    function saveAllWrongToBook() {
+      if (bulkSaved) return;
+      for (const { q, lesson, faultCode } of wrong) {
+        const ans = q.type === "mcq" ? q.options[q.answerIndex] : q.options[0];
+        addQuestionCard({
+          prompt: q.question,
+          answer: `${ans}（${q.explanation}）`,
+          subject: subjectById(lesson.subject)?.name || "綜合",
+          lessonId: lesson.id,
+          faultCode,
+        });
+      }
+      setBulkSaved(true);
+    }
+
     return (
       <div className="isl-report">
         <div className="isl-report-top">
-          <Ring value={correct} max={run.length} size={120} stroke={12} color="#0c7c8a" label={`答對 ${correct}／${run.length}`}>
+          <Ring value={correct} max={run.length} size={120} stroke={12} color="var(--sea)" label={`答對 ${correct}／${run.length}`}>
             <b className="isl-report-num">{correct}<small>/{run.length}</small></b>
           </Ring>
           <div>
-            <h1>小考完成！</h1>
+            <h1>實戰遙測完成！</h1>
             <p>{message}</p>
-            <small>這是幫助學習的小檢查，不是正式成績或學力認證。</small>
+            <div className="te-command-meta" style={{ marginTop: 6 }}>
+              <span className={`te-badge ${safetyDelta >= 0 ? "good" : "warn"}`}>
+                安全邊際：{safetyDelta >= 0 ? `+${safetyDelta}%` : `${safetyDelta}%`}（目標 {engine.examTargetScore}%）
+              </span>
+              {weakestSub && weakestSub[1].correct < weakestSub[1].total && (
+                <span className="te-badge warn">
+                  速率決定瓶頸：{subjectById(weakestSub[0])?.name}
+                </span>
+              )}
+            </div>
+            <small>本測驗屬於學習遙測與遷移檢查，不作正式學力認證。</small>
           </div>
         </div>
         <section className="isl-card" aria-labelledby="by-subject">
-          <h2 id="by-subject">各科答對情況</h2>
+          <h2 id="by-subject">各科答對情況（Roger Craig 熱度）</h2>
           <ul className="isl-bars">
             {Object.entries(bySubject).map(([id, s]) => {
               const sub = subjectById(id);
@@ -150,23 +214,38 @@ export default function CheckPage() {
         </section>
         {wrong.length > 0 ? (
           <section className="isl-card" aria-labelledby="fix-title">
-            <h2 id="fix-title">把這些補起來</h2>
+            <div className="isl-card-head">
+              <h2 id="fix-title">📡 遙測故障碼與待補瓶頸</h2>
+              <button type="button" className={`te-mini-btn ${bulkSaved ? "on" : ""}`} onClick={saveAllWrongToBook}>
+                <BookmarkPlus size={14} aria-hidden="true" />
+                {bulkSaved ? "已全部收入問題筆記本" : "全部收入問題筆記本"}
+              </button>
+            </div>
             <ul className="isl-fix">
-              {wrong.map(({ q, lesson }) => (
-                <li key={q.key} style={subjectVars(subjectById(lesson.subject))}>
-                  <b><Rich>{q.question}</Rich></b>
-                  <p>正確答案：<Rich>{q.type === "mcq" ? q.options[q.answerIndex] : q.options[0]}</Rich></p>
-                  <p><Rich>{q.explanation}</Rich></p>
-                  <Link to={`/explore/${lesson.id}`}>學這一課：{lesson.title} <ArrowRight size={15} aria-hidden="true" /></Link>
-                </li>
-              ))}
+              {wrong.map(({ q, lesson, faultCode }) => {
+                const fc = FAULT_CODES[faultCode] || FAULT_CODES["ERR-C"];
+                return (
+                  <li key={q.key} style={subjectVars(subjectById(lesson.subject))}>
+                    <div className="te-fb-telemetry-row">
+                      <span className="te-fault-tag" style={{ background: fc.soft, color: fc.color }}>
+                        <Radio size={13} aria-hidden="true" /> {fc.code} · {fc.short}
+                      </span>
+                    </div>
+                    <b><Rich>{q.question}</Rich></b>
+                    <p>正確答案：<Rich>{q.type === "mcq" ? q.options[q.answerIndex] : q.options[0]}</Rich></p>
+                    <p><Rich>{q.explanation}</Rich></p>
+                    <Link to={`/explore/${lesson.id}`}>前置知識連鎖回補：{lesson.title} <ArrowRight size={15} aria-hidden="true" /></Link>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ) : (
-          <p className="isl-perfect"><CheckCircle2 size={20} aria-hidden="true" /> 全部答對！隔幾天再考一次，看看記不記得。</p>
+          <p className="isl-perfect"><CheckCircle2 size={20} aria-hidden="true" /> 全部答對！隔幾天再做一次跨科交錯模擬，確認真正進入長期記憶。</p>
         )}
         <div className="isl-result-actions">
-          <button type="button" className="isl-btn" onClick={() => setRun(null)}><RotateCcw size={16} aria-hidden="true" /> 再考一次</button>
+          <button type="button" className="isl-btn" onClick={() => setRun(null)}><RotateCcw size={16} aria-hidden="true" /> 再測一次</button>
+          <Link to="/engine/drill" className="isl-btn-soft">🔬 進入瓶頸鑽研實驗室</Link>
           <Link to="/map" className="isl-btn-soft">回學習地圖</Link>
         </div>
       </div>
@@ -176,8 +255,8 @@ export default function CheckPage() {
   const history = [...island.checks].reverse().slice(0, 5);
   return (
     <div className="isl-check-setup">
-      <h1>小考檢查</h1>
-      <p className="isl-lead">學了一段時間，來看看哪裡熟、哪裡要加強。做完有各科分析和要補的課。</p>
+      <h1>小考檢查 · 飛行模擬遙測</h1>
+      <p className="isl-lead">脫離課堂提示的「直接實戰（Directness）」：做完產出各科熱度、題型瓶頸與故障碼分析，直接銜接單點鑽研。</p>
       <div className="isl-card isl-form">
         <h2>年級</h2>
         <div className="isl-map-grades" role="group" aria-label="選擇年級">
@@ -187,9 +266,9 @@ export default function CheckPage() {
             </button>
           ))}
         </div>
-        <h2>範圍</h2>
+        <h2>範圍（建議跨科交錯提升遷移力）</h2>
         <div className="isl-chips" role="group" aria-label="選擇科目">
-          <button type="button" className={subject === "all" ? "on" : ""} aria-pressed={subject === "all"} onClick={() => setSubject("all")}>全部科目</button>
+          <button type="button" className={subject === "all" ? "on" : ""} aria-pressed={subject === "all"} onClick={() => setSubject("all")}>全部科目（交錯）</button>
           {subjects.map((s) => (
             <button type="button" key={s.id} className={subject === s.id ? "on" : ""} style={subjectVars(s)} aria-pressed={subject === s.id} onClick={() => setSubject(s.id)}>
               <SubjectIcon subject={s} size={16} />{s.name}
@@ -210,17 +289,25 @@ export default function CheckPage() {
             </button>
           ))}
         </div>
-        <h2>題數</h2>
+        <h2>題數與實戰強度</h2>
         <div className="isl-chips" role="group" aria-label="選擇題數">
           {LENGTHS.map((n) => (
             <button type="button" key={n} className={length === n ? "on" : ""} aria-pressed={length === n} onClick={() => setLength(n)}>{n} 題</button>
           ))}
+          <button
+            type="button"
+            className={overkill ? "on" : ""}
+            aria-pressed={overkill}
+            onClick={() => setOverkill((v) => !v)}
+          >
+            <ShieldAlert size={15} aria-hidden="true" /> Overkill 限時壓力
+          </button>
         </div>
-        <button type="button" className="isl-btn isl-btn-wide" onClick={start}>開始小考 <ArrowRight size={18} aria-hidden="true" /></button>
+        <button type="button" className="isl-btn isl-btn-wide" onClick={start}>啟動飛行模擬小考 <ArrowRight size={18} aria-hidden="true" /></button>
       </div>
       {history.length > 0 && (
         <section className="isl-card" aria-labelledby="history-title">
-          <h2 id="history-title">最近的小考</h2>
+          <h2 id="history-title">最近的實戰遙測紀錄</h2>
           <ul className="isl-history">
             {history.map((c) => (
               <li key={c.time}>
@@ -231,8 +318,8 @@ export default function CheckPage() {
           </ul>
         </section>
       )}
-      {streakOf(island) === 0 && !history.length && <p className="isl-check-note">還沒學過也可以考，答錯的題目會變成你的學習清單。</p>}
-      {Object.keys(progress.records).length > 0 && <p className="isl-check-note">小考作答也會記入你的複習排程。</p>}
+      {streakOf(island) === 0 && !history.length && <p className="isl-check-note">還沒學過也能直接考（前向測試）：答錯的題目會自動幫你定位起點與瓶頸。</p>}
+      {Object.keys(progress.records).length > 0 && <p className="isl-check-note">小考作答會自動同步至 SRS 抗遺忘排程與瓶頸遙測中心。</p>}
     </div>
   );
 }

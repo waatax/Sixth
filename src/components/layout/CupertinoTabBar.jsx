@@ -33,6 +33,7 @@ const CupertinoTabBar = () => {
   ];
 
   const moreItems = [
+    { path: '/engine', label: '⚡ 三引擎核心實驗室', icon: Zap, color: '#0c7c8a', desc: '六大模組、五階段適配與AI Prompt' },
     { path: '/top-standard', label: '🏆 統測頂標全版本專區', icon: Award, color: '#d97706', desc: '五標雷達、康軒南一翰林何嘉仁對照' },
     { path: '#quick-quiz', label: '⚡ 快速段考測驗選單', icon: Zap, color: '#2563eb', desc: '上下學期×科目×期中期末快速組卷', isQuickQuiz: true },
     { path: '/practice', label: '🎯 小六段考練習室', icon: CheckCircle2, color: '#0c7c8a', desc: '分科期中期末智慧抽題與兩段提示' },

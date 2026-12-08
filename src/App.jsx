@@ -30,7 +30,7 @@ class SafeArea extends Component {
 }
 const Island = () => (
   <SafeArea>
-    <Suspense fallback={<Loading text="正在划船到學習島…" />}>
+    <Suspense fallback={<Loading text="正在啟動三引擎學習島…" />}>
       <IslandApp />
     </Suspense>
   </SafeArea>
@@ -39,7 +39,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Island />} />
-      {["island", "map", "explore", "explore/:lessonId", "games", "games/:gameId", "check", "me", "guide"].map((path) => (
+      {["island", "map", "explore", "explore/:lessonId", "engine", "engine/:moduleId", "games", "games/:gameId", "check", "me", "guide"].map((path) => (
         <Route key={path} path={path} element={<Island />} />
       ))}
       <Route

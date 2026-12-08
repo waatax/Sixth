@@ -89,6 +89,7 @@ const Header = () => {
 
   // Secondary prep & tools links
   const prepToolLinks = [
+    { path: '/engine', label: '⚡ 三引擎學習實驗室 (六大模組)', icon: Zap, color: '#0c7c8a', desc: '第一性減法、心流並行、費曼白板與AI Prompt' },
     { path: '/top-standard', label: '統測頂標全版本專區', icon: Award, color: '#d97706', desc: '五標雷達、康軒南一翰林何嘉仁對照' },
     { path: '/practice', label: '小六段考練習室', icon: CheckCircle2, color: '#0c7c8a', desc: '分科期中期末智慧抽題與提示' },
     { path: '/island', label: '小小學習島 (1-6年級)', icon: Sparkles, color: '#0284c7', desc: '國小全學年 297 座微課程島嶼' },

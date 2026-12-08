@@ -1,30 +1,42 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Link, NavLink, useLocation, useParams, useSearchParams } from "react-router-dom";
-import { Compass, Flame, Gamepad2, Home, NotebookPen, Sparkles, Sprout, UserRound, Volume2, VolumeX } from "lucide-react";
+import { Compass, Cpu, Flame, Gamepad2, Home, NotebookPen, Sparkles, Sprout, UserRound, Volume2, VolumeX } from "lucide-react";
 import { levelOf, streakOf, STICKERS, LEVELS } from "../../utils/islandGame.js";
 import { IslandProvider, useIsland } from "./IslandContext.jsx";
 import HomePage from "./HomePage.jsx";
 import MapPage from "./MapPage.jsx";
 import LessonPage from "./LessonPage.jsx";
 import "./island.css";
+import "./threeEngine.css";
 
+const ThreeEnginePage = lazy(() => import("./ThreeEnginePage.jsx"));
 const GamesPage = lazy(() => import("./GamesPage.jsx"));
 const CheckPage = lazy(() => import("./CheckPage.jsx"));
 const MePage = lazy(() => import("./MePage.jsx"));
 const GuidePage = lazy(() => import("./GuidePage.jsx"));
 
-const tabs = [
+const railTabs = [
+  { to: "/", label: "今天", Icon: Home, end: true },
+  { to: "/map", label: "減法地圖", Icon: Compass },
+  { to: "/engine", label: "三引擎室", Icon: Cpu },
+  { to: "/games", label: "程序遊戲", Icon: Gamepad2 },
+  { to: "/check", label: "實戰遙測", Icon: NotebookPen },
+  { to: "/me", label: "成長手札", Icon: UserRound },
+];
+
+const mobileTabs = [
   { to: "/", label: "今天", Icon: Home, end: true },
   { to: "/map", label: "地圖", Icon: Compass },
-  { to: "/games", label: "遊戲", Icon: Gamepad2 },
-  { to: "/check", label: "小考", Icon: NotebookPen },
+  { to: "/engine", label: "三引擎", Icon: Cpu },
+  { to: "/check", label: "實戰", Icon: NotebookPen },
   { to: "/me", label: "我的", Icon: UserRound },
 ];
 
 function TopBar() {
-  const { island, setPref } = useIsland();
+  const { island, stage, journey, setPref } = useIsland();
   const level = levelOf(island.xp);
   const streak = streakOf(island);
+  const isImplicit = stage.id === "senior" || stage.id === "university" || stage.id === "certification";
   return (
     <header className="isl-top">
       <Link to="/" className="isl-brand" aria-label="小小學習島首頁">
@@ -37,9 +49,13 @@ function TopBar() {
           {streak}
           <span className="sr-only">天連續學習</span>
         </span>
-        <Link to="/me" className="isl-pill isl-pill-xp" title={`${level.name}，共 ${island.xp} 點經驗`}>
+        <Link
+          to={isImplicit ? "/engine" : "/me"}
+          className="isl-pill isl-pill-xp"
+          title={isImplicit ? `${stage.fullName} · ${journey.current.name}` : `${level.name}，共 ${island.xp} 點經驗`}
+        >
           <Sparkles size={15} aria-hidden="true" />
-          Lv.{level.level}
+          {isImplicit ? stage.label : `Lv.${level.level}`}
         </Link>
         <button type="button" className="isl-icon-btn" aria-pressed={island.sound} aria-label={island.sound ? "關閉音效" : "開啟音效"} onClick={() => setPref("sound", !island.sound)}>
           {island.sound ? <Volume2 size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}
@@ -89,6 +105,7 @@ function Screen() {
   const parts = pathname.split("/").filter(Boolean);
   if (parts[0] === "explore" && params.lessonId) return <LessonPage key={params.lessonId} lessonId={params.lessonId} />;
   if (parts[0] === "map" || parts[0] === "explore") return <MapPage />;
+  if (parts[0] === "engine") return <ThreeEnginePage moduleId={params.moduleId} />;
   if (parts[0] === "games") return <GamesPage gameId={params.gameId} />;
   if (parts[0] === "check") return <CheckPage />;
   if (parts[0] === "me") return <MePage />;
@@ -97,11 +114,20 @@ function Screen() {
 }
 
 function Shell() {
-  const { island, saveFailed } = useIsland();
+  const { island, stage, saveFailed } = useIsland();
   const { pathname } = useLocation();
   const inLesson = pathname.startsWith("/explore/");
+  const stageVars = {
+    "--sea": stage.accent,
+    "--sea-dark": stage.accentDark,
+    "--sea-soft": stage.accentSoft,
+    "--bg": stage.bg,
+  };
   return (
-    <div className={`isl ${island.large ? "isl-large" : ""} ${inLesson ? "isl-in-lesson" : ""}`}>
+    <div
+      className={`isl isl-stage-${stage.id} isl-gamify-${stage.gamificationCode} ${island.large ? "isl-large" : ""} ${inLesson ? "isl-in-lesson" : ""}`}
+      style={stageVars}
+    >
       <a className="isl-skip" href="#isl-main" onClick={(e) => { e.preventDefault(); document.getElementById("isl-main")?.focus(); }}>
         跳到主要內容
       </a>
@@ -110,9 +136,9 @@ function Shell() {
           <span className="isl-logo"><Sprout size={22} aria-hidden="true" /></span>
           <b>小小<br />學習島</b>
         </Link>
-        {tabs.map(({ to, label, Icon, end }) => (
+        {railTabs.map(({ to, label, Icon, end }) => (
           <NavLink key={to} to={to} end={end} className="isl-rail-link">
-            <Icon size={24} aria-hidden="true" />
+            <Icon size={22} aria-hidden="true" />
             <span>{label}</span>
           </NavLink>
         ))}
@@ -126,14 +152,15 @@ function Shell() {
           </Suspense>
         </main>
         <footer className="isl-foot">
-          <span>免登入、無廣告 · 紀錄只留在這個瀏覽器</span>
-          <Link to="/guide">給家長與老師</Link>
+          <span>三引擎跨階段學習系統 · 免登入無廣告 · 紀錄僅存本機</span>
+          <Link to="/engine/prompts">AI Prompt 中樞</Link>
+          <Link to="/guide">架構藍圖與給家長／老師</Link>
         </footer>
       </div>
       <nav className="isl-tabs" aria-label="快速導覽">
-        {tabs.map(({ to, label, Icon, end }) => (
+        {mobileTabs.map(({ to, label, Icon, end }) => (
           <NavLink key={to} to={to} end={end} className="isl-tab">
-            <Icon size={22} aria-hidden="true" />
+            <Icon size={21} aria-hidden="true" />
             <span>{label}</span>
           </NavLink>
         ))}

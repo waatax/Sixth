@@ -73,7 +73,7 @@ try {
         localStorage.setItem("sixth-island-v1", JSON.stringify({ ...data, large }));
       }, large);
       await page.reload({ waitUntil: "domcontentloaded" });
-      for (const [path, selector] of [["/", ".isl-home"], ["/map", ".isl-map"], ["/games", ".isl-games"], ["/check", ".isl-check-setup"], ["/me", ".isl-me"], ["/guide", ".isl-guide"]]) {
+      for (const [path, selector] of [["/", ".isl-home"], ["/map", ".isl-map"], ["/engine", ".te-page"], ["/engine/sprint", ".te-page"], ["/engine/drill", ".te-page"], ["/engine/telemetry", ".te-page"], ["/engine/feynman", ".te-page"], ["/engine/prompts", ".te-page"], ["/games", ".isl-games"], ["/check", ".isl-check-setup"], ["/me", ".isl-me"], ["/guide", ".isl-guide"]]) {
         await visit(path);
         await page.locator(selector).waitFor();
         if (path === "/guide") await page.locator("details").evaluateAll((items) => items.forEach((item) => { item.open = true; }));

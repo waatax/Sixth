@@ -2,12 +2,36 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { gardenLessons } from "../../data/elementaryGarden.js";
 import { lessonState, readGarden, recordGardenAnswer, saveGarden } from "../../utils/gardenEngine.js";
 import { addActivity, answerXp, checkStickers, levelOf, readIsland, saveIsland } from "../../utils/islandGame.js";
+import {
+  addAbExperiment,
+  addParallelTask,
+  addProjectMilestone,
+  addQuestionBookItem,
+  classifyFaultCode,
+  computeJourneyPhase,
+  computeOctalysisProfile,
+  diagnoseTelemetry,
+  logTelemetryEvent,
+  readEngine,
+  recordSprint,
+  removeParallelTask,
+  removeQuestionBookItem,
+  reviewQuestionBookItem,
+  saveEngine,
+  saveFeynmanEntry,
+  stageById,
+  toggleEmphasizeItem,
+  toggleParallelTask,
+  toggleProjectMilestone,
+  togglePruneItem,
+} from "../../utils/threeEngine.js";
 import { playSound } from "../../utils/soundEffects.js";
 
 const IslandContext = createContext(null);
 export const useIsland = () => useContext(IslandContext);
 
 const GAME_XP_DAILY_CAP = 80;
+const LESSON_SUBJECT_MAP = new Map(gardenLessons.map((l) => [l.id, l.subject]));
 
 function statsOf(progress) {
   let complete = 0;
@@ -27,37 +51,63 @@ function statsOf(progress) {
 export function IslandProvider({ children }) {
   const [progress, setProgress] = useState(readGarden);
   const [island, setIsland] = useState(readIsland);
+  const [engine, setEngine] = useState(readEngine);
   const [toasts, setToasts] = useState([]);
   const [saveFailed, setSaveFailed] = useState(false);
-  const refs = useRef({ progress, island });
-  refs.current = { progress, island };
+  const refs = useRef({ progress, island, engine });
+  refs.current = { progress, island, engine };
 
   const stats = useMemo(() => statsOf(progress), [progress]);
+  const stage = useMemo(() => stageById(engine.stage), [engine.stage]);
+  const octalysis = useMemo(() => computeOctalysisProfile(engine, island, stats), [engine, island, stats]);
+  const journey = useMemo(() => computeJourneyPhase(engine, island, stats), [engine, island, stats]);
+  const telemetry = useMemo(() => diagnoseTelemetry(progress, engine, gardenLessons), [progress, engine]);
 
-  const commit = useCallback((nextProgress, nextIsland) => {
+  const commit = useCallback((nextProgress, nextIsland, nextEngine = refs.current.engine) => {
     const before = levelOf(refs.current.island.xp).level;
     const { island: withStickers, earned } = checkStickers(nextIsland, statsOf(nextProgress));
-    refs.current = { progress: nextProgress, island: withStickers };
+    refs.current = { progress: nextProgress, island: withStickers, engine: nextEngine };
     setProgress(nextProgress);
     setIsland(withStickers);
-    setSaveFailed(!(saveGarden(nextProgress) && saveIsland(withStickers)));
+    setEngine(nextEngine);
+    const saved = saveGarden(nextProgress) && saveIsland(withStickers) && saveEngine(nextEngine);
+    setSaveFailed(!saved);
     const after = levelOf(withStickers.xp);
     const fresh = earned.map((id) => ({ kind: "sticker", id, key: `${id}-${Date.now()}` }));
     if (after.level > before) fresh.push({ kind: "level", id: after.level, key: `level-${after.level}` });
     if (fresh.length) setToasts((t) => [...t, ...fresh].slice(-3));
   }, []);
 
+  const updateEngine = useCallback(
+    (updater) => {
+      const { progress: p, island: i, engine: e } = refs.current;
+      const nextEngine = typeof updater === "function" ? updater(e) : { ...e, ...updater };
+      commit(p, i, nextEngine);
+    },
+    [commit],
+  );
+
   const answer = useCallback(
-    (question, correct, { silent } = {}) => {
-      const { progress: p, island: i } = refs.current;
+    (question, correct, { silent, latencyMs = 6500, usedHint = false, subject } = {}) => {
+      const { progress: p, island: i, engine: e } = refs.current;
       const old = p.records[question.key];
       const isReview = Boolean(old) && Date.now() >= old.due;
-      // Repeating before the review date is fine practice but earns only a token reward.
+      // Repeating before the review date is fine practice but earns only a token reward (Guardrail #1: No hollow PBL).
       const xp = old && !isReview ? (correct ? 2 : 1) : answerXp(correct, isReview);
-      const next = recordGardenAnswer(p, question, correct);
-      commit(next, addActivity(i, { xp, answers: 1, correct: correct ? 1 : 0 }));
+      const nextProgress = recordGardenAnswer(p, question, correct);
+      const faultCode = correct ? null : classifyFaultCode(question, latencyMs, usedHint);
+      const nextEngine = logTelemetryEvent(e, {
+        lessonId: question.unitId || "",
+        subject: subject || LESSON_SUBJECT_MAP.get(question.unitId) || "math",
+        qType: question.tf ? "tf" : question.type || "mcq",
+        correct,
+        latencyMs,
+        usedHint,
+        faultCode,
+      });
+      commit(nextProgress, addActivity(i, { xp, answers: 1, correct: correct ? 1 : 0 }), nextEngine);
       if (!silent && i.sound) playSound(correct ? "correct" : "wrong");
-      return { xp, isReview };
+      return { xp, isReview, faultCode };
     },
     [commit],
   );
@@ -108,6 +158,45 @@ export function IslandProvider({ children }) {
     [commit],
   );
 
+  const setStage = useCallback(
+    (stageId) => {
+      const { progress: p, island: i, engine: e } = refs.current;
+      const nextStage = stageById(stageId).id;
+      const nextIsland = nextStage !== "elementary" && i.grade === 0 ? { ...i, grade: 6 } : i;
+      commit(p, nextIsland, { ...e, stage: nextStage });
+    },
+    [commit],
+  );
+
+  const setBartle = useCallback((bartleId) => updateEngine((e) => ({ ...e, bartle: bartleId })), [updateEngine]);
+  const togglePrune = useCallback((itemId) => updateEngine((e) => togglePruneItem(e, itemId)), [updateEngine]);
+  const toggleEmphasize = useCallback((itemId) => updateEngine((e) => toggleEmphasizeItem(e, itemId)), [updateEngine]);
+  const addQuestionCard = useCallback((item) => updateEngine((e) => addQuestionBookItem(e, item)), [updateEngine]);
+  const reviewQuestionCard = useCallback((id, recalled) => updateEngine((e) => reviewQuestionBookItem(e, id, recalled)), [updateEngine]);
+  const removeQuestionCard = useCallback((id) => updateEngine((e) => removeQuestionBookItem(e, id)), [updateEngine]);
+  const completeSprint = useCallback(
+    (sprint) => {
+      const { progress: p, island: i, engine: e } = refs.current;
+      commit(p, addActivity(i, { xp: 8 }), recordSprint(e, sprint));
+    },
+    [commit],
+  );
+  const saveFeynman = useCallback(
+    (entry) => {
+      const { progress: p, island: i, engine: e } = refs.current;
+      // High-value White Hat reward tied strictly to real Feynman intuition mastery (CD3)
+      const bonusXp = entry.score >= 75 ? 12 : 5;
+      commit(p, addActivity(i, { xp: bonusXp }), saveFeynmanEntry(e, entry));
+    },
+    [commit],
+  );
+  const addExperiment = useCallback((exp) => updateEngine((e) => addAbExperiment(e, exp)), [updateEngine]);
+  const addTask = useCallback((task) => updateEngine((e) => addParallelTask(e, task)), [updateEngine]);
+  const toggleTask = useCallback((id) => updateEngine((e) => toggleParallelTask(e, id)), [updateEngine]);
+  const removeTask = useCallback((id) => updateEngine((e) => removeParallelTask(e, id)), [updateEngine]);
+  const addMilestone = useCallback((title) => updateEngine((e) => addProjectMilestone(e, title)), [updateEngine]);
+  const toggleMilestone = useCallback((id) => updateEngine((e) => toggleProjectMilestone(e, id)), [updateEngine]);
+
   const toggleLike = useCallback(
     (lessonId) => {
       const { progress: p, island: i } = refs.current;
@@ -132,14 +221,85 @@ export function IslandProvider({ children }) {
     const sync = () => {
       setProgress(readGarden());
       setIsland(readIsland());
+      setEngine(readEngine());
     };
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, []);
 
   const value = useMemo(
-    () => ({ progress, island, stats, toasts, saveFailed, answer, markRead, finishLesson, gameDone, checkDone, setPref, toggleLike, dismissToast }),
-    [progress, island, stats, toasts, saveFailed, answer, markRead, finishLesson, gameDone, checkDone, setPref, toggleLike, dismissToast],
+    () => ({
+      progress,
+      island,
+      engine,
+      stage,
+      octalysis,
+      journey,
+      telemetry,
+      stats,
+      toasts,
+      saveFailed,
+      answer,
+      markRead,
+      finishLesson,
+      gameDone,
+      checkDone,
+      setPref,
+      setStage,
+      setBartle,
+      updateEngine,
+      togglePrune,
+      toggleEmphasize,
+      addQuestionCard,
+      reviewQuestionCard,
+      removeQuestionCard,
+      completeSprint,
+      saveFeynman,
+      addExperiment,
+      addTask,
+      toggleTask,
+      removeTask,
+      addMilestone,
+      toggleMilestone,
+      toggleLike,
+      dismissToast,
+    }),
+    [
+      progress,
+      island,
+      engine,
+      stage,
+      octalysis,
+      journey,
+      telemetry,
+      stats,
+      toasts,
+      saveFailed,
+      answer,
+      markRead,
+      finishLesson,
+      gameDone,
+      checkDone,
+      setPref,
+      setStage,
+      setBartle,
+      updateEngine,
+      togglePrune,
+      toggleEmphasize,
+      addQuestionCard,
+      reviewQuestionCard,
+      removeQuestionCard,
+      completeSprint,
+      saveFeynman,
+      addExperiment,
+      addTask,
+      toggleTask,
+      removeTask,
+      addMilestone,
+      toggleMilestone,
+      toggleLike,
+      dismissToast,
+    ],
   );
   return <IslandContext.Provider value={value}>{children}</IslandContext.Provider>;
 }

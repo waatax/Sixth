@@ -514,10 +514,12 @@ export default function GamesPage({ gameId }) {
   return (
     <div className="isl-games">
       <div className="isl-section-head">
-        <h1>遊戲島</h1>
-        <button type="button" className="isl-btn-soft" onClick={surpriseGame}>🎲 隨機驚喜挑戰</button>
+        <h1>遊戲島 · 程序化反射特訓</h1>
+        <button type="button" className="isl-btn-soft" onClick={surpriseGame}>🎲 隨機驚喜</button>
       </div>
-      <p className="isl-lead">用玩的把觀念練熟。遊戲經驗每天有上限，別忘了也要學新課喔！</p>
+      <p className="isl-lead">
+        將學過的核心概念練成「不假思索的反射直覺（Proceduralization）」。為防範過度辯證效應與局部優化，每日遊戲進展設有上限，練完請回到直接實戰驗證遷移。
+      </p>
       <ul className="isl-game-list">
         {catalog.map((g) => (
           <li key={g.id}>
@@ -525,12 +527,21 @@ export default function GamesPage({ gameId }) {
               <span className="isl-game-emoji" aria-hidden="true">{g.emoji}</span>
               <b>{g.name}</b>
               <small>{g.desc}</small>
-              <em>{g.tag}{island.best[g.id] ? " · 玩過" : ""}</em>
+              <em>{g.tag}{island.best[g.id] ? " · 已啟用" : ""}</em>
               {island.best[g.id] > 0 && <Check className="isl-game-done" size={18} aria-hidden="true" />}
             </Link>
           </li>
         ))}
       </ul>
+      <div className="te-map-prune-bar" style={{ marginTop: 12 }}>
+        <div className="te-stage-top">
+          <b style={{ fontSize: ".9em" }}>🛡️ 防錯紅線 #3：遊戲必須服務真實遷移</b>
+          <Link to="/engine/drill" className="te-mini-btn">前往瓶頸鑽研室</Link>
+        </div>
+        <small style={{ color: "var(--muted)" }}>
+          火箭速算→程序自動化；翻牌配對→事實提取；分類島→概念邊界；順序列車→步驟推導；島主挑戰→實戰提取（Hard Fun）。
+        </small>
+      </div>
     </div>
   );
 }

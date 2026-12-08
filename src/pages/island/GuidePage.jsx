@@ -3,13 +3,14 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { curriculumSources, gardenLessons, gardenSubjects, subjectsForGrade } from "../../data/elementaryGarden.js";
 import { mathOfficial } from "../../data/garden/mathOfficial.js";
+import { ARCHITECTURAL_GUARDRAILS, EDUCATION_STAGES, ENGINE_PILLARS, SIX_MODULES } from "../../data/threeEngineData.js";
 import { gradeNames } from "./parts.jsx";
 
 const questionCount = gardenLessons.reduce((n, l) => n + l.questions.length, 0);
 
 export default function GuidePage() {
   useEffect(() => {
-    document.title = "給家長與老師｜小小學習島";
+    document.title = "三引擎架構藍圖與給家長／老師｜小小學習島";
   }, []);
   const byCode = useMemo(() => {
     const map = {};
@@ -19,20 +20,123 @@ export default function GuidePage() {
   const mathRows = Object.values(mathOfficial).flat();
   const mathCovered = mathRows.filter(([code]) => byCode[code]).length;
   const scienceCodes = [...new Set(gardenLessons.filter((l) => l.subject === "science").flatMap((l) => l.codes))];
+
   return (
     <div className="isl-guide">
-      <h1>給家長與老師</h1>
-      <p className="isl-lead">這裡說明本站實際涵蓋什麼、怎麼對應不同版本的課本，以及還沒做到的地方。</p>
+      <h1>三引擎學習架構與給家長／老師指南</h1>
+      <p className="isl-lead">
+        本站徹底脫離「看影片＋貼點數徽章」的功能堆砌，融合《Ultralearning 超速學習》、《馬斯克原理》第一性工程減法，以及周郁凱《遊戲化實戰全書》八角框架，支援國小至資格考五大階段。
+      </p>
+
+      {/* Three-Engine Philosophy */}
+      <section className="isl-card">
+        <h2>三大底層驅動引擎</h2>
+        <div className="te-3col">
+          {ENGINE_PILLARS.map((p) => (
+            <div key={p.id}>
+              <b>{p.emoji} {p.name}（{p.source}）</b>
+              <p>{p.solves}</p>
+            </div>
+          ))}
+        </div>
+        <div className="isl-table-wrap">
+          <table className="isl-table">
+            <caption className="sr-only">傳統學習網站與三引擎融合架構對比</caption>
+            <thead>
+              <tr>
+                <th scope="col">診斷維度</th>
+                <th scope="col">傳統功能取向網站</th>
+                <th scope="col">三引擎融合架構（本站）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">知識組織</th>
+                <td>類比推理，照搬課綱章節線性堆疊</td>
+                <td>第一性原理＋三欄拆解＋五步減法降噪</td>
+              </tr>
+              <tr>
+                <th scope="row">練習遷移</th>
+                <td>被動看影片劃重點，導致遷移失敗</td>
+                <td>直接實戰（Directness）× 五大瓶頸鑽研（Drill）</td>
+              </tr>
+              <tr>
+                <th scope="row">動機留存</th>
+                <td>表淺 PBL 點數引發過度辯證或焦慮</td>
+                <td>八角框架四階段動態調度（白帽→黑帽促動→白帽回歸）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Five Education Stages Adaptation Matrix */}
+      <section className="isl-card">
+        <h2>五大教育階段差異化適配規格</h2>
+        <div className="isl-table-wrap">
+          <table className="isl-table">
+            <caption className="sr-only">五大教育階段適配對照表</caption>
+            <thead>
+              <tr>
+                <th scope="col">教育階段</th>
+                <th scope="col">遊戲化形式與白黑帽</th>
+                <th scope="col">後設與減法策略</th>
+                <th scope="col">實戰與容錯設計</th>
+              </tr>
+            </thead>
+            <tbody>
+              {EDUCATION_STAGES.map((s) => (
+                <tr key={s.id}>
+                  <th scope="row">{s.emoji} {s.label}</th>
+                  <td>{s.gamificationMode}（白帽 {s.hatBalance.white}%）</td>
+                  <td>{s.pruningStrategy}</td>
+                  <td>{s.practiceStrategy}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="te-btn-row" style={{ justifyContent: "flex-start" }}>
+          <Link to="/engine" className="te-mini-btn on">體驗六大核心引擎模組</Link>
+          <Link to="/engine/prompts" className="te-mini-btn">查看 AI System Prompt 工程中樞</Link>
+        </div>
+      </section>
+
+      {/* Six Modules Overview */}
+      <section className="isl-card">
+        <h2>六大核心功能模組</h2>
+        <ul className="isl-guide-list">
+          {SIX_MODULES.map((m) => (
+            <li key={m.id}>
+              <b><Link to={`/engine/${m.id}`}>{m.num} {m.name}</Link>：</b>{m.summary}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Four Non-Negotiable Architectural Guardrails */}
+      <section className="isl-card">
+        <h2>四大不可妥協的系統防錯紅線</h2>
+        <div className="te-guard-list">
+          {ARCHITECTURAL_GUARDRAILS.map((g) => (
+            <div key={g.id} className="te-guard-item">
+              <b>🛡️ {g.num}：{g.title}</b>
+              <p>{g.rule}</p>
+              <small>✓ 本站落實：{g.enforcement}</small>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="isl-card">
         <h2>怎麼對應康軒、南一、翰林等版本？</h2>
         <p>
-          國小各審定版本教科書都依同一份 108 課綱編寫，只是單元順序與名稱不同。本站用<b>課綱學習內容</b>與<b>觀念</b>當骨架，而不複製任何出版社的課文、插圖或習作。
+          國小各審定版本教科書都依同一份 108 課綱編寫，只是單元順序與名稱不同。本站用<b>課綱學習內容</b>與<b>底層公理觀念</b>當骨架，而不複製任何出版社的課文、插圖或習作。
         </p>
         <ol className="isl-guide-steps">
           <li><b>看課本單元名稱或裡面的觀念</b>，例如「分數的加減」。</li>
-          <li><b>到<Link to="/map">學習地圖</Link>搜尋</b>，輸入觀念或課綱代碼（例如 N-4-5）。</li>
-          <li><b>學完微課做挑戰</b>，再回到課本與學校作業。</li>
+          <li><b>到<Link to="/map">學習地圖</Link>搜尋</b>，輸入觀念或課綱代碼（例如 N-4-5），並可用三欄分類與減法模式聚焦核心。</li>
+          <li><b>學完微課做直接實戰與費曼驗收</b>，再回到課本與學校作業驗證遷移。</li>
         </ol>
         <p className="isl-note">
           本站<b>尚未逐冊核對各版本的課名、頁碼與進度</b>，年級安排只是建議起點；每學年審定與學校選用版本會不同，請以學校課本與下方官方查詢為準。
@@ -40,7 +144,7 @@ export default function GuidePage() {
       </section>
 
       <section className="isl-card">
-        <h2>目前涵蓋範圍（共 {gardenLessons.length} 課、{questionCount} 題）</h2>
+        <h2>國小 108 課綱目前涵蓋範圍（共 {gardenLessons.length} 課、{questionCount} 題）</h2>
         <div className="isl-table-wrap">
           <table className="isl-table">
             <caption className="sr-only">各年級各科微課數量</caption>
@@ -69,8 +173,8 @@ export default function GuidePage() {
           <li><b>數學：</b>領綱國小 {mathRows.length} 條學習內容，{mathCovered} 條都有對應微課（部分條目在領綱中重複編碼）。</li>
           <li><b>自然：</b>{scienceCodes.length} 條學習內容有對應微課，是代表性主題，<b>不是全部條目</b>。</li>
           <li><b>國語、英語、社會、藝術、健體、綜合、生活：</b>依學習階段挑選的代表性主題，<b>未逐條對應課綱，也不是完整課程</b>。</li>
-          <li><b>尚未涵蓋：</b>本土語文、新住民語文、科技與校訂課程；口說、創作、動作與合作需要實作評量。</li>
-          <li><b>小六深入教材：</b>另有<Link to="/practice">八科 64 單元與題庫</Link>、<Link to="/exam-notes">段考講義</Link>；這批舊內容尚未全部重新編審。</li>
+          <li><b>國中／高中／大學／資格考：</b>提供第一性原理核心公理裁剪包、全六大引擎互動工具與專屬 AI Prompt 產生器。</li>
+          <li><b>小六深入教材：</b>另有<Link to="/top-standard">統測頂標專區</Link>、<Link to="/practice">八科 64 單元練習室</Link>、<Link to="/exam-notes">段考講義 PDF</Link>。</li>
         </ul>
       </section>
 
@@ -94,21 +198,7 @@ export default function GuidePage() {
       </section>
 
       <section className="isl-card">
-        <h2>學習與遊戲設計</h2>
-        <ul className="isl-guide-list">
-          <li><b>看圖 → 回想 → 應用：</b>每課先用圖解與例子建立理解，再用題目提取記憶。</li>
-          <li><b>三階段漸進題型：</b>每課依序提供「觀念理解」、「生活應用」與「進階挑戰」（包含配對、排序、填數字與是非），並提供生活奇妙發現與題型破題祕笈。</li>
-          <li><b>喜愛收藏與激勵：</b>孩子可點擊愛心收藏喜歡的課程主題，累計經驗值解鎖專屬貼紙與小島景觀。</li>
-          <li><b>間隔複習：</b>依作答安排 1、3、7、14 天回顧；提前重做不會增加跨日熟練，也只給少量經驗。</li>
-          <li><b>不懲罰錯誤：</b>答錯也有經驗，沒有公開排名；連續天數允許休息一天，避免孩子為了不斷火而焦慮。</li>
-          <li><b>控制遊玩時間：</b>遊戲經驗每天有上限，引導孩子回到學習。</li>
-          <li><b>隱私：</b>免登入、無廣告，不蒐集學生資料，紀錄只留在這個瀏覽器，可下載 CSV。</li>
-        </ul>
-        <p className="isl-note">本站尚未進行學習成效研究或學生實測，也未經專家委員會審查。內容由 AI 協助撰寫，雖經自動與人工檢查，仍可能有錯，發現問題歡迎回報。小考不是正式學力評量。</p>
-      </section>
-
-      <section className="isl-card">
-        <h2>官方資料</h2>
+        <h2>官方資料與隱私聲明</h2>
         <ul className="isl-sources">
           {curriculumSources.map((s) => (
             <li key={s.url}>
@@ -121,7 +211,10 @@ export default function GuidePage() {
             <span>更多學習重點與數位資源</span>
           </li>
         </ul>
-        <small className="isl-set-note">課綱條目查核日：2026-11-03。</small>
+        <p className="isl-note">
+          免登入、無廣告，不蒐集學生個資，紀錄只留在這個瀏覽器，可隨時匯出 CSV。本站內容不作正式學力認證。
+        </p>
+        <small className="isl-set-note">課綱條目查核日：2026-11-03 · 三引擎架構升級版 v4.0。</small>
       </section>
 
       <Link to="/" className="isl-btn">回學習島 <ArrowRight size={18} aria-hidden="true" /></Link>

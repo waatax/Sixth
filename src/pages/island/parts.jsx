@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  BookOpen, Calculator, Check, Compass, FlaskConical, Globe2, HeartPulse, Languages,
-  Lightbulb, Palette, RotateCcw, Sprout, Volume2, X,
+  BookOpen, BookmarkPlus, Calculator, Check, Compass, FlaskConical, Globe2, HeartPulse, Languages,
+  Lightbulb, Palette, Radio, RotateCcw, Sprout, Volume2, X,
 } from "lucide-react";
 import { gardenSubjects } from "../../data/elementaryGarden.js";
 import { isCorrect } from "../../data/garden/build.js";
+import { FAULT_CODES } from "../../data/threeEngineData.js";
 import { shuffled } from "../../utils/islandGame.js";
+import { classifyFaultCode } from "../../utils/threeEngine.js";
 import { speechEngine } from "../../utils/speechHelper.js";
 
 const icons = { Calculator, BookOpen, Sprout, FlaskConical, Globe2, Languages, Palette, HeartPulse, Compass };
@@ -256,15 +258,31 @@ function PairInput({ pairs, onDone, disabled }) {
 }
 
 // One component grades every question type, so lessons, checks and boss fights agree.
-export function QuestionCard({ question: q, testMode = false, onAnswered, onNext, nextLabel = "下一題", onBack, showHint = true, autoFocus = true }) {
+// Enhanced with Three-Engine response-latency telemetry, fault-code diagnosis, and Question-Book capture.
+export function QuestionCard({
+  question: q,
+  testMode = false,
+  onAnswered,
+  onNext,
+  nextLabel = "下一題",
+  onBack,
+  showHint = true,
+  autoFocus = true,
+  stageId = "elementary",
+  axiomHint = "",
+  onSaveQuestionBook,
+}) {
   const [picked, setPicked] = useState(null);
   const [text, setText] = useState("");
   const [sequence, setSequence] = useState([]);
   const [result, setResult] = useState(null);
   const [hint, setHint] = useState(false);
+  const [savedToBook, setSavedToBook] = useState(false);
   const heading = useRef(null);
+  const startedAt = useRef(Date.now());
   const items = useMemo(() => (q.type === "ord" ? shuffled(q.items) : []), [q]);
   useEffect(() => {
+    startedAt.current = Date.now();
     if (autoFocus) heading.current?.focus();
   }, [q, autoFocus]);
 
@@ -276,9 +294,26 @@ export function QuestionCard({ question: q, testMode = false, onAnswered, onNext
     if (q.type !== "pair" && !ready) return;
     const response = q.type === "mcq" ? picked : q.type === "num" ? text : q.type === "ord" ? sequence : pairOk;
     const correct = isCorrect(q, response);
-    setResult({ correct });
-    onAnswered?.(correct);
+    const latencyMs = Math.max(500, Date.now() - startedAt.current);
+    const faultCode = correct ? null : classifyFaultCode(q, latencyMs, hint);
+    setResult({ correct, latencyMs, faultCode });
+    onAnswered?.(correct, { latencyMs, usedHint: hint, faultCode });
     if (testMode) onNext?.();
+  }
+
+  const faultInfo = result?.faultCode ? FAULT_CODES[result.faultCode] : null;
+  const isTelemetryTone = stageId === "senior" || stageId === "university" || stageId === "certification";
+  const rightAnswerText = q.type === "mcq" ? q.options[q.answerIndex] : q.options[0];
+
+  function handleSaveQuestionBook() {
+    if (!onSaveQuestionBook || savedToBook) return;
+    onSaveQuestionBook({
+      prompt: q.question,
+      answer: `${rightAnswerText}（${q.explanation}）`,
+      lessonId: q.unitId || "",
+      faultCode: result?.faultCode || "ERR-C",
+    });
+    setSavedToBook(true);
   }
 
   return (
@@ -327,7 +362,16 @@ export function QuestionCard({ question: q, testMode = false, onAnswered, onNext
       )}
       {hint && !result && (
         <div className="isl-hint">
-          <span><Rich>{q.hint}</Rich></span>
+          <span>
+            {isTelemetryTone && axiomHint ? (
+              <>
+                <b>底層公理線索：</b>
+                <Rich>{axiomHint}</Rich>
+                {" · "}
+              </>
+            ) : null}
+            <Rich>{q.hint}</Rich>
+          </span>
           {onBack && (
             <button type="button" onClick={onBack}>
               <RotateCcw size={14} aria-hidden="true" />
@@ -339,15 +383,44 @@ export function QuestionCard({ question: q, testMode = false, onAnswered, onNext
       {result && !testMode && (
         <div className={`isl-feedback ${result.correct ? "good" : "again"}`} role="status">
           <div className="isl-feedback-top">
-            <strong>{result.correct ? "答對了！你的想法很棒" : "差一點，我們一起弄懂"}</strong>
+            <strong>
+              {result.correct
+                ? isTelemetryTone
+                  ? "驗證通過 · 遷移準確"
+                  : "答對了！你的想法很棒"
+                : isTelemetryTone
+                  ? "遙測訊號：定位斷裂步驟"
+                  : "差一點，我們一起弄懂"}
+            </strong>
             <ReadAloud id={`exp-${q.key}`} text={`解析：${q.explanation}`} label="聽解析" />
           </div>
           {!result.correct && q.type !== "pair" && (
             <p>
-              正確答案：<b><Rich>{q.type === "mcq" ? q.options[q.answerIndex] : q.options[0]}</Rich></b>
+              正確答案：<b><Rich>{rightAnswerText}</Rich></b>
             </p>
           )}
           <p><Rich>{q.explanation}</Rich></p>
+          {!result.correct && faultInfo && (
+            <div className="te-fb-telemetry">
+              <div className="te-fb-telemetry-row">
+                <span className="te-fault-tag" style={{ background: faultInfo.soft, color: faultInfo.color }}>
+                  <Radio size={13} aria-hidden="true" />
+                  {faultInfo.code} · {faultInfo.short}
+                </span>
+                {onSaveQuestionBook && (
+                  <button
+                    type="button"
+                    className={`te-mini-btn ${savedToBook ? "on" : ""}`}
+                    onClick={handleSaveQuestionBook}
+                  >
+                    <BookmarkPlus size={14} aria-hidden="true" />
+                    {savedToBook ? "已收進問題筆記本" : "收入問題筆記本"}
+                  </button>
+                )}
+              </div>
+              <small>{faultInfo.action}</small>
+            </div>
+          )}
           <button type="button" className="isl-btn" onClick={onNext}>
             {nextLabel}
           </button>
